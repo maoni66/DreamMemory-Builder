@@ -1,8 +1,8 @@
 DreamMemory backup/restore instrumentation validation — manual dispatch only
 
 Source ref: main
-Source SHA: faecc8a7c60478e3598190fb869e72f48602afcd
-Expected source SHA at trigger: faecc8a7c60478e3598190fb869e72f48602afcd
+Source SHA: b4183c877e2de9f956311f5b2392b41bb21092ef
+Expected source SHA at trigger: b4183c877e2de9f956311f5b2392b41bb21092ef
 Validation scope: app
 Instrumentation class: com.dreammemory.app.data.backup.BackupRestoreCrashRecoveryTest,com.dreammemory.app.feature.create.CreativeProjectRepositoryTest
 JVM test classes: com.dreammemory.app.data.backup.BackupArchivePathValidationTest
