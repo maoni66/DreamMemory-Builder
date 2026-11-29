@@ -1,12 +1,12 @@
-DreamMemory UI theme SVG renderer focused validation — manual dispatch only
+DreamMemory installable preview APK — validated dm-app baseline
 
-Source ref: main
-Source SHA: d0eb0987610f7e756973f342388daa965f0e359a
-Expected source SHA at trigger: d0eb0987610f7e756973f342388daa965f0e359a
-Validation scope: app
-Instrumentation class: com.dreammemory.app.feature.my.ThemeAssetRendererTest
-JVM test classes: com.dreammemory.app.ui.theme.DreamMemoryThemeTest
+Source ref: rebuild/dm-product-baseline
+Source SHA: 410cc4d81cc30f9557b074c493cbca1bc1d9507b
+Expected source SHA at trigger: 410cc4d81cc30f9557b074c493cbca1bc1d9507b
+Validation scope: apk
+Instrumentation class:
+JVM test classes:
 Run JVM tests: yes
-Deliver APK: no
+Deliver APK: yes
 
-Compile the app and instrumentation test APK as required by connected Android tests. Run ThemeAssetRendererTest on the configured API 35 Pixel 2 emulator, and run DreamMemoryThemeTest as a targeted JVM test. This batch validates the bounded offline AndroidSVG renderer and existing global theme color-scheme regression only; do not run Life module tests. Do not package, sign, publish, or deliver an APK/source archive.
+Build the current validated new-architecture :dm-app baseline into an installable private Debug APK. Run the full JVM unit-test suite, build :dm-app:assembleDebug, verify the exact checked-out source SHA, package the matching source archive, sign and verify the APK on the isolated publisher runner, and publish it to a private Release. Do not run emulator instrumentation in this preview build; emulator acceptance is a separate gate. This snapshot differs from the previously successful Builder #1105 source only in three documentation files, but this request performs a fresh exact-SHA build and validation.
