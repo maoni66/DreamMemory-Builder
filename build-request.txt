@@ -1,8 +1,8 @@
 DreamMemory UI theme focused validation — manual dispatch only
 
 Source ref: main
-Source SHA: 9476ff974ac16b9da14cf0404be56ec8562252f2
-Expected source SHA at trigger: 9476ff974ac16b9da14cf0404be56ec8562252f2
+Source SHA: 47b92484d15e85f679ff53cfb9ec5518468d100a
+Expected source SHA at trigger: 47b92484d15e85f679ff53cfb9ec5518468d100a
 Validation scope: app
 Instrumentation class: com.dreammemory.app.feature.my.MyScreenTest
 JVM test classes: com.dreammemory.app.ui.theme.DreamMemoryThemeTest
