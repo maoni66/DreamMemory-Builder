@@ -1,8 +1,8 @@
 DreamMemory APK delivery — manual dispatch only
 
 Source ref: main
-Source SHA: bf3473820226c544a4c89354b50202cb692be99f
-Expected source SHA at trigger: bf3473820226c544a4c89354b50202cb692be99f
+Source SHA: 4e6fd05cc0f994c1f32cd42b09d5ba170f4b67fb
+Expected source SHA at trigger: 4e6fd05cc0f994c1f32cd42b09d5ba170f4b67fb
 Validation scope: apk
 Instrumentation class: com.dreammemory.app.data.images.ImageThumbnailRepositoryTest,com.dreammemory.app.feature.schedule.ScheduleRepositoryTest,com.dreammemory.app.feature.schedule.ScheduleScreenTest
 JVM test classes: com.dreammemory.app.feature.media.TxtCharsetDetectorTest
