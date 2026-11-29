@@ -1,4 +1,4 @@
-DreamMemory backup/restore instrumentation validation — manual dispatch only
+DreamMemory backup/restore + Create regression validation — manual dispatch only
 
 Source ref: main
 Source SHA: b4183c877e2de9f956311f5b2392b41bb21092ef
