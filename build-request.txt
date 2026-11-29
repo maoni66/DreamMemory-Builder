@@ -4,7 +4,7 @@ Source ref: main
 Source SHA: b8790121870f19c9d145e4a997333af97490f4c7
 Expected source SHA at trigger: b8790121870f19c9d145e4a997333af97490f4c7
 Validation scope: app
-Instrumentation class: com.dreammemory.app.feature.my.MyScreenTest
+Instrumentation class: com.dreammemory.app.feature.my.MyScreenTest#appThemeHostAppliesAllMaterialStylesInLightAndDarkModes
 JVM test classes: com.dreammemory.app.ui.theme.DreamMemoryThemeTest
 Run JVM tests: yes
 Deliver APK: no
