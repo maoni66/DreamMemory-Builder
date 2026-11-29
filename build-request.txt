@@ -9,4 +9,4 @@ JVM test classes: com.dreammemory.app.ui.theme.DreamMemoryThemeTest
 Run JVM tests: yes
 Deliver APK: no
 
-Compile the app and instrumentation test APKs as required by connected Android tests, run the targeted backup/restore instrumentation suite on the configured API 35 Pixel 2 emulator, and run the targeted JVM archive-path tests. Do not package, sign, publish, or deliver an APK/source archive.
+Compile the app and instrumentation test APKs as required by connected Android tests. Run MyScreenTest and LifeScheduleEntryIntegrationTest on the configured API 35 Pixel 2 emulator, and run DreamMemoryThemeTest as a targeted JVM test. Do not package, sign, publish, or deliver an APK/source archive.
