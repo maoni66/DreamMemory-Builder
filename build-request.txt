@@ -1,12 +1,12 @@
-DreamMemory UI theme + Life integration validation — manual dispatch only
+DreamMemory UI theme focused validation — manual dispatch only
 
 Source ref: main
-Source SHA: 9d697a76722f7a2fbdba4ed01722b8925a643072
-Expected source SHA at trigger: 9d697a76722f7a2fbdba4ed01722b8925a643072
+Source SHA: 9476ff974ac16b9da14cf0404be56ec8562252f2
+Expected source SHA at trigger: 9476ff974ac16b9da14cf0404be56ec8562252f2
 Validation scope: app
-Instrumentation class: com.dreammemory.app.feature.my.MyScreenTest,com.dreammemory.app.feature.life.LifeScheduleEntryIntegrationTest
+Instrumentation class: com.dreammemory.app.feature.my.MyScreenTest
 JVM test classes: com.dreammemory.app.ui.theme.DreamMemoryThemeTest
 Run JVM tests: yes
 Deliver APK: no
 
-Compile the app and instrumentation test APKs as required by connected Android tests. Run MyScreenTest and LifeScheduleEntryIntegrationTest on the configured API 35 Pixel 2 emulator, and run DreamMemoryThemeTest as a targeted JVM test. Do not package, sign, publish, or deliver an APK/source archive.
+Compile the app and instrumentation test APK as required by connected Android tests. Run MyScreenTest on the configured API 35 Pixel 2 emulator, and run DreamMemoryThemeTest as a targeted JVM test. This batch validates only global UI theme behavior; do not run Life module tests in this batch. Do not package, sign, publish, or deliver an APK/source archive.
