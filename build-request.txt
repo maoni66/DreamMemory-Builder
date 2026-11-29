@@ -1,12 +1,12 @@
 DreamMemory APK delivery — manual dispatch only
 
 Source ref: main
-Source SHA: 21aad9cfc8cffcb0951f7e9ffd2794dc446f4bb6
-Expected source SHA at trigger: 21aad9cfc8cffcb0951f7e9ffd2794dc446f4bb6
+Source SHA: b0342747ecad4714d396924e9f6f5a7bc88f4e92
+Expected source SHA at trigger: b0342747ecad4714d396924e9f6f5a7bc88f4e92
 Validation scope: apk
 Instrumentation class: com.dreammemory.app.data.images.ImageThumbnailRepositoryTest,com.dreammemory.app.feature.schedule.ScheduleRepositoryTest,com.dreammemory.app.feature.schedule.ScheduleScreenTest
-JVM test classes:
-Run JVM tests: no
+JVM test classes: com.dreammemory.app.feature.media.TxtCharsetDetectorTest
+Run JVM tests: yes
 Deliver APK: yes
 
 Build the exact requested :dm-app debug APK, encrypt the APK and matching source archive for isolated publication, then sign and verify the APK on the publishing runner and publish it as a private test release. Skip emulator execution for this APK-only request.
