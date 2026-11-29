@@ -1,12 +1,12 @@
-DreamMemory APK delivery — manual dispatch only
+DreamMemory backup/restore instrumentation validation — manual dispatch only
 
 Source ref: main
 Source SHA: 990d91fa5885b5f9cb748f8986989886aade0717
 Expected source SHA at trigger: 990d91fa5885b5f9cb748f8986989886aade0717
-Validation scope: apk
-Instrumentation class: com.dreammemory.app.data.images.ImageThumbnailRepositoryTest,com.dreammemory.app.feature.schedule.ScheduleRepositoryTest,com.dreammemory.app.feature.schedule.ScheduleScreenTest,com.dreammemory.app.data.backup.BackupRestoreCrashRecoveryTest,com.dreammemory.app.feature.inbox.InboxAttachmentPersistenceTest
-JVM test classes: com.dreammemory.app.feature.media.TxtCharsetDetectorTest,com.dreammemory.app.data.backup.BackupArchivePathValidationTest
+Validation scope: app
+Instrumentation class: com.dreammemory.app.data.backup.BackupRestoreCrashRecoveryTest
+JVM test classes: com.dreammemory.app.data.backup.BackupArchivePathValidationTest
 Run JVM tests: yes
-Deliver APK: yes
+Deliver APK: no
 
-Build the exact requested :dm-app debug APK, encrypt the APK and matching source archive for isolated publication, then sign and verify the APK on the publishing runner and publish it as a private test release. Skip emulator execution for this APK-only request.
+Compile the app and instrumentation test APKs as required by connected Android tests, run the targeted backup/restore instrumentation suite on the configured API 35 Pixel 2 emulator, and run the targeted JVM archive-path tests. Do not package, sign, publish, or deliver an APK/source archive.
