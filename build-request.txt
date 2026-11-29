@@ -1,12 +1,12 @@
-DreamMemory UI theme focused validation — manual dispatch only
+DreamMemory UI theme SVG renderer focused validation — manual dispatch only
 
 Source ref: main
-Source SHA: 2278ef827a418cd9ee9df011be1944767591c4f7
-Expected source SHA at trigger: 2278ef827a418cd9ee9df011be1944767591c4f7
+Source SHA: 2771d15eb61780973f5993f8a89b142845988f34
+Expected source SHA at trigger: 2771d15eb61780973f5993f8a89b142845988f34
 Validation scope: app
-Instrumentation class: com.dreammemory.app.feature.my.MyScreenTest#appThemeHostAppliesAllMaterialStylesInLightAndDarkModes
+Instrumentation class: com.dreammemory.app.feature.my.ThemeAssetRendererTest
 JVM test classes: com.dreammemory.app.ui.theme.DreamMemoryThemeTest
 Run JVM tests: yes
 Deliver APK: no
 
-Compile the app and instrumentation test APK as required by connected Android tests. Run MyScreenTest on the configured API 35 Pixel 2 emulator, and run DreamMemoryThemeTest as a targeted JVM test. This batch validates only global UI theme behavior; do not run Life module tests in this batch. Do not package, sign, publish, or deliver an APK/source archive.
+Compile the app and instrumentation test APK as required by connected Android tests. Run ThemeAssetRendererTest on the configured API 35 Pixel 2 emulator, and run DreamMemoryThemeTest as a targeted JVM test. This batch validates the bounded offline AndroidSVG renderer and existing global theme color-scheme regression only; do not run Life module tests. Do not package, sign, publish, or deliver an APK/source archive.
