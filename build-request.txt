@@ -1,11 +1,11 @@
-DreamMemory backup/restore + Create regression validation — manual dispatch only
+DreamMemory UI theme + Life integration validation — manual dispatch only
 
 Source ref: main
-Source SHA: b4183c877e2de9f956311f5b2392b41bb21092ef
-Expected source SHA at trigger: b4183c877e2de9f956311f5b2392b41bb21092ef
+Source SHA: 9d697a76722f7a2fbdba4ed01722b8925a643072
+Expected source SHA at trigger: 9d697a76722f7a2fbdba4ed01722b8925a643072
 Validation scope: app
-Instrumentation class: com.dreammemory.app.data.backup.BackupRestoreCrashRecoveryTest,com.dreammemory.app.feature.create.CreativeProjectRepositoryTest
-JVM test classes: com.dreammemory.app.data.backup.BackupArchivePathValidationTest
+Instrumentation class: com.dreammemory.app.feature.my.MyScreenTest,com.dreammemory.app.feature.life.LifeScheduleEntryIntegrationTest
+JVM test classes: com.dreammemory.app.ui.theme.DreamMemoryThemeTest
 Run JVM tests: yes
 Deliver APK: no
 
