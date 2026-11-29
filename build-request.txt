@@ -1,12 +1,12 @@
-DreamMemory fixed-profile emulator acceptance — manual dispatch only
+DreamMemory APK delivery — manual dispatch only
 
 Source ref: main
-Source SHA: 730fc9919de52611a961c4c199b2be91686cd79a
-Expected source SHA at trigger: 730fc9919de52611a961c4c199b2be91686cd79a
-Validation scope: emulator
+Source SHA: 3cfbf9180ab9a4ca2cbac9c22ce2c50d39e5087a
+Expected source SHA at trigger: 3cfbf9180ab9a4ca2cbac9c22ce2c50d39e5087a
+Validation scope: apk
 Instrumentation class: com.dreammemory.app.data.images.ImageThumbnailRepositoryTest,com.dreammemory.app.feature.schedule.ScheduleRepositoryTest,com.dreammemory.app.feature.schedule.ScheduleScreenTest
 JVM test classes:
 Run JVM tests: no
-Deliver APK: no
+Deliver APK: yes
 
-Run the app instrumentation smoke selectors on the fixed API 35 Pixel 2 AVD, install and launch the exact debug APK, then execute the compact-screen matrix in the same emulator session: 640x1136 portrait/light and 1136x640 landscape/dark, 320 dpi, fontScale 1.5. The matrix covers Home/Inbox, five-tab navigation, mood persistence, inbox save/status/draft retention, Life compact editing, schedule navigation/reminder intent, and ScheduleScreenTest. Preserve screenshots, logcat, ANR/window/activity diagnostics and test reports. Do not publish or deliver an APK.
+Build the exact requested :dm-app debug APK, encrypt the APK and matching source archive for isolated publication, then sign and verify the APK on the publishing runner and publish it as a private test release. Skip emulator execution for this APK-only request.
