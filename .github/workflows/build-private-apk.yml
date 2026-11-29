@@ -49,8 +49,8 @@ jobs:
           validation_scope="$(awk -F': ' '/^Validation scope:/ {print $2; exit}' builder/build-request.txt)"
           validation_scope="${validation_scope:-full}"
           case "$validation_scope" in
-            database|quick|app|emulator|full) ;;
-            *) echo "Validation scope must be database, quick, app, emulator, or full."; exit 1 ;;
+            database|apk|quick|app|emulator|full) ;;
+            *) echo "Validation scope must be database, apk, quick, app, emulator, or full."; exit 1 ;;
           esac
           echo "validation_scope=$validation_scope" >> "$GITHUB_OUTPUT"
           instrumentation_class="$(awk -F': ' '/^Instrumentation class:/ {print $2; exit}' builder/build-request.txt)"
@@ -82,8 +82,8 @@ jobs:
           echo "run_jvm_tests=$run_jvm_tests" >> "$GITHUB_OUTPUT"
           deliver_apk="$(awk -F': ' '/^Deliver APK:/ {print $2; exit}' builder/build-request.txt)"
           deliver_apk="${deliver_apk:-no}"
-          if [[ "$validation_scope" == "quick" || "$validation_scope" == "database" ]] && [[ "$deliver_apk" != "no" ]]; then
-            echo "Quick/database validation cannot deliver an APK; set Deliver APK: no."
+          if [[ "$validation_scope" == "database" ]] && [[ "$deliver_apk" != "no" ]]; then
+            echo "Database validation cannot deliver an APK; set Deliver APK: no."
             exit 1
           fi
           case "$deliver_apk" in
