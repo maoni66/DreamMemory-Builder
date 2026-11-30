@@ -1,8 +1,8 @@
 DreamMemory Nian single-notebook Markdown import — compile and targeted test preparation
 
 Source ref: feature/nian-notebook-markdown-import
-Source SHA: 38090dbfdfb27182c67cf8114d744d8ea2010c29
-Expected source SHA at trigger: 38090dbfdfb27182c67cf8114d744d8ea2010c29
+Source SHA: 50fa95b08e8a68c3e34c5622e4a33916fbef2125
+Expected source SHA at trigger: 50fa95b08e8a68c3e34c5622e4a33916fbef2125
 Validation scope: quick
 Instrumentation class:
 JVM test classes: com.dreammemory.app.feature.markdown.NianNotebookMarkdownParserTest
