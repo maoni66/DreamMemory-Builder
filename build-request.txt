@@ -1,12 +1,12 @@
-DreamMemory installable preview APK — validated dm-app baseline
+DreamMemory Nian single-notebook Markdown import — compile and targeted test preparation
 
-Source ref: rebuild/dm-product-baseline
-Source SHA: 410cc4d81cc30f9557b074c493cbca1bc1d9507b
-Expected source SHA at trigger: 410cc4d81cc30f9557b074c493cbca1bc1d9507b
-Validation scope: apk
+Source ref: feature/nian-notebook-markdown-import
+Source SHA: 785efadc15aa1794d5a7b8a6378591ee499ed5f4
+Expected source SHA at trigger: 785efadc15aa1794d5a7b8a6378591ee499ed5f4
+Validation scope: quick
 Instrumentation class:
-JVM test classes:
+JVM test classes: com.dreammemory.app.feature.markdown.NianNotebookMarkdownParserTest
 Run JVM tests: yes
-Deliver APK: yes
+Deliver APK: no
 
-Build the current validated new-architecture :dm-app baseline into an installable private Debug APK. Run the full JVM unit-test suite, build :dm-app:assembleDebug, verify the exact checked-out source SHA, package the matching source archive, sign and verify the APK on the isolated publisher runner, and publish it to a private Release. Do not run emulator instrumentation in this preview build; emulator acceptance is a separate gate. This snapshot differs from the previously successful Builder #1105 source only in three documentation files, but this request performs a fresh exact-SHA build and validation.
+Validate the immutable Nian Markdown importer source snapshot. Run the selected parser JVM tests, compile the app and Android instrumentation test APK, execute the configured duplicate-class/dependency checks, and build the Debug APK without publishing or signing a release. This request does not replace the separate fixed Pixel 6 API 36 instrumentation acceptance run in the private source repository. Confirm the checked-out source SHA equals the requested SHA before any validation.
