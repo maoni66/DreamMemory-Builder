@@ -1,8 +1,8 @@
 DreamMemory shared text-link and clipboard foundation — compile and targeted parser tests
 
 Source ref: feature/global-link-interactions-2026-12-01
-Source SHA: 174067be9c5b98cbe20500bcc7e5f36a28d687e3
-Expected source SHA at trigger: 174067be9c5b98cbe20500bcc7e5f36a28d687e3
+Source SHA: ecd20249ee374087385895d540565ae83fb16259
+Expected source SHA at trigger: ecd20249ee374087385895d540565ae83fb16259
 Validation scope: quick
 Instrumentation class:
 JVM test classes: com.dreammemory.app.common.text.TextLinkParserTest
