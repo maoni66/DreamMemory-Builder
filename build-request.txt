@@ -1,12 +1,12 @@
-DreamMemory Life V2 — application compile and instrumentation compile gate
+DreamMemory Life V2 — Life domain extraction validation
 
 Source ref: feature/life-v2-mainline-2026-12-03
-Source SHA: 756a596f3b8719405cfec5a346b45fa645710eef
-Expected source SHA at trigger: 756a596f3b8719405cfec5a346b45fa645710eef
+Source SHA: ac424f48b1f11ef43e36b3ab4b8ef2224addbbc1
+Expected source SHA at trigger: ac424f48b1f11ef43e36b3ab4b8ef2224addbbc1
 Validation scope: life-domain
 Instrumentation class:
 JVM test classes:
-Run JVM tests: no
+Run JVM tests: yes
 Deliver APK: no
 
-Validate the immutable DreamMemory source snapshot. Confirm the checked-out source SHA exactly matches the requested SHA. Compile only :feature:life-domain and execute its JVM unit tests; fail the validation if the test task reports NO-SOURCE. Do not compile :dm-app, run the app dependency duplicate-class check, build an APK, compile instrumentation tests, run the emulator, or publish/deliver an APK. Preserve Gradle logs as workflow artifacts.
+Validate the immutable DreamMemory source snapshot. Confirm the checked-out source SHA exactly matches the requested SHA. Compile only :feature:life-domain and execute its JVM unit tests; fail the validation if the test task reports NO-SOURCE or SKIPPED. Do not compile :dm-app, run the app dependency duplicate-class check, build an APK, compile instrumentation tests, run the emulator, or publish/deliver an APK. Preserve Gradle logs and JUnit XML reports as workflow artifacts.
