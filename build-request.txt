@@ -1,12 +1,12 @@
-DreamMemory Life V2 — isolated Room schema and migration validation
+DreamMemory Life V2 — application compile and instrumentation compile gate
 
 Source ref: feature/life-v2-mainline-2026-12-03
 Source SHA: ce22ecb7bee114620f7f2bac31ae192b449b68a1
 Expected source SHA at trigger: ce22ecb7bee114620f7f2bac31ae192b449b68a1
-Validation scope: database
+Validation scope: quick
 Instrumentation class:
 JVM test classes:
 Run JVM tests: no
 Deliver APK: no
 
-Validate the immutable DreamMemory source snapshot using the isolated Room schema and migration workflow only. Confirm that the checked-out source SHA exactly matches the requested SHA. This stage intentionally skips the full dm-app Kotlin compilation, JVM app tests, APK build and app instrumentation so that Room schema/migration validation can be observed independently from app-module compilation failures. Preserve schema, migration, emulator and test logs as workflow artifacts. Do not publish or deliver an APK.
+Validate the immutable DreamMemory source snapshot. Confirm the checked-out source SHA exactly matches the requested SHA. Run the app dependency duplicate-class check, compile the Debug APK, and compile the app instrumentation test APK. Do not run the emulator or publish/deliver an APK in this gate. Preserve compiler and test-compilation logs as workflow artifacts. This gate is intended to surface current app Kotlin/KSP compile errors before the full Life module test and emulator acceptance stage.
