@@ -1,12 +1,12 @@
 DreamMemory Life V2 — application compile and instrumentation compile gate
 
 Source ref: feature/life-v2-mainline-2026-12-03
-Source SHA: ce22ecb7bee114620f7f2bac31ae192b449b68a1
-Expected source SHA at trigger: ce22ecb7bee114620f7f2bac31ae192b449b68a1
+Source SHA: 39ecb6c90d03391c8d952e07d649bf94c6557d45
+Expected source SHA at trigger: 39ecb6c90d03391c8d952e07d649bf94c6557d45
 Validation scope: quick
 Instrumentation class:
 JVM test classes:
 Run JVM tests: no
 Deliver APK: no
 
-Validate the immutable DreamMemory source snapshot. Confirm the checked-out source SHA exactly matches the requested SHA. Run the app dependency duplicate-class check, compile the Debug APK, and compile the app instrumentation test APK. Do not run the emulator or publish/deliver an APK in this gate. Preserve compiler and test-compilation logs as workflow artifacts. This gate is intended to surface current app Kotlin/KSP compile errors before the full Life module test and emulator acceptance stage.
+Validate the immutable DreamMemory source snapshot. Confirm the checked-out source SHA exactly matches the requested SHA. Run the app dependency duplicate-class check, compile the Debug APK, and compile the app instrumentation test APK. Do not run the emulator or publish/deliver an APK in this gate. Preserve compiler and test-compilation logs as workflow artifacts.
