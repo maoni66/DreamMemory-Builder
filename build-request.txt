@@ -1,12 +1,12 @@
 DreamMemory Life V2 — Life compile fix verification
 
 Source ref: feature/life-v2-mainline-2026-12-03
-Source SHA: 8f4847d857eccfbc557ba3b2af9b38af508bc610
-Expected source SHA at trigger: 8f4847d857eccfbc557ba3b2af9b38af508bc610
-Validation scope: app
+Source SHA: eedca1e6ac7c1fdb1c3cb371310cdcbadc53db8f
+Expected source SHA at trigger: eedca1e6ac7c1fdb1c3cb371310cdcbadc53db8f
+Validation scope: life-domain
 Instrumentation class:
 JVM test classes:
 Run JVM tests: yes
 Deliver APK: no
 
-Validate the exact immutable source SHA. Run the Android duplicate-class check, app JVM unit tests, and debug APK compilation. The previous app compile surfaced two Life-specific cross-module smart-cast errors in NotebookRepository; these are fixed by snapshotting nullable recipeId into a local val. Confirm those Life errors are gone. The same previous run also exposed many unrelated compile errors across MainActivity, Media, Create/OCR, Discover, Inbox, My, Schedule and MediaLibraryDao/KSP. Do not change those unrelated modules in this Life-scoped batch; preserve full logs and test reports. No emulator or APK delivery.
+Validate only the isolated Life domain module at the exact immutable source SHA. Run :feature:life-domain:assembleDebug and :feature:life-domain:testDebugUnitTest; verify the test task actually executes and preserve the reports. This scope does not compile dm-app or validate Life UI, NotebookRepository, ScheduleRepository, Room integration, or the APK. Those remain pending app-level validation after unrelated module compile blockers are resolved. No emulator or APK delivery.
