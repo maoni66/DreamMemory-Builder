@@ -1,8 +1,8 @@
 DreamMemory Life V2 — Life home entry simplification validation
 
 Source ref: feature/life-v2-mainline-2026-12-03
-Source SHA: 085b3ace1c6c397c508db8b0e0efcc2990db0b26
-Expected source SHA at trigger: 085b3ace1c6c397c508db8b0e0efcc2990db0b26
+Source SHA: a9e118b9e57e630ee993f0696be9771d5778dbc7
+Expected source SHA at trigger: a9e118b9e57e630ee993f0696be9771d5778dbc7
 Validation scope: app-compile
 Instrumentation class:
 JVM test classes:
