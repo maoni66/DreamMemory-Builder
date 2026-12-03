@@ -1,12 +1,12 @@
-DreamMemory Life V2 — Life domain extraction validation
+DreamMemory Life V2 — Checklist repository boundary app validation
 
 Source ref: feature/life-v2-mainline-2026-12-03
-Source SHA: cfd2ff57e6682191843daf813473813da7aa0bcb
-Expected source SHA at trigger: cfd2ff57e6682191843daf813473813da7aa0bcb
-Validation scope: life-domain
+Source SHA: 4c5f0a1b996d8f80faf0c59d4c772e08c5598740
+Expected source SHA at trigger: 4c5f0a1b996d8f80faf0c59d4c772e08c5598740
+Validation scope: app
 Instrumentation class:
 JVM test classes:
 Run JVM tests: yes
 Deliver APK: no
 
-Validate the immutable DreamMemory source snapshot. Confirm the checked-out source SHA exactly matches the requested SHA. Compile only :feature:life-domain and execute its JVM unit tests; fail the validation if the test task reports NO-SOURCE or SKIPPED. Do not compile :dm-app, run the app dependency duplicate-class check, build an APK, compile instrumentation tests, run the emulator, or publish/deliver an APK. Preserve Gradle logs and JUnit XML reports as workflow artifacts.
+Validate this immutable source snapshot and confirm the checked-out SHA exactly matches. Run the isolated Android duplicate-class check, the app JVM unit-test suite, and assemble the debug APK. This batch changes the Life checklist feature contract, app-side Room adapter, Compose screen/model mapping, and coroutine API dependency; therefore app compilation is required. Do not run emulator/instrumentation or publish/deliver an APK. Preserve Gradle logs and test reports as workflow artifacts.
