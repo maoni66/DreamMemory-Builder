@@ -49,7 +49,7 @@ jobs:
           validation_scope="$(awk -F': ' '/^Validation scope:/ {print $2; exit}' builder/build-request.txt)"
           validation_scope="${validation_scope:-full}"
           case "$validation_scope" in
-            database|apk|quick|app|emulator|full) ;;
+            database|apk|quick|life-domain|app|emulator|full) ;;
             *) echo "Validation scope must be database, apk, quick, app, emulator, or full."; exit 1 ;;
           esac
           echo "validation_scope=$validation_scope" >> "$GITHUB_OUTPUT"
@@ -182,8 +182,16 @@ jobs:
       # Run the AGP duplicate-class check in isolation. In run #1197 it was marked FAILED,
       # but Gradle kept KSP running concurrently until the APK step timed out, hiding the
       # final exception. Fail here with the dependency diagnostics before KSP can obscure it.
+      - name: Compile isolated Life domain module
+        if: steps.request.outputs.needs_build == 'true' && steps.request.outputs.validation_scope == 'life-domain'
+        timeout-minutes: 20
+        shell: bash
+        run: |
+          set -euo pipefail
+          gradle :feature:life-domain:assembleDebug :feature:life-domain:testDebugUnitTest --no-configuration-cache --stacktrace --console=plain
+
       - name: Isolate Android duplicate-class check
-        if: steps.request.outputs.needs_build == 'true' && steps.request.outputs.validation_scope != 'database'
+        if: steps.request.outputs.needs_build == 'true' && steps.request.outputs.validation_scope != 'database' && steps.request.outputs.validation_scope != 'life-domain'
         timeout-minutes: 12
         shell: bash
         run: |
@@ -195,7 +203,7 @@ jobs:
           fi
 
       - name: Run JVM unit tests
-        if: steps.request.outputs.needs_build == 'true' && steps.request.outputs.validation_scope != 'database' && steps.request.outputs.run_jvm_tests == 'yes'
+        if: steps.request.outputs.needs_build == 'true' && steps.request.outputs.validation_scope != 'database' && steps.request.outputs.validation_scope != 'life-domain' && steps.request.outputs.run_jvm_tests == 'yes'
         # Cold Room/KSP generation needs a larger memory and time budget; development builds may select exact JVM test classes.
         timeout-minutes: 45
         env:
@@ -239,7 +247,7 @@ jobs:
       # Legacy migration tests were removed with the clean schema baseline.
       # Keep APK delivery independent from slow/unreliable emulator startup.
       - name: Build debug APK
-        if: steps.request.outputs.needs_build == 'true' && steps.request.outputs.validation_scope != 'database'
+        if: steps.request.outputs.needs_build == 'true' && steps.request.outputs.validation_scope != 'database' && steps.request.outputs.validation_scope != 'life-domain'
         timeout-minutes: 60
         shell: bash
         run: |
