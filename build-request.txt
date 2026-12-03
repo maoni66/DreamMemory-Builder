@@ -1,8 +1,8 @@
 DreamMemory Life V2 — Life domain extraction validation
 
 Source ref: feature/life-v2-mainline-2026-12-03
-Source SHA: 917d65c9e9608d935167194f3812ad40c5b907f0
-Expected source SHA at trigger: 917d65c9e9608d935167194f3812ad40c5b907f0
+Source SHA: cfd2ff57e6682191843daf813473813da7aa0bcb
+Expected source SHA at trigger: cfd2ff57e6682191843daf813473813da7aa0bcb
 Validation scope: life-domain
 Instrumentation class:
 JVM test classes:
