@@ -1,12 +1,12 @@
-DreamMemory Life V2 — Life feature UI module compile validation (Checklist + Big Text Board)
+DreamMemory Life V2 — Home quick tools integration compile validation
 
 Source ref: feature/life-v2-mainline-2026-12-03
-Source SHA: 0f0718bb0add8c725ecc728933b7ff2aea7fe145
-Expected source SHA at trigger: 0f0718bb0add8c725ecc728933b7ff2aea7fe145
-Validation scope: life-feature
+Source SHA: 4c159d8a028075222f50764f1dc5adf6f8641da1
+Expected source SHA at trigger: 4c159d8a028075222f50764f1dc5adf6f8641da1
+Validation scope: app-compile
 Instrumentation class:
 JVM test classes:
 Run JVM tests: no
 Deliver APK: no
 
-Validate the exact immutable source SHA. Run :feature:life:assembleDebug, including :feature:life-domain and :core:designsystem dependencies. Preserve Gradle log and module outputs. This scope intentionally does not compile dm-app, run app JVM tests, produce APK, or run emulator. Do not modify source branch while this request is running.
+Validate the exact immutable source SHA. Run :dm-app:compileDebugKotlin and preserve the complete Gradle log and app compile reports. This scope compiles the integrated app Kotlin sources and dependencies only; it does not build an APK, run JVM/Android tests, or launch an emulator. Do not modify the source branch while this request is running.
