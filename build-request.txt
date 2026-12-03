@@ -1,8 +1,8 @@
 DreamMemory Life V2 — isolated Room schema and migration validation
 
 Source ref: feature/life-v2-mainline-2026-12-03
-Source SHA: db67e3f6ce853d1821e01ad8c3914cd32398a3da
-Expected source SHA at trigger: db67e3f6ce853d1821e01ad8c3914cd32398a3da
+Source SHA: ce22ecb7bee114620f7f2bac31ae192b449b68a1
+Expected source SHA at trigger: ce22ecb7bee114620f7f2bac31ae192b449b68a1
 Validation scope: database
 Instrumentation class:
 JVM test classes:
