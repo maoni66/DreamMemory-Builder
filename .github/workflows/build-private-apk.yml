@@ -188,7 +188,27 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          gradle :feature:life-domain:assembleDebug :feature:life-domain:testDebugUnitTest --no-configuration-cache --stacktrace --console=plain
+          gradle :feature:life-domain:assembleDebug :feature:life-domain:testDebugUnitTest --no-configuration-cache --stacktrace --console=plain 2>&1 | tee "$RUNNER_TEMP/life-domain-validation.log"
+          if grep -Eq '> Task :feature:life-domain:testDebugUnitTest (NO-SOURCE|SKIPPED)' "$RUNNER_TEMP/life-domain-validation.log"; then
+            echo "Life domain unit-test task did not execute; refusing a false-positive validation."
+            exit 1
+          fi
+          if ! grep -q '> Task :feature:life-domain:testDebugUnitTest' "$RUNNER_TEMP/life-domain-validation.log"; then
+            echo "Life domain unit-test task was not observed in Gradle output."
+            exit 1
+          fi
+
+      - name: Upload isolated Life domain validation reports
+        if: always() && steps.request.outputs.validation_scope == 'life-domain'
+        uses: actions/upload-artifact@v6
+        with:
+          name: life-domain-validation-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/life-domain-validation.log
+            feature/life-domain/build/reports/**
+            feature/life-domain/build/test-results/**
+          if-no-files-found: warn
+          retention-days: 14
 
       - name: Isolate Android duplicate-class check
         if: steps.request.outputs.needs_build == 'true' && steps.request.outputs.validation_scope != 'database' && steps.request.outputs.validation_scope != 'life-domain'
