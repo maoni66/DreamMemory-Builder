@@ -1,12 +1,12 @@
-DreamMemory shared text-link and clipboard foundation — compile and targeted parser tests
+DreamMemory Life V2 — full validation and emulator acceptance
 
-Source ref: feature/global-link-interactions-2026-12-01
-Source SHA: be2c8505d74c4168e7f62a82c36a7c15016f36cf
-Expected source SHA at trigger: be2c8505d74c4168e7f62a82c36a7c15016f36cf
-Validation scope: quick
+Source ref: feature/life-v2-mainline-2026-12-03
+Source SHA: cceb545dff837508082fee04c5de60f717b577b3
+Expected source SHA at trigger: cceb545dff837508082fee04c5de60f717b577b3
+Validation scope: full
 Instrumentation class:
-JVM test classes: com.dreammemory.app.common.text.TextLinkParserTest
+JVM test classes:
 Run JVM tests: yes
 Deliver APK: no
 
-Validate this immutable DreamMemory source snapshot. Run the isolated duplicate-class check, the targeted TextLinkParserTest JVM tests, compile the Android instrumentation test APK, and assemble the Debug APK. Do not run emulator acceptance and do not publish or deliver an APK. The workflow must confirm that the checked-out source SHA exactly matches the requested SHA before validation.
+Validate this immutable DreamMemory source snapshot. Confirm that the checked-out source SHA exactly matches the requested SHA before running validation. Run Room schema/migration validation, the full JVM test suite, Android debug and instrumentation APK builds, the full Android instrumentation suite on the Builder's pinned emulator configuration, and the configured short screen/persistence acceptance matrix. Do not publish or deliver an APK. Preserve test logs and emulator evidence as workflow artifacts.
