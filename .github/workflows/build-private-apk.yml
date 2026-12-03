@@ -49,8 +49,8 @@ jobs:
           validation_scope="$(awk -F': ' '/^Validation scope:/ {print $2; exit}' builder/build-request.txt)"
           validation_scope="${validation_scope:-full}"
           case "$validation_scope" in
-            database|apk|quick|life-domain|life-feature|app|emulator|full) ;;
-            *) echo "Validation scope must be database, apk, quick, life-domain, life-feature, app, emulator, or full."; exit 1 ;;
+            database|apk|quick|life-domain|life-feature|app-compile|app|emulator|full) ;;
+            *) echo "Validation scope must be database, apk, quick, life-domain, life-feature, app-compile, app, emulator, or full."; exit 1 ;;
           esac
           echo "validation_scope=$validation_scope" >> "$GITHUB_OUTPUT"
           instrumentation_class="$(awk -F': ' '/^Instrumentation class:/ {print $2; exit}' builder/build-request.txt)"
@@ -204,6 +204,24 @@ jobs:
         run: |
           set -o pipefail
           gradle :feature:life:assembleDebug --no-configuration-cache --stacktrace --console=plain 2>&1 | tee "$RUNNER_TEMP/life-feature-validation.log"
+
+      - name: Compile integrated Android app Kotlin sources
+        if: steps.request.outputs.needs_build == 'true' && steps.request.outputs.validation_scope == 'app-compile'
+        shell: bash
+        run: |
+          set -o pipefail
+          gradle :dm-app:compileDebugKotlin --no-configuration-cache --stacktrace --console=plain 2>&1 | tee "$RUNNER_TEMP/app-compile-validation.log"
+
+      - name: Upload integrated app compile report
+        if: always() && steps.request.outputs.validation_scope == 'app-compile'
+        uses: actions/upload-artifact@v6
+        with:
+          name: app-compile-validation-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/app-compile-validation.log
+            dm-app/build/reports/**
+          if-no-files-found: warn
+          retention-days: 14
 
       - name: Upload isolated Life feature validation reports
         if: always() && steps.request.outputs.validation_scope == 'life-feature'
