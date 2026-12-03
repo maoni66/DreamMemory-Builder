@@ -1,12 +1,12 @@
 DreamMemory Life V2 — isolated Room schema and migration validation
 
 Source ref: feature/life-v2-mainline-2026-12-03
-Source SHA: d6b017a953efe1856333531735063ac5f3d933ab
-Expected source SHA at trigger: d6b017a953efe1856333531735063ac5f3d933ab
+Source SHA: db67e3f6ce853d1821e01ad8c3914cd32398a3da
+Expected source SHA at trigger: db67e3f6ce853d1821e01ad8c3914cd32398a3da
 Validation scope: database
 Instrumentation class:
 JVM test classes:
 Run JVM tests: no
 Deliver APK: no
 
-Validate the immutable DreamMemory source snapshot using the isolated Room schema and migration workflow only. Confirm that the checked-out source SHA exactly matches the requested SHA. This stage intentionally skips the full dm-app Kotlin compilation, JVM app tests, APK build and app instrumentation so that Room schema/migration validation can be observed independently from unrelated app-module compilation failures. Preserve schema, migration, emulator and test logs as workflow artifacts. Do not publish or deliver an APK.
+Validate the immutable DreamMemory source snapshot using the isolated Room schema and migration workflow only. Confirm that the checked-out source SHA exactly matches the requested SHA. This stage intentionally skips the full dm-app Kotlin compilation, JVM app tests, APK build and app instrumentation so that Room schema/migration validation can be observed independently from app-module compilation failures. Preserve schema, migration, emulator and test logs as workflow artifacts. Do not publish or deliver an APK.
