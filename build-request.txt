@@ -1,12 +1,12 @@
-DreamMemory Life V2 — Checklist repository boundary app validation
+DreamMemory Life V2 — Life compile fix verification
 
 Source ref: feature/life-v2-mainline-2026-12-03
-Source SHA: 4c5f0a1b996d8f80faf0c59d4c772e08c5598740
-Expected source SHA at trigger: 4c5f0a1b996d8f80faf0c59d4c772e08c5598740
+Source SHA: 8f4847d857eccfbc557ba3b2af9b38af508bc610
+Expected source SHA at trigger: 8f4847d857eccfbc557ba3b2af9b38af508bc610
 Validation scope: app
 Instrumentation class:
 JVM test classes:
 Run JVM tests: yes
 Deliver APK: no
 
-Validate this immutable source snapshot and confirm the checked-out SHA exactly matches. Run the isolated Android duplicate-class check, the app JVM unit-test suite, and assemble the debug APK. This batch changes the Life checklist feature contract, app-side Room adapter, Compose screen/model mapping, and coroutine API dependency; therefore app compilation is required. Do not run emulator/instrumentation or publish/deliver an APK. Preserve Gradle logs and test reports as workflow artifacts.
+Validate the exact immutable source SHA. Run the Android duplicate-class check, app JVM unit tests, and debug APK compilation. The previous app compile surfaced two Life-specific cross-module smart-cast errors in NotebookRepository; these are fixed by snapshotting nullable recipeId into a local val. Confirm those Life errors are gone. The same previous run also exposed many unrelated compile errors across MainActivity, Media, Create/OCR, Discover, Inbox, My, Schedule and MediaLibraryDao/KSP. Do not change those unrelated modules in this Life-scoped batch; preserve full logs and test reports. No emulator or APK delivery.
