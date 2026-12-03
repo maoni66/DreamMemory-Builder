@@ -1,12 +1,12 @@
-DreamMemory Life V2 — Life compile fix verification
+DreamMemory Life V2 — Checklist UI feature module compile validation
 
 Source ref: feature/life-v2-mainline-2026-12-03
-Source SHA: eedca1e6ac7c1fdb1c3cb371310cdcbadc53db8f
-Expected source SHA at trigger: eedca1e6ac7c1fdb1c3cb371310cdcbadc53db8f
-Validation scope: life-domain
+Source SHA: a0d3bb209064c398095911c63b6340a047a68a5e
+Expected source SHA at trigger: a0d3bb209064c398095911c63b6340a047a68a5e
+Validation scope: life-feature
 Instrumentation class:
 JVM test classes:
-Run JVM tests: yes
+Run JVM tests: no
 Deliver APK: no
 
-Validate only the isolated Life domain module at the exact immutable source SHA. Run :feature:life-domain:assembleDebug and :feature:life-domain:testDebugUnitTest; verify the test task actually executes and preserve the reports. This scope does not compile dm-app or validate Life UI, NotebookRepository, ScheduleRepository, Room integration, or the APK. Those remain pending app-level validation after unrelated module compile blockers are resolved. No emulator or APK delivery.
+Validate only the extracted Life Compose feature module at the exact immutable source SHA. Run :feature:life:assembleDebug, including its :feature:life-domain and :core:designsystem dependencies. Preserve the Gradle log and module outputs. This scope intentionally does not compile dm-app, run app JVM tests, produce an APK, or run an emulator. App navigation wiring remains pending app-scope validation after unrelated compile blockers are resolved. Do not modify the source branch while this request is running.
