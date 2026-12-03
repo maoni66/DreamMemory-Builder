@@ -49,8 +49,8 @@ jobs:
           validation_scope="$(awk -F': ' '/^Validation scope:/ {print $2; exit}' builder/build-request.txt)"
           validation_scope="${validation_scope:-full}"
           case "$validation_scope" in
-            database|apk|quick|life-domain|app|emulator|full) ;;
-            *) echo "Validation scope must be database, apk, quick, app, emulator, or full."; exit 1 ;;
+            database|apk|quick|life-domain|life-feature|app|emulator|full) ;;
+            *) echo "Validation scope must be database, apk, quick, life-domain, life-feature, app, emulator, or full."; exit 1 ;;
           esac
           echo "validation_scope=$validation_scope" >> "$GITHUB_OUTPUT"
           instrumentation_class="$(awk -F': ' '/^Instrumentation class:/ {print $2; exit}' builder/build-request.txt)"
@@ -198,6 +198,25 @@ jobs:
             exit 1
           fi
 
+      - name: Compile isolated Life feature UI module
+        if: steps.request.outputs.needs_build == 'true' && steps.request.outputs.validation_scope == 'life-feature'
+        shell: bash
+        run: |
+          set -o pipefail
+          gradle :feature:life:assembleDebug --no-configuration-cache --stacktrace --console=plain 2>&1 | tee "$RUNNER_TEMP/life-feature-validation.log"
+
+      - name: Upload isolated Life feature validation reports
+        if: always() && steps.request.outputs.validation_scope == 'life-feature'
+        uses: actions/upload-artifact@v6
+        with:
+          name: life-feature-validation-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/life-feature-validation.log
+            feature/life/build/reports/**
+            feature/life/build/outputs/**
+          if-no-files-found: warn
+          retention-days: 14
+
       - name: Upload isolated Life domain validation reports
         if: always() && steps.request.outputs.validation_scope == 'life-domain'
         uses: actions/upload-artifact@v6
@@ -211,7 +230,7 @@ jobs:
           retention-days: 14
 
       - name: Isolate Android duplicate-class check
-        if: steps.request.outputs.needs_build == 'true' && steps.request.outputs.validation_scope != 'database' && steps.request.outputs.validation_scope != 'life-domain'
+        if: steps.request.outputs.needs_build == 'true' && steps.request.outputs.validation_scope != 'database' && steps.request.outputs.validation_scope != 'life-domain' && steps.request.outputs.validation_scope != 'life-feature'
         timeout-minutes: 12
         shell: bash
         run: |
@@ -223,7 +242,7 @@ jobs:
           fi
 
       - name: Run JVM unit tests
-        if: steps.request.outputs.needs_build == 'true' && steps.request.outputs.validation_scope != 'database' && steps.request.outputs.validation_scope != 'life-domain' && steps.request.outputs.run_jvm_tests == 'yes'
+        if: steps.request.outputs.needs_build == 'true' && steps.request.outputs.validation_scope != 'database' && steps.request.outputs.validation_scope != 'life-domain' && steps.request.outputs.validation_scope != 'life-feature' && steps.request.outputs.run_jvm_tests == 'yes'
         # Cold Room/KSP generation needs a larger memory and time budget; development builds may select exact JVM test classes.
         timeout-minutes: 45
         env:
@@ -267,7 +286,7 @@ jobs:
       # Legacy migration tests were removed with the clean schema baseline.
       # Keep APK delivery independent from slow/unreliable emulator startup.
       - name: Build debug APK
-        if: steps.request.outputs.needs_build == 'true' && steps.request.outputs.validation_scope != 'database' && steps.request.outputs.validation_scope != 'life-domain'
+        if: steps.request.outputs.needs_build == 'true' && steps.request.outputs.validation_scope != 'database' && steps.request.outputs.validation_scope != 'life-domain' && steps.request.outputs.validation_scope != 'life-feature'
         timeout-minutes: 60
         shell: bash
         run: |
