@@ -1,14 +1,14 @@
-DreamMemory Life V2 — Life feature module validation (home entry implementation deferred)
+DreamMemory Life V2 — Life home entry simplification validation
 
 Source ref: feature/life-v2-mainline-2026-12-03
-Source SHA: 86ab15aa63989c6977da9ca48a5cbf09597787bf
-Expected source SHA at trigger: 86ab15aa63989c6977da9ca48a5cbf09597787bf
-Validation scope: life-feature
+Source SHA: 742d566ad72ac05a045935ffa0205cc417a332d6
+Expected source SHA at trigger: 742d566ad72ac05a045935ffa0205cc417a332d6
+Validation scope: app-compile
 Instrumentation class:
 JVM test classes:
 Run JVM tests: no
 Deliver APK: no
 
-The previously prepared app-compile request for premature home quick-tool integration has been superseded and must not be used. The old-home UI and navigation changes were reverted because the home redesign has not yet been approved/implemented.
+This batch changes LifeHomeScreen.kt inside :dm-app. The previous life-feature scope only builds :feature:life and does not compile this screen, so it is not valid evidence for this change.
 
-Validate the exact immutable source SHA. Run :feature:life:assembleDebug, including :feature:life-domain and :core:designsystem dependencies. This does not compile dm-app, build an APK, run tests, or launch an emulator. Do not modify the source branch while this request is running.
+Validate the exact immutable Source SHA with :dm-app:compileDebugKotlin. This is a compile-only development gate: it does not build an APK, run instrumentation tests, or launch an emulator. Known unrelated app compile failures may still exist; if compilation fails, preserve the complete log and isolate Life-related diagnostics from other modules. Do not modify the source branch while this request is running.
