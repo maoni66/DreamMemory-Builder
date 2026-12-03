@@ -1,8 +1,8 @@
 DreamMemory Life V2 — application compile and instrumentation compile gate
 
 Source ref: feature/life-v2-mainline-2026-12-03
-Source SHA: 4e06c9c67877f0edb03b4157505166be84a5f4fb
-Expected source SHA at trigger: 4e06c9c67877f0edb03b4157505166be84a5f4fb
+Source SHA: 849333b67a4a5629d382579ae613553be1ee2fba
+Expected source SHA at trigger: 849333b67a4a5629d382579ae613553be1ee2fba
 Validation scope: life-domain
 Instrumentation class:
 JVM test classes:
