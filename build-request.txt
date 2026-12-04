@@ -1,12 +1,12 @@
 DreamMemory integrated app compile — conversation bubble / offline decoration verification
 
 Source ref: feature/life-validation-host
-Source SHA: 9239ec9594b60634dc490f7bee9f73ea29c603a5
-Expected source SHA at trigger: 9239ec9594b60634dc490f7bee9f73ea29c603a5
+Source SHA: ac3b88fc6d91ae38257b36db146f3e279037c94c
+Expected source SHA at trigger: ac3b88fc6d91ae38257b36db146f3e279037c94c
 Validation scope: app-compile
 Instrumentation class:
 JVM test classes:
 Run JVM tests: no
 Deliver APK: no
 
-Compile the integrated :dm-app Kotlin sources and :dm-app AndroidTest Kotlin sources against this exact immutable source SHA. This verifies the conversation bubble Compose changes, bundled APK assets, and the new offline asset integrity instrumentation test at compile time. Do not use the temporary :life-validation-app host for this change. This scope does not execute Android instrumentation tests, package an APK, or perform emulator acceptance. Upload both compile logs and reports. Do not modify the source branch while this validation is running.
+Compile the integrated :dm-app Kotlin sources and :dm-app AndroidTest Kotlin sources against this exact immutable source SHA. This verifies the conversation bubble Compose changes, bundled APK assets, and the new offline asset integrity instrumentation test at compile time. The source also includes a Gradle 9.4.1 Kotlin DSL fix required to configure the unrelated validation-host project during root project configuration. Do not use the temporary :life-validation-app host for this change. This scope does not execute Android instrumentation tests, package an APK, or perform emulator acceptance. Upload both compile logs and reports. Do not modify the source branch while this validation is running.
