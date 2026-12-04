@@ -1,14 +1,14 @@
-DreamMemory integrated app compile — formal Gradle project graph and conversation decoration verification
+DreamMemory integrated app compile — formal app compile after cross-module repair batch
 
 Source ref: feature/life-validation-host
-Source SHA: b642612a941d3c964052716ea171c2d5385d9faa
-Expected source SHA at trigger: b642612a941d3c964052716ea171c2d5385d9faa
+Source SHA: 390cf11b35eeb194cd5763cc8e9c4bb324618db1
+Expected source SHA at trigger: 390cf11b35eeb194cd5763cc8e9c4bb324618db1
 Validation scope: app-compile
 Instrumentation class:
 JVM test classes:
 Run JVM tests: no
 Deliver APK: no
 
-Compile the integrated :dm-app Kotlin sources and :dm-app AndroidTest Kotlin sources against this exact immutable source SHA. The formal Gradle project graph includes only product modules (:core:designsystem, :feature:life-domain, :feature:life, :dm-app). The temporary :life-validation-app source directory is intentionally preserved but excluded from settings.gradle.kts, so its build script cannot participate in root configuration. Verify that Gradle configures and compiles :dm-app without configuring the temporary host. This also verifies the conversation bubble Compose changes, bundled chat decoration assets, and offline asset integrity instrumentation test at compile time.
+Compile the integrated :dm-app Kotlin sources and :dm-app AndroidTest Kotlin sources against this exact immutable source SHA. The formal Gradle project graph includes only product modules (:core:designsystem, :feature:life-domain, :feature:life, :dm-app). The temporary :life-validation-app source directory is intentionally preserved but excluded from settings.gradle.kts, so its build script cannot participate in root configuration. Verify that Gradle configures and compiles :dm-app without configuring the temporary host. This compile pass is intended to produce a fresh, SHA-accurate diagnostic set after the current cross-module repair batch. Compile both main-source and AndroidTest Kotlin sources.
 
 Do not run JVM or Android instrumentation tests, do not package or deliver an APK, and do not perform emulator acceptance in this compile-only scope. Upload both main-source and AndroidTest compile logs and reports. The source SHA is immutable for this run; do not modify the source branch while validation is running.
