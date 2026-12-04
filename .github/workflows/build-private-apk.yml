@@ -268,7 +268,7 @@ jobs:
           fi
 
       - name: Run JVM unit tests
-        if: steps.request.outputs.needs_build == 'true' && steps.request.outputs.validation_scope != 'database' && steps.request.outputs.validation_scope != 'life-domain' && steps.request.outputs.validation_scope != 'life-feature' && steps.request.outputs.run_jvm_tests == 'yes'
+        if: steps.request.outputs.needs_build == 'true' && steps.request.outputs.validation_scope != 'database' && steps.request.outputs.validation_scope != 'life-domain' && steps.request.outputs.validation_scope != 'life-feature' && steps.request.outputs.validation_scope != 'app-compile' && steps.request.outputs.run_jvm_tests == 'yes'
         # Cold Room/KSP generation needs a larger memory and time budget; development builds may select exact JVM test classes.
         timeout-minutes: 45
         env:
@@ -312,7 +312,7 @@ jobs:
       # Legacy migration tests were removed with the clean schema baseline.
       # Keep APK delivery independent from slow/unreliable emulator startup.
       - name: Build debug APK
-        if: steps.request.outputs.needs_build == 'true' && steps.request.outputs.validation_scope != 'database' && steps.request.outputs.validation_scope != 'life-domain' && steps.request.outputs.validation_scope != 'life-feature'
+        if: steps.request.outputs.needs_build == 'true' && steps.request.outputs.validation_scope != 'database' && steps.request.outputs.validation_scope != 'life-domain' && steps.request.outputs.validation_scope != 'life-feature' && steps.request.outputs.validation_scope != 'app-compile'
         timeout-minutes: 60
         shell: bash
         run: |
