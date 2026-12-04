@@ -1,8 +1,8 @@
 DreamMemory integrated app compile — conversation bubble / offline decoration verification
 
 Source ref: feature/life-validation-host
-Source SHA: efa01de39616997cd0f67168957eab8620d474b6
-Expected source SHA at trigger: efa01de39616997cd0f67168957eab8620d474b6
+Source SHA: 9239ec9594b60634dc490f7bee9f73ea29c603a5
+Expected source SHA at trigger: 9239ec9594b60634dc490f7bee9f73ea29c603a5
 Validation scope: app-compile
 Instrumentation class:
 JVM test classes:
