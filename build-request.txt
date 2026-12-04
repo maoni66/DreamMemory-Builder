@@ -1,14 +1,14 @@
-DreamMemory Life isolated validation host — first compile and APK gate
+DreamMemory Life isolated validation host — APK + emulator gate
 
 Source ref: feature/life-validation-host
-Source SHA: 350c602fe72605fa76fbb887d744877eef57c161
-Expected source SHA at trigger: 350c602fe72605fa76fbb887d744877eef57c161
+Source SHA: 5c29bc6d6c1bd50a7c6f75186b8f0b1f7b085ca6
+Expected source SHA at trigger: 5c29bc6d6c1bd50a7c6f75186b8f0b1f7b085ca6
 Validation scope: life-app
 Instrumentation class:
 JVM test classes:
 Run JVM tests: no
 Deliver APK: no
 
-Build only the isolated :life-validation-app application module. Do not build :dm-app, do not run the full application duplicate-class check, and do not run unrelated application JVM/instrumentation tests. The validation host selectively compiles Life screens/repositories and the shared Room data layer from the source repository, uses the real current Room schema (v81), and stores data in its own life-validation.db file. This first gate verifies dependency isolation and whether an installable APK can be assembled; it does not yet claim full Life feature coverage, historical Room migration coverage, or emulator acceptance.
+Build only :life-validation-app, then run :life-validation-app:connectedDebugAndroidTest on the workflow's fixed Pixel 2 / API 35 Google APIs emulator. Do not build :dm-app, do not run its duplicate-class check, and do not run unrelated application JVM/instrumentation tests. The validation host selectively compiles the actual Life screens, repositories, and shared Room data sources from the source repository. It uses the real current Room schema (v81) and a separate life-validation.db file. Instrumentation covers host startup/Compose content attachment and Notebook Room persistence across database close/reopen.
 
-The requested source commit is immutable. Do not modify this source branch while the build is running.
+This gate does not yet verify the historical Room migration chain from earlier schema versions or constitute final full-device acceptance of every Life workflow. Upload the isolated APK, Gradle log, and instrumentation reports. The requested source commit is immutable; do not modify this source branch while the build is running.
