@@ -11,7 +11,7 @@ Deliver APK: no
 
 This batch moves Big Text Board, pickup codes and price comparison into the Home quick-tools area. Home shortcuts navigate to the existing Life screens through LifeSearchTarget; no duplicate repository, storage or business logic is introduced. The obsolete copies of these three tiles are removed from the Life tool grid. Big Text Board gains the same deep-link entry handling already used by pickup codes and comparison.
 
-MainActivity instrumentation coverage is added for the pickup-code and comparison Home shortcut routes.
+MainActivity instrumentation coverage is added for the Big Text Board, pickup-code and comparison Home shortcut routes.
 
 The preceding Life V2 implementation remains in this exact source snapshot, including the RECIPE dedicated notebook entry backed by the existing global RecipeRepository/RecipeDao, the v80→v81 migration, contextual Random Review entry and Life home filter simplification.
 
