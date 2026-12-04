@@ -1,18 +1,18 @@
-DreamMemory Life V2 — dedicated Cycle and Anniversary notebook integration
+DreamMemory Life V2 — shared recipe notebook integration
 
 Source ref: feature/life-v2-mainline-2026-12-03
-Source SHA: 1052fd48a384abd1943b5f63f6babbac98498fee
-Expected source SHA at trigger: 1052fd48a384abd1943b5f63f6babbac98498fee
+Source SHA: 47bd6b4f060fdc380ef507ae608b4bc51dbf0a5c
+Expected source SHA at trigger: 47bd6b4f060fdc380ef507ae608b4bc51dbf0a5c
 Validation scope: app-compile
 Instrumentation class:
 JVM test classes:
 Run JVM tests: no
 Deliver APK: no
 
-This batch changes LifeScreen.kt, NotebookRepository.kt, DreamMemoryDatabase.kt, DreamMemoryApplication.kt and adds the v79→v80 migration plus targeted Android instrumentation tests.
+This batch adds the RECIPE dedicated notebook entry while retaining the global RecipeRepository/RecipeDao data model, links from Life entries and the single global pantry inventory. It adds the v80→v81 migration and targeted Android instrumentation coverage, and preserves the preceding v79→v80 Cycle/Anniversary migration.
 
-Validate the exact immutable Source SHA with:
+Validate this exact immutable Source SHA with:
 - :dm-app:compileDebugKotlin
 - :dm-app:compileDebugAndroidTestKotlin
 
-This is a compile-only development gate. It does not execute instrumentation tests, build a deliverable APK, or launch an emulator. The new migration and repository instrumentation tests still require execution in the later targeted test gate. If compilation fails, preserve the complete log and isolate Life-related diagnostics from unrelated app failures. Do not modify the source branch while this request is running.
+This is a compile-only development gate. It does not execute instrumentation tests, build a deliverable APK, or launch an emulator. The migration and repository instrumentation tests still require execution in the targeted test gate. If compilation fails, preserve the complete log and isolate Life-related diagnostics from unrelated app failures. Do not modify the source branch while this request is running.
