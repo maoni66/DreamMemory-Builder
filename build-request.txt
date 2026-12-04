@@ -1,15 +1,15 @@
-DreamMemory Life V2 — home quick tools and integrated Life navigation
+DreamMemory Life V2 — compile triage after Room DAO duplicate fix
 
 Source ref: feature/life-v2-mainline-2026-12-03
-Source SHA: 343f07fad8839d34a4d6dd88d3c735c4b2b152ef
-Expected source SHA at trigger: 343f07fad8839d34a4d6dd88d3c735c4b2b152ef
+Source SHA: 89856d46e37a8f7db53945f4d97bc089f450e3db
+Expected source SHA at trigger: 89856d46e37a8f7db53945f4d97bc089f450e3db
 Validation scope: app-compile
 Instrumentation class:
 JVM test classes:
 Run JVM tests: no
 Deliver APK: no
 
-This batch moves Big Text Board, pickup codes and price comparison into the Home quick-tools area. Home shortcuts navigate to the existing Life screens through LifeSearchTarget; no duplicate repository, storage or business logic is introduced. The obsolete copies of these three tiles are removed from the Life tool grid. Big Text Board gains the same deep-link entry handling already used by pickup codes and comparison.
+This source snapshot preserves the Home quick-tools integration and removes a confirmed duplicate MediaLibraryDao.observeEditions declaration discovered by Builder run #1223. The prior integrated app compile exposed 293 compiler diagnostics across 37 app source files; this next compile is a diagnostic gate to confirm the DAO conflict is cleared and expose the remaining first-order failures. Home shortcuts navigate to the existing Life screens through LifeSearchTarget; no duplicate repository, storage or business logic is introduced. The obsolete copies of these three tiles are removed from the Life tool grid. Big Text Board gains the same deep-link entry handling already used by pickup codes and comparison.
 
 MainActivity instrumentation coverage is added for the Big Text Board, pickup-code and comparison Home shortcut routes.
 
@@ -19,4 +19,4 @@ Validate this exact immutable Source SHA with:
 - :dm-app:compileDebugKotlin
 - :dm-app:compileDebugAndroidTestKotlin
 
-The app-compile workflow must compile both production and Android instrumentation Kotlin sources and upload both logs. This is a compile-only development gate: it does not execute tests, build a deliverable APK, or launch an emulator. Run targeted migration/navigation instrumentation tests in the subsequent test gate. Do not modify the source branch while this request is running.
+The app-compile workflow must compile production Kotlin first, then Android instrumentation Kotlin only if production compilation succeeds, and upload both logs. This scope is compile-only; duplicate-class checks, JVM tests and APK assembly must remain skipped. This is a compile-only development gate: it does not execute tests, build a deliverable APK, or launch an emulator. Run targeted migration/navigation instrumentation tests in the subsequent test gate. Do not modify the source branch while this request is running.
