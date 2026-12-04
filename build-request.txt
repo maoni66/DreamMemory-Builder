@@ -1,22 +1,14 @@
-DreamMemory Life V2 — compile triage after Inbox dialog scope repair
+DreamMemory Life isolated validation host — first compile and APK gate
 
-Source ref: feature/life-v2-mainline-2026-12-03
-Source SHA: 024ff1057ead41d8231f4983e236bd0f77ad6105
-Expected source SHA at trigger: 024ff1057ead41d8231f4983e236bd0f77ad6105
-Validation scope: app-compile
+Source ref: feature/life-validation-host
+Source SHA: 350c602fe72605fa76fbb887d744877eef57c161
+Expected source SHA at trigger: 350c602fe72605fa76fbb887d744877eef57c161
+Validation scope: life-app
 Instrumentation class:
 JVM test classes:
 Run JVM tests: no
 Deliver APK: no
 
-This source snapshot preserves the Home quick-tools integration, removes the duplicate MediaLibraryDao.observeEditions declaration, and moves the Inbox duplicate-capture dialog into its owning composable scope. Builder run #1224 exposed 288 compiler diagnostics across multiple app feature areas; this compile is a diagnostic gate to verify the Inbox scope repair and expose remaining first-order failures. Home shortcuts navigate to the existing Life screens through LifeSearchTarget; no duplicate repository, storage or business logic is introduced. The obsolete copies of these three tiles are removed from the Life tool grid. Big Text Board gains the same deep-link entry handling already used by pickup codes and comparison.
+Build only the isolated :life-validation-app application module. Do not build :dm-app, do not run the full application duplicate-class check, and do not run unrelated application JVM/instrumentation tests. The validation host selectively compiles Life screens/repositories and the shared Room data layer from the source repository, uses the real current Room schema (v81), and stores data in its own life-validation.db file. This first gate verifies dependency isolation and whether an installable APK can be assembled; it does not yet claim full Life feature coverage, historical Room migration coverage, or emulator acceptance.
 
-MainActivity instrumentation coverage is added for the Big Text Board, pickup-code and comparison Home shortcut routes.
-
-The preceding Life V2 implementation remains in this exact source snapshot, including the RECIPE dedicated notebook entry backed by the existing global RecipeRepository/RecipeDao, the v80→v81 migration, contextual Random Review entry and Life home filter simplification.
-
-Validate this exact immutable Source SHA with:
-- :dm-app:compileDebugKotlin
-- :dm-app:compileDebugAndroidTestKotlin
-
-The app-compile workflow must compile production Kotlin first, then Android instrumentation Kotlin only if production compilation succeeds, and upload both logs. This scope is compile-only; duplicate-class checks, JVM tests and APK assembly must remain skipped. This is a compile-only development gate: it does not execute tests, build a deliverable APK, or launch an emulator. Run targeted migration/navigation instrumentation tests in the subsequent test gate. Do not modify the source branch while this request is running.
+The requested source commit is immutable. Do not modify this source branch while the build is running.
