@@ -1,14 +1,18 @@
-DreamMemory Life V2 — Life home entry simplification validation
+DreamMemory Life V2 — dedicated Cycle and Anniversary notebook integration
 
 Source ref: feature/life-v2-mainline-2026-12-03
-Source SHA: a9e118b9e57e630ee993f0696be9771d5778dbc7
-Expected source SHA at trigger: a9e118b9e57e630ee993f0696be9771d5778dbc7
+Source SHA: 1052fd48a384abd1943b5f63f6babbac98498fee
+Expected source SHA at trigger: 1052fd48a384abd1943b5f63f6babbac98498fee
 Validation scope: app-compile
 Instrumentation class:
 JVM test classes:
 Run JVM tests: no
 Deliver APK: no
 
-This batch changes LifeHomeScreen.kt inside :dm-app. The previous life-feature scope only builds :feature:life and does not compile this screen, so it is not valid evidence for this change.
+This batch changes LifeScreen.kt, NotebookRepository.kt, DreamMemoryDatabase.kt, DreamMemoryApplication.kt and adds the v79→v80 migration plus targeted Android instrumentation tests.
 
-Validate the exact immutable Source SHA with :dm-app:compileDebugKotlin. This is a compile-only development gate: it does not build an APK, run instrumentation tests, or launch an emulator. Known unrelated app compile failures may still exist; if compilation fails, preserve the complete log and isolate Life-related diagnostics from other modules. Do not modify the source branch while this request is running.
+Validate the exact immutable Source SHA with:
+- :dm-app:compileDebugKotlin
+- :dm-app:compileDebugAndroidTestKotlin
+
+This is a compile-only development gate. It does not execute instrumentation tests, build a deliverable APK, or launch an emulator. The new migration and repository instrumentation tests still require execution in the later targeted test gate. If compilation fails, preserve the complete log and isolate Life-related diagnostics from unrelated app failures. Do not modify the source branch while this request is running.
