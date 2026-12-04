@@ -1,15 +1,15 @@
-DreamMemory Life V2 — compile triage after Room DAO duplicate fix
+DreamMemory Life V2 — compile triage after Inbox dialog scope repair
 
 Source ref: feature/life-v2-mainline-2026-12-03
-Source SHA: 89856d46e37a8f7db53945f4d97bc089f450e3db
-Expected source SHA at trigger: 89856d46e37a8f7db53945f4d97bc089f450e3db
+Source SHA: 024ff1057ead41d8231f4983e236bd0f77ad6105
+Expected source SHA at trigger: 024ff1057ead41d8231f4983e236bd0f77ad6105
 Validation scope: app-compile
 Instrumentation class:
 JVM test classes:
 Run JVM tests: no
 Deliver APK: no
 
-This source snapshot preserves the Home quick-tools integration and removes a confirmed duplicate MediaLibraryDao.observeEditions declaration discovered by Builder run #1223. The prior integrated app compile exposed 293 compiler diagnostics across 37 app source files; this next compile is a diagnostic gate to confirm the DAO conflict is cleared and expose the remaining first-order failures. Home shortcuts navigate to the existing Life screens through LifeSearchTarget; no duplicate repository, storage or business logic is introduced. The obsolete copies of these three tiles are removed from the Life tool grid. Big Text Board gains the same deep-link entry handling already used by pickup codes and comparison.
+This source snapshot preserves the Home quick-tools integration, removes the duplicate MediaLibraryDao.observeEditions declaration, and moves the Inbox duplicate-capture dialog into its owning composable scope. Builder run #1224 exposed 288 compiler diagnostics across multiple app feature areas; this compile is a diagnostic gate to verify the Inbox scope repair and expose remaining first-order failures. Home shortcuts navigate to the existing Life screens through LifeSearchTarget; no duplicate repository, storage or business logic is introduced. The obsolete copies of these three tiles are removed from the Life tool grid. Big Text Board gains the same deep-link entry handling already used by pickup codes and comparison.
 
 MainActivity instrumentation coverage is added for the Big Text Board, pickup-code and comparison Home shortcut routes.
 
