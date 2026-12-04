@@ -1,14 +1,12 @@
-DreamMemory Life isolated validation host — APK + emulator gate
+DreamMemory integrated app compile — conversation bubble / offline decoration verification
 
 Source ref: feature/life-validation-host
-Source SHA: baf0940d900cddb6361955949d5912e85646774d
-Expected source SHA at trigger: baf0940d900cddb6361955949d5912e85646774d
-Validation scope: life-app
+Source SHA: 8fb230de2ef96d869107a73b4bf8208960ad7012
+Expected source SHA at trigger: 8fb230de2ef96d869107a73b4bf8208960ad7012
+Validation scope: app-compile
 Instrumentation class:
 JVM test classes:
 Run JVM tests: no
 Deliver APK: no
 
-Build only :life-validation-app, then run :life-validation-app:connectedDebugAndroidTest on the workflow's fixed Pixel 2 / API 35 Google APIs emulator. Do not build :dm-app, do not run its duplicate-class check, and do not run unrelated application JVM/instrumentation tests. The validation host selectively compiles the actual Life screens, repositories, and shared Room data sources from the source repository. It uses the real current Room schema (v81) and a separate life-validation.db file. Instrumentation covers host startup/Compose content attachment and Notebook Room persistence across database close/reopen.
-
-This gate does not yet verify the historical Room migration chain from earlier schema versions or constitute final full-device acceptance of every Life workflow. Upload the isolated APK, Gradle log, and instrumentation reports. The requested source commit is immutable; do not modify this source branch while the build is running.
+Compile the integrated :dm-app Kotlin sources and :dm-app AndroidTest Kotlin sources against this exact immutable source SHA. This verifies the conversation bubble Compose changes, bundled APK assets, and the new offline asset integrity instrumentation test at compile time. Do not use the temporary :life-validation-app host for this change. This scope does not execute Android instrumentation tests, package an APK, or perform emulator acceptance. Upload both compile logs and reports. Do not modify the source branch while this validation is running.
