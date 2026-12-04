@@ -1,8 +1,8 @@
 DreamMemory Life isolated validation host — APK + emulator gate
 
 Source ref: feature/life-validation-host
-Source SHA: 9b03e20499de274ad6a5e96314a1fa66a3bfa386
-Expected source SHA at trigger: 9b03e20499de274ad6a5e96314a1fa66a3bfa386
+Source SHA: d7c7311c06a0ac0d1c72539c5e0f83fce5473e04
+Expected source SHA at trigger: d7c7311c06a0ac0d1c72539c5e0f83fce5473e04
 Validation scope: life-app
 Instrumentation class:
 JVM test classes:
