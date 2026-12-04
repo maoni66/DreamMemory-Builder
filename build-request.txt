@@ -1,8 +1,8 @@
 DreamMemory Life V2 — home quick tools and integrated Life navigation
 
 Source ref: feature/life-v2-mainline-2026-12-03
-Source SHA: 7d9ef29d65f53103a657f5f697ad310e09850cfe
-Expected source SHA at trigger: 7d9ef29d65f53103a657f5f697ad310e09850cfe
+Source SHA: e19b8ac0355423908f2fa9f9d46605d980c72a21
+Expected source SHA at trigger: e19b8ac0355423908f2fa9f9d46605d980c72a21
 Validation scope: app-compile
 Instrumentation class:
 JVM test classes:
