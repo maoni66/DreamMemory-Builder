@@ -1,20 +1,22 @@
-DreamMemory Life V2 — shared recipe notebook and contextual review entry
+DreamMemory Life V2 — home quick tools and integrated Life navigation
 
 Source ref: feature/life-v2-mainline-2026-12-03
-Source SHA: ed26bf7038bc339b25389760a3399f033b15c9b1
-Expected source SHA at trigger: ed26bf7038bc339b25389760a3399f033b15c9b1
+Source SHA: 7d9ef29d65f53103a657f5f697ad310e09850cfe
+Expected source SHA at trigger: 7d9ef29d65f53103a657f5f697ad310e09850cfe
 Validation scope: app-compile
 Instrumentation class:
 JVM test classes:
 Run JVM tests: no
 Deliver APK: no
 
-This batch adds the RECIPE dedicated notebook entry while retaining the global RecipeRepository/RecipeDao data model, Life entry recipeId links and the single global pantry inventory. It adds the v80→v81 migration and targeted Android instrumentation coverage, and preserves the preceding v79→v80 Cycle/Anniversary migration.
+This batch moves Big Text Board, pickup codes and price comparison into the Home quick-tools area. Home shortcuts navigate to the existing Life screens through LifeSearchTarget; no duplicate repository, storage or business logic is introduced. The obsolete copies of these three tiles are removed from the Life tool grid. Big Text Board gains the same deep-link entry handling already used by pickup codes and comparison.
 
-It also moves Random Review from the old Life tool grid to a low-emphasis Life Home title-area entry, reusing the existing RandomReviewScreen and all three review modes. Big Text Board, pickup codes and price comparison remain in place until their Home quick-tool replacements are implemented.
+MainActivity instrumentation coverage is added for the pickup-code and comparison Home shortcut routes.
+
+The preceding Life V2 implementation remains in this exact source snapshot, including the RECIPE dedicated notebook entry backed by the existing global RecipeRepository/RecipeDao, the v80→v81 migration, contextual Random Review entry and Life home filter simplification.
 
 Validate this exact immutable Source SHA with:
 - :dm-app:compileDebugKotlin
 - :dm-app:compileDebugAndroidTestKotlin
 
-This is a compile-only development gate. It does not execute instrumentation tests, build a deliverable APK, or launch an emulator. The migration and repository instrumentation tests still require execution in the targeted test gate. If compilation fails, preserve the complete log and isolate Life-related diagnostics from unrelated app failures. Do not modify the source branch while this request is running.
+The app-compile workflow must compile both production and Android instrumentation Kotlin sources and upload both logs. This is a compile-only development gate: it does not execute tests, build a deliverable APK, or launch an emulator. Run targeted migration/navigation instrumentation tests in the subsequent test gate. Do not modify the source branch while this request is running.
