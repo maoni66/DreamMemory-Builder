@@ -1,15 +1,17 @@
-DreamMemory Life V2 — shared recipe notebook integration
+DreamMemory Life V2 — shared recipe notebook and contextual review entry
 
 Source ref: feature/life-v2-mainline-2026-12-03
-Source SHA: 47bd6b4f060fdc380ef507ae608b4bc51dbf0a5c
-Expected source SHA at trigger: 47bd6b4f060fdc380ef507ae608b4bc51dbf0a5c
+Source SHA: ed26bf7038bc339b25389760a3399f033b15c9b1
+Expected source SHA at trigger: ed26bf7038bc339b25389760a3399f033b15c9b1
 Validation scope: app-compile
 Instrumentation class:
 JVM test classes:
 Run JVM tests: no
 Deliver APK: no
 
-This batch adds the RECIPE dedicated notebook entry while retaining the global RecipeRepository/RecipeDao data model, links from Life entries and the single global pantry inventory. It adds the v80→v81 migration and targeted Android instrumentation coverage, and preserves the preceding v79→v80 Cycle/Anniversary migration.
+This batch adds the RECIPE dedicated notebook entry while retaining the global RecipeRepository/RecipeDao data model, Life entry recipeId links and the single global pantry inventory. It adds the v80→v81 migration and targeted Android instrumentation coverage, and preserves the preceding v79→v80 Cycle/Anniversary migration.
+
+It also moves Random Review from the old Life tool grid to a low-emphasis Life Home title-area entry, reusing the existing RandomReviewScreen and all three review modes. Big Text Board, pickup codes and price comparison remain in place until their Home quick-tool replacements are implemented.
 
 Validate this exact immutable Source SHA with:
 - :dm-app:compileDebugKotlin
