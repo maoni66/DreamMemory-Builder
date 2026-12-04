@@ -212,6 +212,13 @@ jobs:
           set -o pipefail
           gradle :dm-app:compileDebugKotlin --no-configuration-cache --stacktrace --console=plain 2>&1 | tee "$RUNNER_TEMP/app-compile-validation.log"
 
+      - name: Compile integrated Android app instrumentation sources
+        if: steps.request.outputs.needs_build == 'true' && steps.request.outputs.validation_scope == 'app-compile'
+        shell: bash
+        run: |
+          set -o pipefail
+          gradle :dm-app:compileDebugAndroidTestKotlin --no-configuration-cache --stacktrace --console=plain 2>&1 | tee "$RUNNER_TEMP/app-android-test-compile-validation.log"
+
       - name: Upload integrated app compile report
         if: always() && steps.request.outputs.validation_scope == 'app-compile'
         uses: actions/upload-artifact@v6
@@ -219,6 +226,7 @@ jobs:
           name: app-compile-validation-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
             ${{ runner.temp }}/app-compile-validation.log
+            ${{ runner.temp }}/app-android-test-compile-validation.log
             dm-app/build/reports/**
           if-no-files-found: warn
           retention-days: 14
