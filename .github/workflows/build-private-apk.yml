@@ -412,7 +412,7 @@ jobs:
           retention-days: 14
 
       - name: Restore Gradle 9.4.1 for new DreamMemory app instrumentation tests
-        if: steps.request.outputs.needs_build == 'true' && (steps.request.outputs.validation_scope == 'quick' || steps.request.outputs.validation_scope == 'app' || steps.request.outputs.validation_scope == 'emulator' || steps.request.outputs.validation_scope == 'full')
+        if: steps.request.outputs.needs_build == 'true' && (steps.request.outputs.validation_scope == 'quick' || steps.request.outputs.validation_scope == 'life-app' || steps.request.outputs.validation_scope == 'app' || steps.request.outputs.validation_scope == 'emulator' || steps.request.outputs.validation_scope == 'full')
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "9.4.1"
@@ -432,6 +432,33 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
           ls -l /dev/kvm
+
+      - name: Run isolated Life validation host on fixed Pixel 2 emulator
+        if: steps.request.outputs.needs_build == 'true' && steps.request.outputs.validation_scope == 'life-app'
+        timeout-minutes: 35
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_2
+          emulator-boot-timeout: 900
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          disable-animations: true
+          script: |
+            gradle :life-validation-app:connectedDebugAndroidTest --stacktrace --console=plain
+
+      - name: Upload Life validation emulator evidence
+        if: always() && steps.request.outputs.validation_scope == 'life-app'
+        uses: actions/upload-artifact@v6
+        with:
+          name: life-validation-emulator-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            life-validation-app/build/reports/androidTests/connected/**
+            life-validation-app/build/outputs/androidTest-results/connected/**
+            life-validation-app/build/reports/**
+          if-no-files-found: warn
+          retention-days: 14
 
       - name: Prepare Bash instrumentation runner script
         if: steps.request.outputs.needs_build == 'true' && (steps.request.outputs.validation_scope == 'app' || steps.request.outputs.validation_scope == 'emulator' || steps.request.outputs.validation_scope == 'full')
