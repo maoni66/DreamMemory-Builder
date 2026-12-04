@@ -49,8 +49,8 @@ jobs:
           validation_scope="$(awk -F': ' '/^Validation scope:/ {print $2; exit}' builder/build-request.txt)"
           validation_scope="${validation_scope:-full}"
           case "$validation_scope" in
-            database|apk|quick|life-domain|life-feature|app-compile|app|emulator|full) ;;
-            *) echo "Validation scope must be database, apk, quick, life-domain, life-feature, app-compile, app, emulator, or full."; exit 1 ;;
+            database|apk|quick|life-domain|life-feature|life-app|app-compile|app|emulator|full) ;;
+            *) echo "Validation scope must be database, apk, quick, life-domain, life-feature, life-app, app-compile, app, emulator, or full."; exit 1 ;;
           esac
           echo "validation_scope=$validation_scope" >> "$GITHUB_OUTPUT"
           instrumentation_class="$(awk -F': ' '/^Instrumentation class:/ {print $2; exit}' builder/build-request.txt)"
@@ -205,6 +205,26 @@ jobs:
           set -o pipefail
           gradle :feature:life:assembleDebug --no-configuration-cache --stacktrace --console=plain 2>&1 | tee "$RUNNER_TEMP/life-feature-validation.log"
 
+      - name: Assemble isolated Life validation APK
+        if: steps.request.outputs.needs_build == 'true' && steps.request.outputs.validation_scope == 'life-app'
+        timeout-minutes: 35
+        shell: bash
+        run: |
+          set -o pipefail
+          gradle :life-validation-app:assembleDebug --no-configuration-cache --stacktrace --console=plain 2>&1 | tee "$RUNNER_TEMP/life-validation-app.log"
+
+      - name: Upload isolated Life validation APK and reports
+        if: always() && steps.request.outputs.validation_scope == 'life-app'
+        uses: actions/upload-artifact@v6
+        with:
+          name: life-validation-app-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/life-validation-app.log
+            life-validation-app/build/outputs/apk/debug/**
+            life-validation-app/build/reports/**
+          if-no-files-found: warn
+          retention-days: 14
+
       - name: Compile integrated Android app Kotlin sources
         if: steps.request.outputs.needs_build == 'true' && steps.request.outputs.validation_scope == 'app-compile'
         shell: bash
@@ -268,7 +288,7 @@ jobs:
           fi
 
       - name: Run JVM unit tests
-        if: steps.request.outputs.needs_build == 'true' && steps.request.outputs.validation_scope != 'database' && steps.request.outputs.validation_scope != 'life-domain' && steps.request.outputs.validation_scope != 'life-feature' && steps.request.outputs.validation_scope != 'app-compile' && steps.request.outputs.run_jvm_tests == 'yes'
+        if: steps.request.outputs.needs_build == 'true' && steps.request.outputs.validation_scope != 'database' && steps.request.outputs.validation_scope != 'life-domain' && steps.request.outputs.validation_scope != 'life-feature' && steps.request.outputs.validation_scope != 'life-app' && steps.request.outputs.validation_scope != 'app-compile' && steps.request.outputs.run_jvm_tests == 'yes'
         # Cold Room/KSP generation needs a larger memory and time budget; development builds may select exact JVM test classes.
         timeout-minutes: 45
         env:
