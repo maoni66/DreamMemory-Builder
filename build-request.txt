@@ -1,14 +1,14 @@
-DreamMemory integrated app compile — verify Prism4j KAPT source visibility fix
+DreamMemory integrated app compile — verify Prism4j 2.0.0 annotation API fix
 
 Source ref: feature/life-validation-host
-Source SHA: 17222dc23f2c8464ba56a89f9220ede3f01fd465
-Expected source SHA at trigger: 17222dc23f2c8464ba56a89f9220ede3f01fd465
+Source SHA: d5d50f4a1f58fae47081f937a0edc2e75213a8bd
+Expected source SHA at trigger: d5d50f4a1f58fae47081f937a0edc2e75213a8bd
 Validation scope: app-compile
 Instrumentation class:
 JVM test classes:
 Run JVM tests: no
 Deliver APK: no
 
-Compile the integrated :dm-app Kotlin sources and :dm-app AndroidTest Kotlin sources against this exact immutable source SHA. The previous exact-SHA run #1238 reached Kotlin compilation but Prism4j Bundler failed because its @PrismBundle host was a Java source file placed behind KAPT. The host is now Kotlin so KAPT can process its annotation stub. Confirm that the Prism4j processor now generates MarkdownGrammarLocator and that :dm-app main Kotlin compilation proceeds. The formal Gradle project graph includes only product modules (:core:designsystem, :feature:life-domain, :dm-app). The temporary :life-validation-app source directory is intentionally preserved but excluded from settings.gradle.kts, so its build script cannot participate in root configuration.
+Compile the integrated :dm-app Kotlin sources and :dm-app AndroidTest Kotlin sources against this exact immutable source SHA. The previous exact-SHA run #1238 reached :dm-app:kaptGenerateStubsDebugKotlin and failed at MarkdownPrismBundle.java because Prism4j 2.0.0 defines the @PrismBundle language attribute as include() (singular), while the source used includes(). The source now matches the exact dependency API. Confirm that Prism4j Bundler processes the language list and generates MarkdownGrammarLocator, then continue compiling :dm-app main and AndroidTest Kotlin sources. The formal Gradle project graph includes only product modules (:core:designsystem, :feature:life-domain, :feature:life, :dm-app). The temporary :life-validation-app source directory is intentionally preserved but excluded from settings.gradle.kts, so its build script cannot participate in root configuration.
 
 Do not run JVM or Android instrumentation tests, do not package or deliver an APK, and do not perform emulator acceptance in this compile-only scope. Upload both main-source and AndroidTest compile logs and reports. The source SHA is immutable for this run; do not modify the source branch while validation is running.
