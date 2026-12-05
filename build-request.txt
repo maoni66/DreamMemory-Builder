@@ -1,8 +1,8 @@
 DreamMemory integrated app compile — Life, media category/audio edit and Markdown entry corrections
 
 Source ref: feature/life-v2-mainline-2026-12-03
-Source SHA: c516e310a96aa3de18e7c2ff886b185dedcb7068
-Expected source SHA at trigger: c516e310a96aa3de18e7c2ff886b185dedcb7068
+Source SHA: f941495f2e22dc3a25db582b08c3fe75e9118bed
+Expected source SHA at trigger: f941495f2e22dc3a25db582b08c3fe75e9118bed
 Validation scope: app-compile
 Instrumentation class:
 JVM test classes:
@@ -15,10 +15,9 @@ Deliver APK: no
 Compile the integrated :dm-app production Kotlin sources and :dm-app AndroidTest Kotlin sources against this exact immutable source SHA.
 
 This exact source snapshot additionally includes:
-- Life notebook and occurrence-date calendars fixed to Monday-first regardless of device Locale.
-- Removed the standalone Markdown tool tile from the Life notebook list while preserving legacy deep-link compatibility and stored documents.
-- Media library category filters aligned to the product taxonomy: books, visual (movie + TV), anime, music, games, other (including courses and podcast records). Stored mediaType values remain unchanged; no Room migration.
-- Added a Room-backed instrumentation test for grouped media library category filtering.
+- Media library's Other category includes legacy `audio` works, courses, podcasts and other works without changing stored types.
+- The work editor exposes Other Audio as a subtype under the Other category; edit selection maps existing `audio` works back to the same category/subtype.
+- Room-backed category query and Compose instrumentation coverage for legacy audio visibility and creation through the editor.
 
 This snapshot restores the previously implemented Nian notebook import under My / Personal Space:
 - Nian Markdown parser for notebook title, progress timestamps, response timestamps and tags.
