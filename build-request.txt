@@ -1,8 +1,8 @@
-DreamMemory integrated app compile — Life and media category corrections
+DreamMemory integrated app compile — Life, media category and Markdown entry corrections
 
 Source ref: feature/life-v2-mainline-2026-12-03
-Source SHA: 38922fa0bef7436eb60ab245967401478f1ae886
-Expected source SHA at trigger: 38922fa0bef7436eb60ab245967401478f1ae886
+Source SHA: e71ceeb288d2c19f098b958f8777894fb2818695
+Expected source SHA at trigger: e71ceeb288d2c19f098b958f8777894fb2818695
 Validation scope: app-compile
 Instrumentation class:
 JVM test classes:
@@ -10,6 +10,12 @@ Run JVM tests: no
 Deliver APK: no
 
 Compile the integrated :dm-app production Kotlin sources and :dm-app AndroidTest Kotlin sources against this exact immutable source SHA.
+
+This exact source snapshot additionally includes:
+- Life notebook and occurrence-date calendars fixed to Monday-first regardless of device Locale.
+- Removed the standalone Markdown tool tile from the Life notebook list while preserving legacy deep-link compatibility and stored documents.
+- Media library category filters aligned to the product taxonomy: books, visual (movie + TV), anime, music, games, other (including courses and podcast records). Stored mediaType values remain unchanged; no Room migration.
+- Added a Room-backed instrumentation test for grouped media library category filtering.
 
 This snapshot restores the previously implemented Nian notebook import under My / Personal Space:
 - Nian Markdown parser for notebook title, progress timestamps, response timestamps and tags.
