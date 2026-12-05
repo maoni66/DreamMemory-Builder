@@ -1,8 +1,8 @@
-DreamMemory integrated app compile — restore Nian notebook import on Life V2 branch
+DreamMemory integrated app compile — Life and media category corrections
 
 Source ref: feature/life-v2-mainline-2026-12-03
-Source SHA: 052e3c503c570963282d18733cc73e0ca6563988
-Expected source SHA at trigger: 052e3c503c570963282d18733cc73e0ca6563988
+Source SHA: 38922fa0bef7436eb60ab245967401478f1ae886
+Expected source SHA at trigger: 38922fa0bef7436eb60ab245967401478f1ae886
 Validation scope: app-compile
 Instrumentation class:
 JVM test classes:
