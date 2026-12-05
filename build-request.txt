@@ -1,8 +1,8 @@
-DreamMemory integrated app compile — Life, media library/shelf category corrections and Markdown entry cleanup
+DreamMemory integrated app compile — Life statistics correction, media categories and Nian import
 
 Source ref: feature/life-v2-mainline-2026-12-03
-Source SHA: a29b255493f6022550d12caba2b596748d2a0049
-Expected source SHA at trigger: a29b255493f6022550d12caba2b596748d2a0049
+Source SHA: e371cae996db11fea635b9ddc8005cd3dd6101c8
+Expected source SHA at trigger: e371cae996db11fea635b9ddc8005cd3dd6101c8
 Validation scope: app-compile
 Instrumentation class:
 JVM test classes:
@@ -36,3 +36,7 @@ This snapshot restores the previously implemented Nian notebook import under My 
 The prior integrated app compile attempts reported broad Kotlin compilation failures across multiple feature groups. Obtain exact current diagnostics, preserve full compiler output, and upload both main-source and AndroidTest compile logs/reports. Do not treat isolated feature-module compilation as proof that :dm-app compiles.
 
 Do not run JVM or Android instrumentation tests, do not package or deliver an APK, and do not perform emulator acceptance in this compile-only scope. The source SHA is immutable for this run; do not modify the source branch while validation is running.
+
+Life statistics correction included in this exact snapshot:
+- Daily activity counts entries and responses; the six-month record trend counts entries only.
+- Added a JVM regression assertion for a month containing one entry and one response.
