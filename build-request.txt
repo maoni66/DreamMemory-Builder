@@ -1,16 +1,25 @@
-DreamMemory integrated app compile — Life home action hierarchy correction
+DreamMemory integrated app compile — restore Nian notebook import on Life V2 branch
 
 Source ref: feature/life-v2-mainline-2026-12-03
-Source SHA: 429c5af145e477539a5e684af5f4e83d9aac2505
-Expected source SHA at trigger: 429c5af145e477539a5e684af5f4e83d9aac2505
+Source SHA: ddd25b76cb6eb4b02a4beb44eeaeab0858c19835
+Expected source SHA at trigger: ddd25b76cb6eb4b02a4beb44eeaeab0858c19835
 Validation scope: app-compile
 Instrumentation class:
 JVM test classes:
 Run JVM tests: no
 Deliver APK: no
 
-Compile the integrated :dm-app production Kotlin sources and :dm-app AndroidTest Kotlin sources against this exact immutable source SHA. This snapshot includes the Life V2 home action hierarchy correction: the primary header now exposes only Search and Statistics; Random Review remains available as a secondary action in the Life summary dialog. It also includes the latest documented Home shortcut migration and Inbox compile-blocker repair.
+Compile the integrated :dm-app production Kotlin sources and :dm-app AndroidTest Kotlin sources against this exact immutable source SHA.
 
-The prior integrated app compile attempts reported broad Kotlin compilation failures across multiple feature groups. Use this run to obtain the exact current diagnostics and identify remaining root causes by subsystem. Do not treat isolated feature-module compilation as proof that :dm-app compiles. Preserve full compiler output and upload both main-source and AndroidTest compile logs/reports.
+This snapshot restores the previously implemented Nian notebook import under My / Personal Space:
+- Nian Markdown parser for notebook title, progress timestamps, response timestamps and tags.
+- Preview and confirmation UI.
+- Transactional import into standard notebooks using existing Notebook/Response/Tag entities and repositories.
+- Response occurredAt is mapped from the source timestamp.
+- Re-import is idempotent and can add newly exported responses/tags without overwriting user-edited progress or response content.
+- Includes parser JVM tests, repository Room instrumentation tests (including incremental re-import), and MyScreen navigation instrumentation coverage.
+- No Room schema or migration changes and no new dependencies.
+
+The prior integrated app compile attempts reported broad Kotlin compilation failures across multiple feature groups. Obtain exact current diagnostics, preserve full compiler output, and upload both main-source and AndroidTest compile logs/reports. Do not treat isolated feature-module compilation as proof that :dm-app compiles.
 
 Do not run JVM or Android instrumentation tests, do not package or deliver an APK, and do not perform emulator acceptance in this compile-only scope. The source SHA is immutable for this run; do not modify the source branch while validation is running.
