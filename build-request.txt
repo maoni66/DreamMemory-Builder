@@ -1,8 +1,8 @@
 DreamMemory integrated app compile — Life, media and visual theme presets
 
 Source ref: feature/life-v2-mainline-2026-12-03
-Source SHA: e91e5d982c1388bf6242ef91cd933bd28fa132f3
-Expected source SHA at trigger: e91e5d982c1388bf6242ef91cd933bd28fa132f3
+Source SHA: b475e2da36dbedb915c2787abcf5ba70aca46473
+Expected source SHA at trigger: b475e2da36dbedb915c2787abcf5ba70aca46473
 Validation scope: app-compile
 Instrumentation class:
 JVM test classes:
@@ -52,3 +52,4 @@ Appearance theme work in this exact snapshot:
 - My settings exposes separate Material, Theme Style and Light/Dark selectors.
 - Added theme preset storage, palette independence, app-theme propagation and settings persistence test sources. No database schema changes.
 - Theme preset tests are source-only in this compile request; do not run JVM or Android instrumentation tests.
+- Added palette contrast regression assertions for all foreground/background pairs across all three visual presets and both light/dark modes (WCAG AA 4.5:1 target); test source is compile-only in this request.
