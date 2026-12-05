@@ -1,8 +1,8 @@
-DreamMemory integrated app compile — verify corrected MediaShelfScreen closing scopes
+DreamMemory integrated app compile — verify MediaShelfScreen function closure
 
 Source ref: feature/life-validation-host
-Source SHA: 06a5cfc05fb29b07fa2d19f7bc52fa92cb229e37
-Expected source SHA at trigger: 06a5cfc05fb29b07fa2d19f7bc52fa92cb229e37
+Source SHA: 2dca0bc7525a625903a21ff95074c654b71b9bf6
+Expected source SHA at trigger: 2dca0bc7525a625903a21ff95074c654b71b9bf6
 Validation scope: app-compile
 Instrumentation class:
 JVM test classes:
