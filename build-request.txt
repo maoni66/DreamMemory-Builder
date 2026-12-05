@@ -1,8 +1,8 @@
 DreamMemory integrated app compile — Life statistics correction, media categories and Nian import
 
 Source ref: feature/life-v2-mainline-2026-12-03
-Source SHA: e60fa2125b5a2b1f8c8c3245aa3effc8a532ec0c
-Expected source SHA at trigger: e60fa2125b5a2b1f8c8c3245aa3effc8a532ec0c
+Source SHA: f0c55ead9f1790e2b3ac5207c0158332a68278e1
+Expected source SHA at trigger: f0c55ead9f1790e2b3ac5207c0158332a68278e1
 Validation scope: app-compile
 Instrumentation class:
 JVM test classes:
@@ -37,7 +37,8 @@ The prior integrated app compile attempts reported broad Kotlin compilation fail
 
 Do not run JVM or Android instrumentation tests, do not package or deliver an APK, and do not perform emulator acceptance in this compile-only scope. The source SHA is immutable for this run; do not modify the source branch while validation is running.
 
-Life statistics corrections included in this exact snapshot:
+Life and media corrections included in this exact snapshot:
 - Daily activity counts entries and responses; the six-month record trend counts entries only.
 - Added a JVM regression assertion for a month containing one entry and one response.
 - The 14-day activity heatmap now scrolls to the matching visible timeline day when a day is selected.
+- Remote shelf progress lookup now selects playback for movie/TV, audio for music/other audio, and reader for other types; Room instrumentation covers remote movie playback progress.
