@@ -1,8 +1,8 @@
 DreamMemory integrated app compile — Life, media category/audio edit and Markdown entry corrections
 
 Source ref: feature/life-v2-mainline-2026-12-03
-Source SHA: f941495f2e22dc3a25db582b08c3fe75e9118bed
-Expected source SHA at trigger: f941495f2e22dc3a25db582b08c3fe75e9118bed
+Source SHA: 553b348b9100c7f8084d06a09e31fd2307c6de08
+Expected source SHA at trigger: 553b348b9100c7f8084d06a09e31fd2307c6de08
 Validation scope: app-compile
 Instrumentation class:
 JVM test classes:
