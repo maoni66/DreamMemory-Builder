@@ -1,8 +1,8 @@
 DreamMemory integrated app compile — Life, media and visual theme presets
 
 Source ref: feature/life-v2-mainline-2026-12-03
-Source SHA: 0bda6d59b9eb97194bbef8d70f5cbc2421362552
-Expected source SHA at trigger: 0bda6d59b9eb97194bbef8d70f5cbc2421362552
+Source SHA: efde261bfaca2657db20d9cf101335baff82d2f2
+Expected source SHA at trigger: efde261bfaca2657db20d9cf101335baff82d2f2
 Validation scope: app-compile
 Instrumentation class:
 JVM test classes:
@@ -53,3 +53,4 @@ Appearance theme work in this exact snapshot:
 - Added theme preset storage, palette independence, app-theme propagation and settings persistence test sources. No database schema changes.
 - Theme preset tests are source-only in this compile request; do not run JVM or Android instrumentation tests.
 - Added palette contrast regression assertions for all foreground/background pairs across all three visual presets and both light/dark modes (WCAG AA 4.5:1 target); test source is compile-only in this request.
+- Cross-module review found the shared color-scheme factory lives in :core:designsystem and is consumed by :dm-app; its visibility is now public so the app module can compile against it.
