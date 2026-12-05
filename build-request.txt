@@ -1,4 +1,4 @@
-DreamMemory integrated app compile — formal app compile after cross-module repair batch
+DreamMemory integrated app compile — verify MediaShelfScreen scope repair
 
 Source ref: feature/life-validation-host
 Source SHA: bca1095c0291041a2fe031b372e2d5046f4ae5d5
