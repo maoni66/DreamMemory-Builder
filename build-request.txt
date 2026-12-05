@@ -1,8 +1,8 @@
-DreamMemory integrated app compile — Life, media category/audio edit and Markdown entry corrections
+DreamMemory integrated app compile — Life, media library/shelf category corrections and Markdown entry cleanup
 
 Source ref: feature/life-v2-mainline-2026-12-03
-Source SHA: 553b348b9100c7f8084d06a09e31fd2307c6de08
-Expected source SHA at trigger: 553b348b9100c7f8084d06a09e31fd2307c6de08
+Source SHA: 6c2ed5ede0aa69e018512bbb003a65a68de8ccba
+Expected source SHA at trigger: 6c2ed5ede0aa69e018512bbb003a65a68de8ccba
 Validation scope: app-compile
 Instrumentation class:
 JVM test classes:
@@ -11,6 +11,9 @@ Deliver APK: no
 
 - Other-audio works (`audio`) remain part of the library's Other category and are now accepted by the repository validation when editing legacy works; editor labels the subtype as Other Audio.
 - Added instrumentation coverage for Other Audio creation/category inclusion and editing without changing the specific stored type.
+
+- Shelf category filters: All, Reading, Visual (movie + TV), Anime, Music, Audiobooks, Podcasts, Courses, Other Audio. Reading/Visual/Anime/Courses filter existing shelf records; audio categories open their existing dedicated screens.
+- Added a pure shelf-category filtering helper and AndroidTest coverage for Reading, Visual, Anime, Courses and All.
 
 Compile the integrated :dm-app production Kotlin sources and :dm-app AndroidTest Kotlin sources against this exact immutable source SHA.
 
