@@ -1,8 +1,8 @@
 DreamMemory integrated app compile — formal app compile after cross-module repair batch
 
 Source ref: feature/life-validation-host
-Source SHA: 390cf11b35eeb194cd5763cc8e9c4bb324618db1
-Expected source SHA at trigger: 390cf11b35eeb194cd5763cc8e9c4bb324618db1
+Source SHA: 48aa038d1f21f0e168c9f740e4ad4200f11111d8
+Expected source SHA at trigger: 48aa038d1f21f0e168c9f740e4ad4200f11111d8
 Validation scope: app-compile
 Instrumentation class:
 JVM test classes:
