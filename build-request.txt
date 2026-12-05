@@ -1,8 +1,8 @@
 DreamMemory integrated app compile — Life, media and visual theme presets
 
 Source ref: feature/life-v2-mainline-2026-12-03
-Source SHA: 605446dc22dc283971a6e3884752fe5aa203dcf3
-Expected source SHA at trigger: 605446dc22dc283971a6e3884752fe5aa203dcf3
+Source SHA: 07f14dbc0814084cf07d9820928caa55cbae5273
+Expected source SHA at trigger: 07f14dbc0814084cf07d9820928caa55cbae5273
 Validation scope: app-compile
 Instrumentation class:
 JVM test classes:
@@ -54,3 +54,8 @@ Appearance theme work in this exact snapshot:
 - Theme preset tests are source-only in this compile request; do not run JVM or Android instrumentation tests.
 - Added palette contrast regression assertions for all foreground/background pairs across all three visual presets and both light/dark modes (WCAG AA 4.5:1 target); test source is compile-only in this request.
 - Cross-module review found the shared color-scheme factory lives in :core:designsystem and is consumed by :dm-app; its visibility is now public so the app module can compile against it.
+
+
+Prism4j failure follow-up:
+- The previous failed run #1238 did not build this source SHA. It built 2dca0bc7525a625903a21ff95074c654b71b9bf6, whose :dm-app build applied the legacy KAPT plugin. The current source removes that plugin while retaining Java annotationProcessor for Prism4j bundling.
+- Re-run this exact source SHA to verify the PrismBundler/KAPT failure is resolved. Preserve main and AndroidTest compile diagnostics.
