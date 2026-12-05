@@ -1,8 +1,8 @@
-DreamMemory integrated app compile — Life statistics correction, media categories and Nian import
+DreamMemory integrated app compile — Life, media and visual theme presets
 
 Source ref: feature/life-v2-mainline-2026-12-03
-Source SHA: 19435caac6eb29694f347f98735143398a49d539
-Expected source SHA at trigger: 19435caac6eb29694f347f98735143398a49d539
+Source SHA: e91e5d982c1388bf6242ef91cd933bd28fa132f3
+Expected source SHA at trigger: e91e5d982c1388bf6242ef91cd933bd28fa132f3
 Validation scope: app-compile
 Instrumentation class:
 JVM test classes:
@@ -45,3 +45,10 @@ Life and media corrections included in this exact snapshot:
 - Shelf home now has a Continue Using row for unfinished media progress; completed and zero-progress items are excluded, course items are not treated as complex progress, and local/online resume actions remain separate.
 - Shelf query DTOs now expose isCompleted; added AndroidTest Kotlin compile coverage for the continue filter and Room completion-state coverage. Independent anime tracking records are not yet aggregated into this row.
 - The continue-filter regression source is under :dm-app/src/androidTest so this app-compile request compiles it; no JVM tests or instrumentation execution are requested.
+
+Appearance theme work in this exact snapshot:
+- Visual themes are now independent from surface materials: Forest Journal (default), Retro Pixel and Y2K; surface materials remain Paper, Thermal Receipt and Frosted Acrylic.
+- Preferences DataStore persists theme_preset with a safe Forest Journal fallback for existing installs; global Compose and native media Activities apply the same preset.
+- My settings exposes separate Material, Theme Style and Light/Dark selectors.
+- Added theme preset storage, palette independence, app-theme propagation and settings persistence test sources. No database schema changes.
+- Theme preset tests are source-only in this compile request; do not run JVM or Android instrumentation tests.
