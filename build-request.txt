@@ -1,8 +1,8 @@
 DreamMemory integrated app compile — Life statistics correction, media categories and Nian import
 
 Source ref: feature/life-v2-mainline-2026-12-03
-Source SHA: 3afb779f353600ddfcffb4f0042bfe6ae2fb2434
-Expected source SHA at trigger: 3afb779f353600ddfcffb4f0042bfe6ae2fb2434
+Source SHA: 19435caac6eb29694f347f98735143398a49d539
+Expected source SHA at trigger: 19435caac6eb29694f347f98735143398a49d539
 Validation scope: app-compile
 Instrumentation class:
 JVM test classes:
@@ -43,4 +43,5 @@ Life and media corrections included in this exact snapshot:
 - The 14-day activity heatmap now scrolls to the matching visible timeline day when a day is selected.
 - Remote shelf progress lookup now selects playback for movie/TV, audio for music/other audio, and reader for other types; Room instrumentation covers remote movie playback progress.
 - Shelf home now has a Continue Using row for unfinished media progress; completed and zero-progress items are excluded, course items are not treated as complex progress, and local/online resume actions remain separate.
-- Shelf query DTOs now expose isCompleted; added JVM filter coverage and Room completion-state coverage. Independent anime tracking records are not yet aggregated into this row.
+- Shelf query DTOs now expose isCompleted; added AndroidTest Kotlin compile coverage for the continue filter and Room completion-state coverage. Independent anime tracking records are not yet aggregated into this row.
+- The continue-filter regression source is under :dm-app/src/androidTest so this app-compile request compiles it; no JVM tests or instrumentation execution are requested.
