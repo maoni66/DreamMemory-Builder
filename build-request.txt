@@ -1,8 +1,8 @@
 DreamMemory integrated app compile — Life, media and visual theme presets
 
 Source ref: feature/life-v2-mainline-2026-12-03
-Source SHA: b475e2da36dbedb915c2787abcf5ba70aca46473
-Expected source SHA at trigger: b475e2da36dbedb915c2787abcf5ba70aca46473
+Source SHA: 0bda6d59b9eb97194bbef8d70f5cbc2421362552
+Expected source SHA at trigger: 0bda6d59b9eb97194bbef8d70f5cbc2421362552
 Validation scope: app-compile
 Instrumentation class:
 JVM test classes:
