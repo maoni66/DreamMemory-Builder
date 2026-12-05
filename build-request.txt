@@ -1,14 +1,16 @@
-DreamMemory integrated app compile — verify Prism4j 2.0.0 annotation API fix
+DreamMemory integrated app compile — Life home action hierarchy correction
 
-Source ref: feature/life-validation-host
-Source SHA: d5d50f4a1f58fae47081f937a0edc2e75213a8bd
-Expected source SHA at trigger: d5d50f4a1f58fae47081f937a0edc2e75213a8bd
+Source ref: feature/life-v2-mainline-2026-12-03
+Source SHA: 429c5af145e477539a5e684af5f4e83d9aac2505
+Expected source SHA at trigger: 429c5af145e477539a5e684af5f4e83d9aac2505
 Validation scope: app-compile
 Instrumentation class:
 JVM test classes:
 Run JVM tests: no
 Deliver APK: no
 
-Compile the integrated :dm-app Kotlin sources and :dm-app AndroidTest Kotlin sources against this exact immutable source SHA. The previous exact-SHA run #1238 reached :dm-app:kaptGenerateStubsDebugKotlin and failed at MarkdownPrismBundle.java because Prism4j 2.0.0 defines the @PrismBundle language attribute as include() (singular), while the source used includes(). The source now matches the exact dependency API. Confirm that Prism4j Bundler processes the language list and generates MarkdownGrammarLocator, then continue compiling :dm-app main and AndroidTest Kotlin sources. The formal Gradle project graph includes only product modules (:core:designsystem, :feature:life-domain, :feature:life, :dm-app). The temporary :life-validation-app source directory is intentionally preserved but excluded from settings.gradle.kts, so its build script cannot participate in root configuration.
+Compile the integrated :dm-app production Kotlin sources and :dm-app AndroidTest Kotlin sources against this exact immutable source SHA. This snapshot includes the Life V2 home action hierarchy correction: the primary header now exposes only Search and Statistics; Random Review remains available as a secondary action in the Life summary dialog. It also includes the latest documented Home shortcut migration and Inbox compile-blocker repair.
 
-Do not run JVM or Android instrumentation tests, do not package or deliver an APK, and do not perform emulator acceptance in this compile-only scope. Upload both main-source and AndroidTest compile logs and reports. The source SHA is immutable for this run; do not modify the source branch while validation is running.
+The prior integrated app compile attempts reported broad Kotlin compilation failures across multiple feature groups. Use this run to obtain the exact current diagnostics and identify remaining root causes by subsystem. Do not treat isolated feature-module compilation as proof that :dm-app compiles. Preserve full compiler output and upload both main-source and AndroidTest compile logs/reports.
+
+Do not run JVM or Android instrumentation tests, do not package or deliver an APK, and do not perform emulator acceptance in this compile-only scope. The source SHA is immutable for this run; do not modify the source branch while validation is running.
