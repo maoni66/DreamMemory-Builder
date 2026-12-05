@@ -1,61 +1,19 @@
-DreamMemory integrated app compile — Life, media and visual theme presets
+DreamMemory main integrated app compile — Prism4j annotation processor fix
 
-Source ref: feature/life-v2-mainline-2026-12-03
-Source SHA: 07f14dbc0814084cf07d9820928caa55cbae5273
-Expected source SHA at trigger: 07f14dbc0814084cf07d9820928caa55cbae5273
+Source ref: main
+Source SHA: 3a151817aafadd4cc724c4cdd766def536a63c21
+Expected source SHA at trigger: 3a151817aafadd4cc724c4cdd766def536a63c21
 Validation scope: app-compile
 Instrumentation class:
 JVM test classes:
 Run JVM tests: no
 Deliver APK: no
 
-- Other-audio works (`audio`) remain part of the library's Other category and are now accepted by the repository validation when editing legacy works; editor labels the subtype as Other Audio.
-- Added instrumentation coverage for Other Audio creation/category inclusion and editing without changing the specific stored type.
-
-- Shelf category filters: All, Reading, Visual (movie + TV), Anime, Music, Audiobooks, Podcasts, Courses, Other Audio. Reading/Visual/Anime/Courses filter existing shelf records; audio categories open their existing dedicated screens.
-- Added a pure shelf-category filtering helper and AndroidTest coverage for Reading, Visual, Anime, Courses and All.
-
-Cloudy/Haze review: no liquid-glass dependency was added because current Glass-capable releases exceed the Kotlin/Compose baseline. No build baseline changes are part of this snapshot.
-
 Compile the integrated :dm-app production Kotlin sources and :dm-app AndroidTest Kotlin sources against this exact immutable source SHA.
 
-This exact source snapshot additionally includes:
-- Media library's Other category includes legacy `audio` works, courses, podcasts and other works without changing stored types.
-- The work editor exposes Other Audio as a subtype under the Other category; edit selection maps existing `audio` works back to the same category/subtype.
-- Room-backed category query and Compose instrumentation coverage for legacy audio visibility and creation through the editor.
-
-This snapshot restores the previously implemented Nian notebook import under My / Personal Space:
-- Nian Markdown parser for notebook title, progress timestamps, response timestamps and tags.
-- Preview and confirmation UI.
-- Transactional import into standard notebooks using existing Notebook/Response/Tag entities and repositories.
-- Response occurredAt is mapped from the source timestamp.
-- Re-import is idempotent and can add newly exported responses/tags without overwriting user-edited progress or response content.
-- Includes parser JVM tests, repository Room instrumentation tests (including incremental re-import), and MyScreen navigation instrumentation coverage.
-- No Room schema or migration changes and no new dependencies.
-
-The prior integrated app compile attempts reported broad Kotlin compilation failures across multiple feature groups. Obtain exact current diagnostics, preserve full compiler output, and upload both main-source and AndroidTest compile logs/reports. Do not treat isolated feature-module compilation as proof that :dm-app compiles.
+This request validates the Prism4j 2.0.0 bundler annotation fix:
+- @PrismBundle uses the correct plural property name "includes".
+- The existing language set is preserved: clike, java, kotlin, json, javascript, python, sql, markup, css, markdown.
+- Preserve full compiler output and upload production and AndroidTest compile reports/logs.
 
 Do not run JVM or Android instrumentation tests, do not package or deliver an APK, and do not perform emulator acceptance in this compile-only scope. The source SHA is immutable for this run; do not modify the source branch while validation is running.
-
-Life and media corrections included in this exact snapshot:
-- Daily activity counts entries and responses; the six-month record trend counts entries only.
-- Added a JVM regression assertion for a month containing one entry and one response.
-- The 14-day activity heatmap now scrolls to the matching visible timeline day when a day is selected.
-- Remote shelf progress lookup now selects playback for movie/TV, audio for music/other audio, and reader for other types; Room instrumentation covers remote movie playback progress.
-- Shelf home now has a Continue Using row for unfinished media progress; completed and zero-progress items are excluded, course items are not treated as complex progress, and local/online resume actions remain separate.
-- Shelf query DTOs now expose isCompleted; added AndroidTest Kotlin compile coverage for the continue filter and Room completion-state coverage. Independent anime tracking records are not yet aggregated into this row.
-- The continue-filter regression source is under :dm-app/src/androidTest so this app-compile request compiles it; no JVM tests or instrumentation execution are requested.
-
-Appearance theme work in this exact snapshot:
-- Visual themes are now independent from surface materials: Forest Journal (default), Retro Pixel and Y2K; surface materials remain Paper, Thermal Receipt and Frosted Acrylic.
-- Preferences DataStore persists theme_preset with a safe Forest Journal fallback for existing installs; global Compose and native media Activities apply the same preset.
-- My settings exposes separate Material, Theme Style and Light/Dark selectors.
-- Added theme preset storage, palette independence, app-theme propagation and settings persistence test sources. No database schema changes.
-- Theme preset tests are source-only in this compile request; do not run JVM or Android instrumentation tests.
-- Added palette contrast regression assertions for all foreground/background pairs across all three visual presets and both light/dark modes (WCAG AA 4.5:1 target); test source is compile-only in this request.
-- Cross-module review found the shared color-scheme factory lives in :core:designsystem and is consumed by :dm-app; its visibility is now public so the app module can compile against it.
-
-
-Prism4j failure follow-up:
-- The previous failed run #1238 did not build this source SHA. It built 2dca0bc7525a625903a21ff95074c654b71b9bf6, whose :dm-app build applied the legacy KAPT plugin. The current source removes that plugin while retaining Java annotationProcessor for Prism4j bundling.
-- Re-run this exact source SHA to verify the PrismBundler/KAPT failure is resolved. Preserve main and AndroidTest compile diagnostics.
