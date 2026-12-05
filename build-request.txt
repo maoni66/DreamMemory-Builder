@@ -1,8 +1,8 @@
 DreamMemory integrated app compile — Life, media library/shelf category corrections and Markdown entry cleanup
 
 Source ref: feature/life-v2-mainline-2026-12-03
-Source SHA: 6c2ed5ede0aa69e018512bbb003a65a68de8ccba
-Expected source SHA at trigger: 6c2ed5ede0aa69e018512bbb003a65a68de8ccba
+Source SHA: a29b255493f6022550d12caba2b596748d2a0049
+Expected source SHA at trigger: a29b255493f6022550d12caba2b596748d2a0049
 Validation scope: app-compile
 Instrumentation class:
 JVM test classes:
@@ -14,6 +14,8 @@ Deliver APK: no
 
 - Shelf category filters: All, Reading, Visual (movie + TV), Anime, Music, Audiobooks, Podcasts, Courses, Other Audio. Reading/Visual/Anime/Courses filter existing shelf records; audio categories open their existing dedicated screens.
 - Added a pure shelf-category filtering helper and AndroidTest coverage for Reading, Visual, Anime, Courses and All.
+
+Cloudy/Haze review: no liquid-glass dependency was added because current Glass-capable releases exceed the Kotlin/Compose baseline. No build baseline changes are part of this snapshot.
 
 Compile the integrated :dm-app production Kotlin sources and :dm-app AndroidTest Kotlin sources against this exact immutable source SHA.
 
