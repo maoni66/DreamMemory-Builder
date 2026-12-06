@@ -1,8 +1,8 @@
 DreamMemory main — consolidated V2 integrated app compile
 
-Source ref: fix/build-theme-when-syntax-2026-12-06
-Source SHA: 5b0f0e9ae52b67ef3614733a4adf09d08e40ce6f
-Expected source SHA at trigger: 5b0f0e9ae52b67ef3614733a4adf09d08e40ce6f
+Source ref: main
+Source SHA: c5bcef5ae8dfae36220e4140adba2a75ea19380f
+Expected source SHA at trigger: c5bcef5ae8dfae36220e4140adba2a75ea19380f
 Validation scope: app-compile
 Instrumentation class:
 JVM test classes:
@@ -11,12 +11,6 @@ Deliver APK: no
 
 Compile the integrated :dm-app production Kotlin sources and :dm-app AndroidTest Kotlin sources against this exact immutable source SHA.
 
-This is a compile-only validation. It includes the V2 mainline source as currently consolidated, plus the Dec 6 development log and branch audit record:
-- Five-tab product structure and Life V2 notebook routing.
-- Nian notebook Markdown import into the Nian notebook.
-- Home mood component and compact Home quick tools.
-- Offline chat decorations, local sticker/theme asset sources, and shared linkified selectable text in Inbox detail.
-- Media shelf and offline cache paths.
-- Current Life validation host source is opt-in and is not part of this integrated app compile.
+This is a compile-only validation. The source SHA is the audited mainline snapshot recorded in docs/PROJECT_STATE.md. It includes the consolidated V2 modules and the latest source changes through the branch-cleanup baseline. Do not substitute a feature branch or resolve a moving branch name at build time.
 
 Do not run JVM or Android instrumentation tests, do not package or deliver an APK, and do not perform emulator acceptance in this compile-only scope. Do not modify the source branch while this immutable SHA is being validated.
