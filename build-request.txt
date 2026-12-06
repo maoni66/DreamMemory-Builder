@@ -1,8 +1,8 @@
-DreamMemory main integrated app compile — Prism4j annotation processor fix
+DreamMemory main — consolidated V2 integrated app compile
 
 Source ref: main
-Source SHA: 3a151817aafadd4cc724c4cdd766def536a63c21
-Expected source SHA at trigger: 3a151817aafadd4cc724c4cdd766def536a63c21
+Source SHA: f05056a2a1f9584d5800a26b9bf9c930dce86ff1
+Expected source SHA at trigger: f05056a2a1f9584d5800a26b9bf9c930dce86ff1
 Validation scope: app-compile
 Instrumentation class:
 JVM test classes:
@@ -11,9 +11,12 @@ Deliver APK: no
 
 Compile the integrated :dm-app production Kotlin sources and :dm-app AndroidTest Kotlin sources against this exact immutable source SHA.
 
-This request validates the Prism4j 2.0.0 bundler annotation fix:
-- @PrismBundle uses the correct plural property name "includes".
-- The existing language set is preserved: clike, java, kotlin, json, javascript, python, sql, markup, css, markdown.
-- Preserve full compiler output and upload production and AndroidTest compile reports/logs.
+This is a compile-only validation. It includes the V2 mainline source as currently consolidated:
+- Five-tab product structure and Life V2 notebook routing.
+- Nian notebook Markdown import into the Nian notebook.
+- Home mood component and compact Home quick tools.
+- Offline chat decorations, local sticker/theme asset sources, and shared linkified selectable text in Inbox detail.
+- Media shelf and offline cache paths.
+- Current Life validation host source is opt-in and is not part of this integrated app compile.
 
-Do not run JVM or Android instrumentation tests, do not package or deliver an APK, and do not perform emulator acceptance in this compile-only scope. The source SHA is immutable for this run; do not modify the source branch while validation is running.
+Do not run JVM or Android instrumentation tests, do not package or deliver an APK, and do not perform emulator acceptance in this compile-only scope. Do not modify the source branch while this immutable SHA is being validated.

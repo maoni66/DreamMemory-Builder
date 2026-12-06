@@ -211,7 +211,15 @@ jobs:
         shell: bash
         run: |
           set -o pipefail
-          gradle :life-validation-app:assembleDebug --no-configuration-cache --stacktrace --console=plain 2>&1 | tee "$RUNNER_TEMP/life-validation-app.log"
+          gradle -PincludeLifeValidation=true :life-validation-app:assembleDebug --no-configuration-cache --stacktrace --console=plain 2>&1 | tee "$RUNNER_TEMP/life-validation-app.log"
+
+      - name: Compile isolated Life validation instrumentation sources
+        if: steps.request.outputs.needs_build == 'true' && steps.request.outputs.validation_scope == 'life-app'
+        timeout-minutes: 20
+        shell: bash
+        run: |
+          set -o pipefail
+          gradle -PincludeLifeValidation=true :life-validation-app:compileDebugAndroidTestKotlin --no-configuration-cache --stacktrace --console=plain 2>&1 | tee "$RUNNER_TEMP/life-validation-app-android-test.log"
 
       - name: Upload isolated Life validation APK and reports
         if: always() && steps.request.outputs.validation_scope == 'life-app'
@@ -220,6 +228,7 @@ jobs:
           name: life-validation-app-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
             ${{ runner.temp }}/life-validation-app.log
+            ${{ runner.temp }}/life-validation-app-android-test.log
             life-validation-app/build/outputs/apk/debug/**
             life-validation-app/build/reports/**
           if-no-files-found: warn
