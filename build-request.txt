@@ -1,8 +1,8 @@
 DreamMemory main — Paper-first legacy Album convergence compile validation
 
 Source ref: main
-Source SHA: 65f0800b1c1d4ffd1c27ede03918bca674e9bae6
-Expected source SHA at trigger: 65f0800b1c1d4ffd1c27ede03918bca674e9bae6
+Source SHA: f2bb657ec44c5ee1ee893eb40de18bd9d5823992
+Expected source SHA at trigger: f2bb657ec44c5ee1ee893eb40de18bd9d5823992
 Validation scope: app-compile
 Instrumentation class:
 JVM test classes:
