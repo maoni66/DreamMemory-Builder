@@ -1,8 +1,8 @@
-DreamMemory main — Paper-first legacy Album convergence compile validation
+DreamMemory main — Paper-first clean pre-release database baseline compile validation
 
 Source ref: main
-Source SHA: f2bb657ec44c5ee1ee893eb40de18bd9d5823992
-Expected source SHA at trigger: f2bb657ec44c5ee1ee893eb40de18bd9d5823992
+Source SHA: fa96fed1909cc1f67d8bcaba128ee2dc83086652
+Expected source SHA at trigger: fa96fed1909cc1f67d8bcaba128ee2dc83086652
 Validation scope: app-compile
 Instrumentation class:
 JVM test classes:
@@ -11,6 +11,6 @@ Deliver APK: no
 
 Compile :dm-app production Kotlin and AndroidTest Kotlin against this exact immutable source SHA. Verify checkout SHA matches exactly before compilation.
 
-This source advances Room schema 82 -> 83 and registers MIGRATION_82_83. It copies legacy albums to Paper notebooks using legacy-album: IDs, copies pages while preserving order/timestamps/captions, migrates page image references and album cover references to the exact owner types consumed by CreativePaperRepository and CreativeProjectRepository. Legacy album tables/references remain intact until the user explicitly deletes the migrated Paper notebook; Paper page image removal, page deletion, cover replacement/removal, and whole-notebook deletion all release corresponding legacy and Paper references; whole-notebook deletion also removes legacy rows transactionally so deleted albums cannot reappear in search and stale references cannot pin orphaned assets. Create exposes one Paper notebook/album entry; old album search targets map to Paper and migrated duplicates are suppressed. Paper page images are presented as the dominant content before optional captions. AndroidTest sources cover migration, cover mapping, idempotent retry, search deduplication, migrated image/cover edit cleanup, and whole-notebook deletion cleanup.
+This is the first public app baseline. Pre-release development database versions are disposable and are intentionally not migrated; Room schema is version 1 with destructive fallback for unreleased development databases. The production data model now contains Paper pages and shared AssetRepository references only; legacy Album screen/repository/DAO/entities and pre-release migration chain are retired. Paper remains the primary Create experience, with page flip navigation, large image-first pages, lightweight captions, page ordering, image import/removal and cover lifecycle. Theme asset management remains centralized under My and is not injected into Create. Compile-only scope must compile production and AndroidTest Kotlin.
 
-Compile-only: do not run JVM or instrumentation tests, do not package/deliver APK, and do not perform emulator acceptance in this scope. Do not substitute another branch or moving ref. Do not modify this source SHA while validation is running.
+Do not run JVM or instrumentation tests, do not package/deliver APK, and do not perform emulator acceptance in this scope. Do not substitute another branch or moving ref. Do not modify this source SHA while validation is running.
