@@ -1,24 +1,16 @@
-DreamMemory main — Paper activity timestamps, theme assets and Discover boundary compile validation
+DreamMemory main — legacy Album to Paper migration compile validation
 
 Source ref: main
-Source SHA: 1c10c4df0811dbcc9b5f5b7c3a6fd67ac863ec49
-Expected source SHA at trigger: 1c10c4df0811dbcc9b5f5b7c3a6fd67ac863ec49
+Source SHA: fd8e6d235957c6d222e5a4b08662defa49d858b5
+Expected source SHA at trigger: fd8e6d235957c6d222e5a4b08662defa49d858b5
 Validation scope: app-compile
 Instrumentation class:
 JVM test classes:
 Run JVM tests: no
 Deliver APK: no
 
-Compile the integrated :dm-app production Kotlin sources and :dm-app AndroidTest Kotlin sources against this exact immutable source SHA. Verify the checkout SHA equals the pinned Source SHA before compilation.
+Compile :dm-app production Kotlin and AndroidTest Kotlin against this immutable source SHA. Verify checkout SHA matches exactly before compilation.
 
-This source includes the Paper notebook page model and multi-image attachments, horizontal swipe-flipping viewer, page counter and previous/next navigation, stable page keys, and page reordering controls backed by transactional repository ordering. AndroidTest sources cover flip navigation, repository-level ordering boundaries, text persistence, shared image-reference cleanup, and parent notebook activity timestamp updates after page and image changes. The reorder controls themselves are present in production UI but do not yet have a dedicated UI interaction test. It retains page text edit/delete and shared AssetReference cleanup.
+This source advances Room schema 82 -> 83 and registers MIGRATION_82_83. It copies legacy creative_albums into creative_projects with collision-safe legacy-album: IDs; copies every legacy album page into creative_paper_pages, preserving page order, timestamps, and caption text; copies page image AssetReferences into the Paper page owner type; and preserves album cover references as Paper project references. Legacy album tables and original references are intentionally retained for rollback and data verification. The Create workspace exposes Paper as the only notebook/album entry; old album search results are suppressed after migration to prevent duplicates. The migration and search behavior have AndroidTest source coverage.
 
-The reusable visual asset library is centralized under My > Theme assets, with import, existing-image linking, personal sticker management, and Cyber Punch derived-material creation that preserves the original image. Feature screens select assets in context rather than manage duplicate general-purpose libraries in Create.
-
-Discover no longer owns RSS/Atom subscription creation, fetching, article lists, or feed collection management; those responsibilities remain with Media/Podcast. Discovery retains recommendations, rule-source single/multi-source search, search history, and result routing. RSS/Atom data and Podcast functions remain in the database and Media module; no subscription data is deleted.
-
-Also retain the existing media, source, offline/cache, library, Life, inbox, theme, backup and data migration functionality.
-
-Paper notebook activity timestamps now update transactionally when pages are created, edited, reordered or deleted, keeping the parent notebook's recent-activity ordering accurate.
-
-This request is compile-only. Do not run JVM or Android instrumentation tests, do not package or deliver an APK, and do not perform emulator acceptance in this scope. Do not substitute another branch or resolve a moving ref at build time. Do not modify the source branch while this immutable SHA is being validated.
+Compile-only request: do not run JVM or instrumentation tests, do not package or deliver an APK, and do not perform emulator acceptance in this scope. Do not substitute another branch or moving ref. Do not modify this source SHA while validation is running.
