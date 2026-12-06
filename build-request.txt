@@ -1,8 +1,8 @@
 DreamMemory main — integrated V2 app compile after Paper notebook and canvas retirement
 
 Source ref: main
-Source SHA: 2d016e1d2c0a51c507ba993fb32e75578897fd90
-Expected source SHA at trigger: 2d016e1d2c0a51c507ba993fb32e75578897fd90
+Source SHA: 5303cc5cd760399ede3710a26c08bb7bd032bf6a
+Expected source SHA at trigger: 5303cc5cd760399ede3710a26c08bb7bd032bf6a
 Validation scope: app-compile
 Instrumentation class:
 JVM test classes:
@@ -11,6 +11,6 @@ Deliver APK: no
 
 Compile the integrated :dm-app production Kotlin sources and :dm-app AndroidTest Kotlin sources against this exact immutable source SHA. Verify the checkout SHA equals the pinned Source SHA before compilation.
 
-This source includes the lightweight Paper notebook page model and image attachments, Room migration 81→82, the independent Cyber Punch crop-to-derived-material workflow, removal of the obsolete free-canvas runtime/editor/archive, and legacy canvas schema/reference cleanup compatibility. It also retains the existing Media3, Readium, Legado, media download/offline playback, anime continue integration, Pantry aggregation optimization, and import progress work.
+This source includes the lightweight Paper notebook page model and image attachments, Room migration 81→82, the independent Cyber Punch crop-to-derived-material workflow, removal of the obsolete free-canvas runtime/editor/archive, legacy canvas schema/reference cleanup compatibility, and Paper labels in global search and Inbox organization. It also retains the existing Media3, Readium, Legado, media download/offline playback, anime continue integration, Pantry aggregation optimization, and import progress work.
 
 This request is compile-only; do not run JVM or Android instrumentation tests, do not package or deliver an APK, and do not perform emulator acceptance in this scope. Do not substitute another branch or resolve a moving ref at build time. Do not modify the source branch while this immutable SHA is being validated.
