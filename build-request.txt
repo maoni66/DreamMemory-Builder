@@ -1,8 +1,8 @@
 DreamMemory first clean app build — full app validation and APK delivery
 
 Source ref: main
-Source SHA: 1868c2515b5955554efff6ef82129d072bbf7d21
-Expected source SHA at trigger: 1868c2515b5955554efff6ef82129d072bbf7d21
+Source SHA: 2f3de1c16f0cf08ac08dc7d7ea20c4d312e5686c
+Expected source SHA at trigger: 2f3de1c16f0cf08ac08dc7d7ea20c4d312e5686c
 Validation scope: app
 Instrumentation class:
 JVM test classes:
@@ -19,6 +19,8 @@ Product baseline:
 - Media is the real online/local reading, watching, listening and playback bookshelf with progress, download/cache/offline support. Library is a separate personal works log. Discover is recommendation and single/multi-source exploration. Do not claim unsupported adapters as complete.
 
 Build trigger: this manifest update intentionally triggers the main-branch Builder workflow.
+
+Previous full build identified malformed Room SQL in AssetDao.countDirectReferences: the final subquery had a dangling '+' and KSP rejected it. This SHA removes the dangling operator and adds an aggregate two-owner direct-reference regression test.
 
 Validation required:
 1. Compile :dm-app production Kotlin and AndroidTest Kotlin. This source also closes the previously failing DreamMemoryMaterialStyle when-expression and adds coverage across all material styles, theme presets and light/dark modes.
