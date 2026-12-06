@@ -1,8 +1,8 @@
 DreamMemory main — Paper flip viewer and page ordering compile validation
 
 Source ref: main
-Source SHA: f2fb773c07c63fa3970085c1ea8747dea23c6e48
-Expected source SHA at trigger: f2fb773c07c63fa3970085c1ea8747dea23c6e48
+Source SHA: 79f98f5afedb01b49289e36c92fd6c728ef9b4a3
+Expected source SHA at trigger: 79f98f5afedb01b49289e36c92fd6c728ef9b4a3
 Validation scope: app-compile
 Instrumentation class:
 JVM test classes:
@@ -11,7 +11,7 @@ Deliver APK: no
 
 Compile the integrated :dm-app production Kotlin sources and :dm-app AndroidTest Kotlin sources against this exact immutable source SHA. Verify the checkout SHA equals the pinned Source SHA before compilation.
 
-This source includes the V2 application, Paper notebook pages and image attachments, the swipe-flippable Paper page viewer with page indicator and previous/next controls, and transactional page reordering with first/last boundary handling. Paper pages retain their text editing, image import/removal, and deletion behavior. AndroidTest source now covers page flipping and repository page-order changes. Existing AssetRepository/AssetReference ownership is reused; no database schema migration was introduced in this batch.
+This source includes the V2 application, Paper notebook pages and image attachments, the swipe-flippable Paper page viewer with page indicator and previous/next controls, and transactional page reordering with first/last boundary handling. Paper pages retain their text editing, image import/removal, and deletion behavior. AndroidTest source now covers page flipping and repository page-order changes, including first/last boundaries and stable resulting order. Existing AssetRepository/AssetReference ownership is reused; no database schema migration was introduced in this batch.
 
 It also retains existing Media3, Readium, Legado, media download/offline playback, anime continue integration, Pantry aggregation optimization, inbox import and centralized theme asset management.
 
