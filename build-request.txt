@@ -1,8 +1,8 @@
 DreamMemory main — integrated V2 app compile
 
 Source ref: main
-Source SHA: 145fa9b94ce1a002ad461d0c72a36bc3525c0bd4
-Expected source SHA at trigger: 145fa9b94ce1a002ad461d0c72a36bc3525c0bd4
+Source SHA: af6eafe3c56266309affc66bcfd7c680e0eb8ca1
+Expected source SHA at trigger: af6eafe3c56266309affc66bcfd7c680e0eb8ca1
 Validation scope: app-compile
 Instrumentation class:
 JVM test classes:
@@ -11,6 +11,6 @@ Deliver APK: no
 
 Compile the integrated :dm-app production Kotlin sources and :dm-app AndroidTest Kotlin sources against this exact immutable source SHA. Verify the checkout SHA equals the pinned Source SHA before compilation.
 
-This source includes the Media3 video/audio playback services, local/remote reader implementations, media download/offline playback infrastructure, media shelf and active-anime continue integration, and Pantry aggregation optimization. This request is compile-only; do not substitute another branch or resolve a moving ref at build time.
+This source includes the Media3 video/audio playback services, local/remote reader implementations, media download/offline playback infrastructure, media shelf and active-anime continue integration, Pantry aggregation optimization, and per-file progress reporting for local video, reading, music, image-sequence and audiobook multi-file imports. This request is compile-only; do not substitute another branch or resolve a moving ref at build time.
 
 Do not run JVM or Android instrumentation tests, do not package or deliver an APK, and do not perform emulator acceptance in this compile-only scope. Do not modify the source branch while this immutable SHA is being validated.
