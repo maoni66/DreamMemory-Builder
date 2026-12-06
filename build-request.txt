@@ -1,4 +1,4 @@
-DreamMemory clean app — integrated APK build and emulator acceptance
+DreamMemory first clean app build — full app validation and APK delivery
 
 Source ref: main
 Source SHA: e265ec224ceae61efc3f06884eb5dc60ccd7ca33
@@ -9,17 +9,21 @@ JVM test classes:
 Run JVM tests: yes
 Deliver APK: yes
 
-Build the immutable source SHA above. Verify the checked-out SHA matches exactly before any compilation.
+Build and validate this exact immutable source commit. Verify the checked-out HEAD equals Source SHA before any build step. Do not substitute the moving main branch head if it differs.
 
-Product baseline: this is a new DreamMemory app, not an upgrade of an old release. There is no user legacy database or legacy Album data to migrate. Room schema is the clean-install baseline (version 1) with destructive fallback for disposable pre-release development databases. Do not run any old Album migration or expect previous app data.
+Product baseline:
+- This is the first clean DreamMemory app. No legacy user data or previously released app version exists; do not run old database migrations or retain legacy Album/Canvas compatibility.
+- Room schema starts at version 1. Do not add destructive migration fallback. Future public schema changes require explicit tested forward migrations.
+- Create is a Paper image flipbook only: create notebook, add/reorder/delete pages, import/remove images, cover, short captions, swipe/button page navigation. No free canvas, layers, drawing, or general asset management.
+- Reusable stickers/backgrounds/paper textures/chat bubbles/avatar frames are managed under My > Theme/Personalization; other modules only select context-compatible assets.
+- Media is the real online/local reading, watching, listening and playback bookshelf with progress, download/cache/offline support. Library is a separate personal works log. Discover is recommendation and single/multi-source exploration. Do not claim unsupported adapters as complete.
 
-Required build/validation:
-- Compile integrated :dm-app production Kotlin and AndroidTest sources.
-- Run the complete :dm-app JVM unit test suite.
-- Run duplicate-class checks.
-- Assemble :dm-app debug APK and AndroidTest APK.
-- Run the integrated Android instrumentation suite on the workflow's configured emulator; preserve test reports, screenshots, logcat and emulator-state evidence.
-- Confirm exact source SHA in every output.
-- Deliver the installable debug APK through the configured private release workflow. This is a test/debug APK, not a production-signed release.
+Validation required:
+1. Compile :dm-app production Kotlin and AndroidTest Kotlin.
+2. Run JVM unit tests and Android instrumentation tests selected by the app workflow.
+3. Assemble :dm-app debug APK.
+4. Run the fixed app emulator profile from the Builder workflow; install the exact APK, launch, capture diagnostics, and perform the defined smoke/compact-screen checks.
+5. Preserve Gradle logs, test reports, emulator evidence, exact source SHA, APK and source archive.
+6. Deliver the installable debug APK through the configured private release flow only if build and workflow gates pass.
 
-Do not substitute a branch or moving ref. Do not modify the requested source SHA while the run is active. If any step fails, upload logs and reports, identify the first root-cause failure, and stop claiming the APK is usable until the fix is built and revalidated.
+Do not treat a successful compile alone as app acceptance. Do not change this source SHA while validation is running.
