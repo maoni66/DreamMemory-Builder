@@ -1,8 +1,8 @@
-DreamMemory main — Paper notebook migration, cover and minimal editor compile validation
+DreamMemory main — Paper-first legacy Album convergence compile validation
 
 Source ref: main
-Source SHA: 6aaaa040b7964d7a85ea545963412c3b36b44225
-Expected source SHA at trigger: 6aaaa040b7964d7a85ea545963412c3b36b44225
+Source SHA: 78e74a649dfa106f65e4dcc82d04010cf494b707
+Expected source SHA at trigger: 78e74a649dfa106f65e4dcc82d04010cf494b707
 Validation scope: app-compile
 Instrumentation class:
 JVM test classes:
@@ -11,6 +11,6 @@ Deliver APK: no
 
 Compile :dm-app production Kotlin and AndroidTest Kotlin against this exact immutable source SHA. Verify checkout SHA matches exactly before compilation.
 
-Includes Room 82 -> 83 legacy Album-to-Paper migration; preserves original album tables/references, migrates pages, image references and album cover into the Paper cover owner. Create workspace has one Paper notebook/album entry, maps legacy album search targets to Paper, and suppresses duplicate legacy search rows. Paper pages display large images first with optional captions. Paper notebook cover can be set, replaced and removed using AssetRepository/AssetReference; project deletion releases the cover reference and cleans unused assets. Generic project Material/Reference administration UI has been removed from Paper; reusable visual asset management remains centralized in My > Theme. AndroidTest sources cover migration, search deduplication, cover lifecycle and the Paper screen's minimal product boundary.
+This source advances Room schema 82 -> 83 and registers MIGRATION_82_83. It copies legacy albums to Paper notebooks using legacy-album: IDs, copies pages while preserving order/timestamps/captions, migrates page image references and album cover references to the exact owner types consumed by CreativePaperRepository and CreativeProjectRepository. Legacy album tables/references remain intact until the user explicitly deletes the migrated Paper notebook; that deletion removes both generations of references and legacy rows transactionally so deleted albums cannot reappear in search and stale references cannot pin orphaned assets. Create exposes one Paper notebook/album entry; old album search targets map to Paper and migrated duplicates are suppressed. Paper page images are presented as the dominant content before optional captions. AndroidTest sources cover migration, cover mapping, idempotent retry, search deduplication, and deletion cleanup.
 
 Compile-only: do not run JVM or instrumentation tests, do not package/deliver APK, and do not perform emulator acceptance in this scope. Do not substitute another branch or moving ref. Do not modify this source SHA while validation is running.
