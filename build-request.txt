@@ -1,8 +1,8 @@
 DreamMemory first clean app build — full app validation and APK delivery
 
 Source ref: main
-Source SHA: 2f3de1c16f0cf08ac08dc7d7ea20c4d312e5686c
-Expected source SHA at trigger: 2f3de1c16f0cf08ac08dc7d7ea20c4d312e5686c
+Source SHA: dac627c47e865f0df3a5f234d00094b852e55403
+Expected source SHA at trigger: dac627c47e865f0df3a5f234d00094b852e55403
 Validation scope: app
 Instrumentation class:
 JVM test classes:
@@ -23,7 +23,7 @@ Build trigger: this manifest update intentionally triggers the main-branch Build
 Previous full build identified malformed Room SQL in AssetDao.countDirectReferences: the final subquery had a dangling '+' and KSP rejected it. This SHA removes the dangling operator and adds an aggregate two-owner direct-reference regression test.
 
 Validation required:
-1. Compile :dm-app production Kotlin and AndroidTest Kotlin. This source also closes the previously failing DreamMemoryMaterialStyle when-expression and adds coverage across all material styles, theme presets and light/dark modes.
+1. Compile :dm-app production Kotlin and AndroidTest Kotlin. The previous run #1244 reached Room KSP but failed parsing AssetDao.countDirectReferences because SQL arithmetic '+' was rejected by the Room query parser. The query is now expressed as COUNT over UNION ALL reference rows; the existing direct-owner test covers notebook and anniversary references. The source also closes the DreamMemoryMaterialStyle when-expression and adds theme/material combination coverage.
 2. Run JVM unit tests and Android instrumentation tests selected by the app workflow.
 3. Assemble :dm-app debug APK.
 4. Run the fixed app emulator profile from the Builder workflow; install the exact APK, launch, capture diagnostics, and perform the defined smoke/compact-screen checks.
