@@ -1,16 +1,16 @@
-DreamMemory main — consolidated V2 integrated app compile
+DreamMemory main — integrated V2 app compile
 
-Source ref: fix/mainline-theme-when-closure-2026-12-06
-Source SHA: 6ce77070da7f851a09f2484c3fe90ee4bc761ebd
-Expected source SHA at trigger: 6ce77070da7f851a09f2484c3fe90ee4bc761ebd
+Source ref: main
+Source SHA: 145fa9b94ce1a002ad461d0c72a36bc3525c0bd4
+Expected source SHA at trigger: 145fa9b94ce1a002ad461d0c72a36bc3525c0bd4
 Validation scope: app-compile
 Instrumentation class:
 JVM test classes:
 Run JVM tests: no
 Deliver APK: no
 
-Compile the integrated :dm-app production Kotlin sources and :dm-app AndroidTest Kotlin sources against this exact immutable source SHA.
+Compile the integrated :dm-app production Kotlin sources and :dm-app AndroidTest Kotlin sources against this exact immutable source SHA. Verify the checkout SHA equals the pinned Source SHA before compilation.
 
-This is a compile-only validation. The source SHA includes the Pantry inventory summary optimization, active anime continue-shelf aggregation/navigation, and their AndroidTest compile coverage, on top of the consolidated V2 mainline. Do not substitute a feature branch or resolve a moving branch name at build time.
+This source includes the Media3 video/audio playback services, local/remote reader implementations, media download/offline playback infrastructure, media shelf and active-anime continue integration, and Pantry aggregation optimization. This request is compile-only; do not substitute another branch or resolve a moving ref at build time.
 
 Do not run JVM or Android instrumentation tests, do not package or deliver an APK, and do not perform emulator acceptance in this compile-only scope. Do not modify the source branch while this immutable SHA is being validated.
