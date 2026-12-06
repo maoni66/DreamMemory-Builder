@@ -1,8 +1,8 @@
 DreamMemory first clean app build — full app validation and APK delivery
 
 Source ref: main
-Source SHA: 5bbadcf0843632f44911d477ea28575de0d8ab96
-Expected source SHA at trigger: 5bbadcf0843632f44911d477ea28575de0d8ab96
+Source SHA: f20e73c6ad650a18c1eee5188043951e818b8e0b
+Expected source SHA at trigger: f20e73c6ad650a18c1eee5188043951e818b8e0b
 Validation scope: app
 Instrumentation class:
 JVM test classes:
