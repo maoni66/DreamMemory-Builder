@@ -1,8 +1,8 @@
 DreamMemory main — consolidated V2 integrated app compile
 
 Source ref: fix/build-theme-when-syntax-2026-12-06
-Source SHA: e3c90f1dd19fb699e07d215c13d03ffa7ce4dd0e
-Expected source SHA at trigger: e3c90f1dd19fb699e07d215c13d03ffa7ce4dd0e
+Source SHA: 338f5a24c7423e3193dfd33e18d1d122542c44ee
+Expected source SHA at trigger: 338f5a24c7423e3193dfd33e18d1d122542c44ee
 Validation scope: app-compile
 Instrumentation class:
 JVM test classes:
