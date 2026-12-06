@@ -1,8 +1,8 @@
 DreamMemory main — centralized theme assets and Life selection-only integration
 
 Source ref: main
-Source SHA: 23d6582d5a99752b53b06ad15424e2ecb00da43e
-Expected source SHA at trigger: 23d6582d5a99752b53b06ad15424e2ecb00da43e
+Source SHA: 1f33aad307a57acca4281a41ecba47d69c6e4f0c
+Expected source SHA at trigger: 1f33aad307a57acca4281a41ecba47d69c6e4f0c
 Validation scope: app-compile
 Instrumentation class:
 JVM test classes:
