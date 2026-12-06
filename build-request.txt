@@ -1,8 +1,8 @@
-DreamMemory main — Paper notebook and theme asset ownership compile validation
+DreamMemory main — centralized theme assets and Life selection-only integration
 
 Source ref: main
-Source SHA: c11dc8973989b524ffc8ce72b2f3e748128c98d7
-Expected source SHA at trigger: c11dc8973989b524ffc8ce72b2f3e748128c98d7
+Source SHA: 23d6582d5a99752b53b06ad15424e2ecb00da43e
+Expected source SHA at trigger: 23d6582d5a99752b53b06ad15424e2ecb00da43e
 Validation scope: app-compile
 Instrumentation class:
 JVM test classes:
@@ -11,7 +11,7 @@ Deliver APK: no
 
 Compile the integrated :dm-app production Kotlin sources and :dm-app AndroidTest Kotlin sources against this exact immutable source SHA. Verify the checkout SHA equals the pinned Source SHA before compilation.
 
-This source includes the Paper notebook page model and multi-image attachments, horizontal swipe-flipping viewer, page counter and previous/next navigation, stable page keys, and page reordering controls backed by transactional repository ordering. It retains page text edit/delete and shared AssetReference cleanup. The reusable visual asset library is centralized under My > Theme assets, with import, existing-image linking, personal sticker management, and Cyber Punch derived-material creation that preserves the original image. Theme assets are selected by feature contexts rather than managed as duplicate libraries in Create.
+This source includes the P0 product-boundary implementation: Paper notebook pages and image attachments, centralized My > Theme asset and personal sticker management, Life contextual sticker selection, Creative workspace without the duplicate material-management tab, plus existing Media/Discover functionality. Compile both production Kotlin and AndroidTest Kotlin sources against this exact immutable main SHA. Do not substitute a moving ref or modify the pinned source while validation runs.
 
 Also retain the existing media, source, offline/cache, library, Life, inbox, theme, backup and data migration functionality.
 
