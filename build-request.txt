@@ -1,8 +1,8 @@
 DreamMemory main — Paper-first clean pre-release database baseline compile validation
 
 Source ref: main
-Source SHA: fa96fed1909cc1f67d8bcaba128ee2dc83086652
-Expected source SHA at trigger: fa96fed1909cc1f67d8bcaba128ee2dc83086652
+Source SHA: 48dabb734958b4b807898e2218989cf8a78b1c6b
+Expected source SHA at trigger: 48dabb734958b4b807898e2218989cf8a78b1c6b
 Validation scope: app-compile
 Instrumentation class:
 JVM test classes:
