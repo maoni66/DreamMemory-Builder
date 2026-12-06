@@ -1,16 +1,25 @@
-DreamMemory main — Paper-first clean pre-release database baseline compile validation
+DreamMemory clean app — integrated APK build and emulator acceptance
 
 Source ref: main
-Source SHA: 48dabb734958b4b807898e2218989cf8a78b1c6b
-Expected source SHA at trigger: 48dabb734958b4b807898e2218989cf8a78b1c6b
-Validation scope: app-compile
+Source SHA: 22df54e966addaa3d9699f09c0610ef299d457ba
+Expected source SHA at trigger: 22df54e966addaa3d9699f09c0610ef299d457ba
+Validation scope: app
 Instrumentation class:
 JVM test classes:
-Run JVM tests: no
-Deliver APK: no
+Run JVM tests: yes
+Deliver APK: yes
 
-Compile :dm-app production Kotlin and AndroidTest Kotlin against this exact immutable source SHA. Verify checkout SHA matches exactly before compilation.
+Build the immutable source SHA above. Verify the checked-out SHA matches exactly before any compilation.
 
-This is the first public app baseline. Pre-release development database versions are disposable and are intentionally not migrated; Room schema is version 1 with destructive fallback for unreleased development databases. The production data model now contains Paper pages and shared AssetRepository references only; legacy Album screen/repository/DAO/entities and pre-release migration chain are retired. Paper remains the primary Create experience, with page flip navigation, large image-first pages, lightweight captions, page ordering, image import/removal and cover lifecycle. Theme asset management remains centralized under My and is not injected into Create. Compile-only scope must compile production and AndroidTest Kotlin.
+Product baseline: this is a new DreamMemory app, not an upgrade of an old release. There is no user legacy database or legacy Album data to migrate. Room schema is the clean-install baseline (version 1) with destructive fallback for disposable pre-release development databases. Do not run any old Album migration or expect previous app data.
 
-Do not run JVM or instrumentation tests, do not package/deliver APK, and do not perform emulator acceptance in this scope. Do not substitute another branch or moving ref. Do not modify this source SHA while validation is running.
+Required build/validation:
+- Compile integrated :dm-app production Kotlin and AndroidTest sources.
+- Run the complete :dm-app JVM unit test suite.
+- Run duplicate-class checks.
+- Assemble :dm-app debug APK and AndroidTest APK.
+- Run the integrated Android instrumentation suite on the workflow's configured emulator; preserve test reports, screenshots, logcat and emulator-state evidence.
+- Confirm exact source SHA in every output.
+- Deliver the installable debug APK through the configured private release workflow. This is a test/debug APK, not a production-signed release.
+
+Do not substitute a branch or moving ref. Do not modify the requested source SHA while the run is active. If any step fails, upload logs and reports, identify the first root-cause failure, and stop claiming the APK is usable until the fix is built and revalidated.
