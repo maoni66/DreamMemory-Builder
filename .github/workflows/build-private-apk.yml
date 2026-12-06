@@ -1,8 +1,14 @@
 name: DreamMemory Private APK Builder
 
-# Build requests are inert manifests. Expensive builds start only by explicit workflow_dispatch.
+# A deliberate update to build-request.txt on main starts the pinned build automatically.
+# workflow_dispatch remains available for manual retries.
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - build-request.txt
 
 permissions:
   contents: read
