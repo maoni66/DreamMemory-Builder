@@ -1,8 +1,8 @@
 DreamMemory first clean app build — full app validation and APK delivery
 
 Source ref: main
-Source SHA: 048694288f75dee2ebc85f685141863125981801
-Expected source SHA at trigger: 048694288f75dee2ebc85f685141863125981801
+Source SHA: e8034be137e8f6fd01dd749606edb07c26969ef5
+Expected source SHA at trigger: e8034be137e8f6fd01dd749606edb07c26969ef5
 Validation scope: app
 Instrumentation class:
 JVM test classes:
@@ -17,6 +17,8 @@ Product baseline:
 - Create is a Paper image flipbook only: create notebook, add/reorder/delete pages, import/remove images, cover, short captions, swipe/button page navigation. No free canvas, layers, drawing, or general asset management. New page creation is image-first; text remains optional page annotation.
 - Reusable stickers/backgrounds/paper textures/chat bubbles/avatar frames are managed under My > Theme/Personalization; other modules only select context-compatible assets.
 - Media is the real online/local reading, watching, listening and playback bookshelf with progress, download/cache/offline support. Library is a separate personal works log. Discover is recommendation and single/multi-source exploration. Do not claim unsupported adapters as complete.
+
+Build trigger: this manifest update intentionally triggers the main-branch Builder workflow.
 
 Validation required:
 1. Compile :dm-app production Kotlin and AndroidTest Kotlin. This source also closes the previously failing DreamMemoryMaterialStyle when-expression and adds coverage across all material styles, theme presets and light/dark modes.
