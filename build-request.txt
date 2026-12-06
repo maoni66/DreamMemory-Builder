@@ -1,8 +1,8 @@
 DreamMemory main — consolidated V2 integrated app compile
 
 Source ref: main
-Source SHA: f05056a2a1f9584d5800a26b9bf9c930dce86ff1
-Expected source SHA at trigger: f05056a2a1f9584d5800a26b9bf9c930dce86ff1
+Source SHA: 518ccf86817966a559c24bb4251346bf805a0c7e
+Expected source SHA at trigger: 518ccf86817966a559c24bb4251346bf805a0c7e
 Validation scope: app-compile
 Instrumentation class:
 JVM test classes:
@@ -11,7 +11,7 @@ Deliver APK: no
 
 Compile the integrated :dm-app production Kotlin sources and :dm-app AndroidTest Kotlin sources against this exact immutable source SHA.
 
-This is a compile-only validation. It includes the V2 mainline source as currently consolidated:
+This is a compile-only validation. It includes the V2 mainline source as currently consolidated, plus the Dec 6 development log and branch audit record:
 - Five-tab product structure and Life V2 notebook routing.
 - Nian notebook Markdown import into the Nian notebook.
 - Home mood component and compact Home quick tools.
