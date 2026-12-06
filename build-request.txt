@@ -1,8 +1,8 @@
-DreamMemory main — integrated V2 app compile after Paper notebook and creative workflow closure
+DreamMemory main — Paper swipe-flipping UI compile validation
 
 Source ref: main
-Source SHA: 44aff2dd3a66da2fa927e8f5805694b57562c857
-Expected source SHA at trigger: 44aff2dd3a66da2fa927e8f5805694b57562c857
+Source SHA: de5b9cbd286e463ac14d0ee157739e0ff1c38431
+Expected source SHA at trigger: de5b9cbd286e463ac14d0ee157739e0ff1c38431
 Validation scope: app-compile
 Instrumentation class:
 JVM test classes:
@@ -11,6 +11,6 @@ Deliver APK: no
 
 Compile the integrated :dm-app production Kotlin sources and :dm-app AndroidTest Kotlin sources against this exact immutable source SHA. Verify the checkout SHA equals the pinned Source SHA before compilation.
 
-This source includes the lightweight Paper notebook page model and image attachments, Room migration 81→82, Paper page global search, independent Cyber Punch crop-to-derived-material workflow, image-based standalone work creation, removal of the obsolete free-canvas runtime/editor/archive, legacy canvas schema/reference cleanup compatibility, and Paper naming across Inbox/search. It also retains existing Media3, Readium, Legado, media download/offline playback, anime continue integration, Pantry aggregation optimization, and import progress work.
+This source includes the existing V2 application, Paper notebook pages and image attachments, and the new swipe-flippable Paper page viewer with page controls and stable page keys. It retains the existing edit/delete and AssetReference lifecycle behavior. Also includes existing media, source, offline/cache, library, Life, inbox, theme asset management and backup features.
 
-This request is compile-only; do not run JVM or Android instrumentation tests, do not package or deliver an APK, and do not perform emulator acceptance in this scope. Do not substitute another branch or resolve a moving ref at build time. Do not modify the source branch while this immutable SHA is being validated.
+This request is compile-only. Do not run JVM or Android instrumentation tests, do not package or deliver an APK, and do not perform emulator acceptance in this scope. Do not substitute another branch or resolve a moving ref at build time. Do not modify the source branch while this immutable SHA is being validated.
