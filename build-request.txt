@@ -1,8 +1,8 @@
 DreamMemory main — consolidated V2 integrated app compile
 
 Source ref: main
-Source SHA: c5bcef5ae8dfae36220e4140adba2a75ea19380f
-Expected source SHA at trigger: c5bcef5ae8dfae36220e4140adba2a75ea19380f
+Source SHA: cd6982b536a8fbb626275801ee4eb01058b8d86f
+Expected source SHA at trigger: cd6982b536a8fbb626275801ee4eb01058b8d86f
 Validation scope: app-compile
 Instrumentation class:
 JVM test classes:
@@ -11,6 +11,6 @@ Deliver APK: no
 
 Compile the integrated :dm-app production Kotlin sources and :dm-app AndroidTest Kotlin sources against this exact immutable source SHA.
 
-This is a compile-only validation. The source SHA is the audited mainline snapshot recorded in docs/PROJECT_STATE.md. It includes the consolidated V2 modules and the latest source changes through the branch-cleanup baseline. Do not substitute a feature branch or resolve a moving branch name at build time.
+This is a compile-only validation. The source SHA includes the Pantry inventory summary performance change and its AndroidTest coverage, on top of the consolidated V2 mainline. Do not substitute a feature branch or resolve a moving branch name at build time.
 
 Do not run JVM or Android instrumentation tests, do not package or deliver an APK, and do not perform emulator acceptance in this compile-only scope. Do not modify the source branch while this immutable SHA is being validated.
