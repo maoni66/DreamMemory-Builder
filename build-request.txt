@@ -1,8 +1,8 @@
 DreamMemory main — Paper activity timestamps, theme assets and Discover boundary compile validation
 
 Source ref: main
-Source SHA: 7c2bd7630162a794b3eac9acc64fec8df35ad04a
-Expected source SHA at trigger: 7c2bd7630162a794b3eac9acc64fec8df35ad04a
+Source SHA: 1c10c4df0811dbcc9b5f5b7c3a6fd67ac863ec49
+Expected source SHA at trigger: 1c10c4df0811dbcc9b5f5b7c3a6fd67ac863ec49
 Validation scope: app-compile
 Instrumentation class:
 JVM test classes:
@@ -11,7 +11,7 @@ Deliver APK: no
 
 Compile the integrated :dm-app production Kotlin sources and :dm-app AndroidTest Kotlin sources against this exact immutable source SHA. Verify the checkout SHA equals the pinned Source SHA before compilation.
 
-This source includes the Paper notebook page model and multi-image attachments, horizontal swipe-flipping viewer, page counter and previous/next navigation, stable page keys, and page reordering controls backed by transactional repository ordering. AndroidTest sources cover flip navigation, repository-level ordering boundaries, text persistence, and shared image-reference cleanup. The reorder controls themselves are present in production UI but do not yet have a dedicated UI interaction test. It retains page text edit/delete and shared AssetReference cleanup.
+This source includes the Paper notebook page model and multi-image attachments, horizontal swipe-flipping viewer, page counter and previous/next navigation, stable page keys, and page reordering controls backed by transactional repository ordering. AndroidTest sources cover flip navigation, repository-level ordering boundaries, text persistence, shared image-reference cleanup, and parent notebook activity timestamp updates after page and image changes. The reorder controls themselves are present in production UI but do not yet have a dedicated UI interaction test. It retains page text edit/delete and shared AssetReference cleanup.
 
 The reusable visual asset library is centralized under My > Theme assets, with import, existing-image linking, personal sticker management, and Cyber Punch derived-material creation that preserves the original image. Feature screens select assets in context rather than manage duplicate general-purpose libraries in Create.
 
