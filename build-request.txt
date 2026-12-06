@@ -1,8 +1,8 @@
 DreamMemory first clean app build — full app validation and APK delivery
 
 Source ref: main
-Source SHA: 53ce3b8b71ee894315af4ba6ce17dccb5720ee8b
-Expected source SHA at trigger: 53ce3b8b71ee894315af4ba6ce17dccb5720ee8b
+Source SHA: 048771d8e37c5c61366ce1da2b627bfd7abf26af
+Expected source SHA at trigger: 048771d8e37c5c61366ce1da2b627bfd7abf26af
 Validation scope: app
 Instrumentation class:
 JVM test classes:
@@ -14,7 +14,7 @@ Build and validate this exact immutable source commit. Verify the checked-out HE
 Product baseline:
 - This is the first clean DreamMemory app. No legacy user data or previously released app version exists; do not run old database migrations or retain legacy Album/Canvas compatibility.
 - Room schema starts at version 1. Do not add destructive migration fallback. Future public schema changes require explicit tested forward migrations.
-- Create is a Paper image flipbook only: create notebook, add/reorder/delete pages, import/remove images, cover, short captions, swipe/button page navigation. No free canvas, layers, drawing, or general asset management.
+- Create is a Paper image flipbook only: create notebook, add/reorder/delete pages, import/remove images, cover, short captions, swipe/button page navigation. No free canvas, layers, drawing, or general asset management. New page creation is image-first; text remains optional page annotation.
 - Reusable stickers/backgrounds/paper textures/chat bubbles/avatar frames are managed under My > Theme/Personalization; other modules only select context-compatible assets.
 - Media is the real online/local reading, watching, listening and playback bookshelf with progress, download/cache/offline support. Library is a separate personal works log. Discover is recommendation and single/multi-source exploration. Do not claim unsupported adapters as complete.
 
