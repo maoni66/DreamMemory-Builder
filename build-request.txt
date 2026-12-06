@@ -1,8 +1,8 @@
-DreamMemory main — centralized theme assets and Life selection-only integration
+DreamMemory main — Paper flip viewer and page ordering compile validation
 
 Source ref: main
-Source SHA: c11dc8973989b524ffc8ce72b2f3e748128c98d7
-Expected source SHA at trigger: c11dc8973989b524ffc8ce72b2f3e748128c98d7
+Source SHA: f2fb773c07c63fa3970085c1ea8747dea23c6e48
+Expected source SHA at trigger: f2fb773c07c63fa3970085c1ea8747dea23c6e48
 Validation scope: app-compile
 Instrumentation class:
 JVM test classes:
@@ -11,6 +11,8 @@ Deliver APK: no
 
 Compile the integrated :dm-app production Kotlin sources and :dm-app AndroidTest Kotlin sources against this exact immutable source SHA. Verify the checkout SHA equals the pinned Source SHA before compilation.
 
-This source includes the P0 product-boundary implementation: Paper notebook pages and image attachments, centralized My > Theme asset and personal sticker management, Life contextual sticker selection, Creative workspace without the duplicate material-management tab, plus existing Media/Discover functionality. Compile both production Kotlin and AndroidTest Kotlin sources against this exact immutable main SHA. Do not substitute a moving ref or modify the pinned source while validation runs.
+This source includes the V2 application, Paper notebook pages and image attachments, the swipe-flippable Paper page viewer with page indicator and previous/next controls, and transactional page reordering with first/last boundary handling. Paper pages retain their text editing, image import/removal, and deletion behavior. AndroidTest source now covers page flipping and repository page-order changes. Existing AssetRepository/AssetReference ownership is reused; no database schema migration was introduced in this batch.
+
+It also retains existing Media3, Readium, Legado, media download/offline playback, anime continue integration, Pantry aggregation optimization, inbox import and centralized theme asset management.
 
 This request is compile-only. Do not run JVM or Android instrumentation tests, do not package or deliver an APK, and do not perform emulator acceptance in this scope. Do not substitute another branch or resolve a moving ref at build time. Do not modify the source branch while this immutable SHA is being validated.
