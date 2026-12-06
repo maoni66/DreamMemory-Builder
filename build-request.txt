@@ -1,8 +1,8 @@
 DreamMemory main — Paper notebook and theme asset ownership compile validation
 
 Source ref: main
-Source SHA: eb3252cec2b27ae95b945cc1e7f1a03fdcbeac2f
-Expected source SHA at trigger: eb3252cec2b27ae95b945cc1e7f1a03fdcbeac2f
+Source SHA: a5911c3e55f268f133e7fe5e226c8b9c80d6eb6b
+Expected source SHA at trigger: a5911c3e55f268f133e7fe5e226c8b9c80d6eb6b
 Validation scope: app-compile
 Instrumentation class:
 JVM test classes:
