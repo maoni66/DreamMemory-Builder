@@ -1,16 +1,16 @@
-DreamMemory main — legacy Album to Paper migration compile validation
+DreamMemory main — Paper-first Album convergence compile validation
 
 Source ref: main
-Source SHA: fd8e6d235957c6d222e5a4b08662defa49d858b5
-Expected source SHA at trigger: fd8e6d235957c6d222e5a4b08662defa49d858b5
+Source SHA: 8558d4533bb0ff8d1e92d143069c1dea1918609f
+Expected source SHA at trigger: 8558d4533bb0ff8d1e92d143069c1dea1918609f
 Validation scope: app-compile
 Instrumentation class:
 JVM test classes:
 Run JVM tests: no
 Deliver APK: no
 
-Compile :dm-app production Kotlin and AndroidTest Kotlin against this immutable source SHA. Verify checkout SHA matches exactly before compilation.
+Compile :dm-app production Kotlin and AndroidTest Kotlin against this exact immutable source SHA. Verify checkout SHA matches exactly before compilation.
 
-This source advances Room schema 82 -> 83 and registers MIGRATION_82_83. It copies legacy creative_albums into creative_projects with collision-safe legacy-album: IDs; copies every legacy album page into creative_paper_pages, preserving page order, timestamps, and caption text; copies page image AssetReferences into the Paper page owner type; and preserves album cover references as Paper project references. Legacy album tables and original references are intentionally retained for rollback and data verification. The Create workspace exposes Paper as the only notebook/album entry; old album search results are suppressed after migration to prevent duplicates. The migration and search behavior have AndroidTest source coverage.
+This source advances Room schema 82 -> 83 and registers MIGRATION_82_83. It copies legacy albums to Paper notebooks using legacy-album: IDs, copies pages while preserving order/timestamps/captions, migrates page image AssetReferences and preserves cover references. Original album tables and references remain intact; no destructive drop/delete. Create has one Paper notebook entry (plus the separate Works area), old album search targets map to Paper, and migrated album search duplicates are suppressed. Paper page images are now displayed as the dominant large visual content before optional captions. AndroidTest source covers migration, reference preservation, idempotent retry, and search deduplication.
 
-Compile-only request: do not run JVM or instrumentation tests, do not package or deliver an APK, and do not perform emulator acceptance in this scope. Do not substitute another branch or moving ref. Do not modify this source SHA while validation is running.
+Compile-only: do not run JVM or instrumentation tests, do not package/deliver an APK, and do not perform emulator acceptance in this scope. Do not substitute another branch or moving ref. Do not modify this source SHA while validation is running.
