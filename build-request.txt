@@ -1,8 +1,8 @@
-DreamMemory main — Paper, theme assets and Discover boundary compile validation
+DreamMemory main — Paper activity timestamps, theme assets and Discover boundary compile validation
 
 Source ref: main
-Source SHA: 40b8b44d67bed033b374f5fc86d89559ce0b95f6
-Expected source SHA at trigger: 40b8b44d67bed033b374f5fc86d89559ce0b95f6
+Source SHA: 7c2bd7630162a794b3eac9acc64fec8df35ad04a
+Expected source SHA at trigger: 7c2bd7630162a794b3eac9acc64fec8df35ad04a
 Validation scope: app-compile
 Instrumentation class:
 JVM test classes:
@@ -18,5 +18,7 @@ The reusable visual asset library is centralized under My > Theme assets, with i
 Discover no longer owns RSS/Atom subscription creation, fetching, article lists, or feed collection management; those responsibilities remain with Media/Podcast. Discovery retains recommendations, rule-source single/multi-source search, search history, and result routing. RSS/Atom data and Podcast functions remain in the database and Media module; no subscription data is deleted.
 
 Also retain the existing media, source, offline/cache, library, Life, inbox, theme, backup and data migration functionality.
+
+Paper notebook activity timestamps now update transactionally when pages are created, edited, reordered or deleted, keeping the parent notebook's recent-activity ordering accurate.
 
 This request is compile-only. Do not run JVM or Android instrumentation tests, do not package or deliver an APK, and do not perform emulator acceptance in this scope. Do not substitute another branch or resolve a moving ref at build time. Do not modify the source branch while this immutable SHA is being validated.
