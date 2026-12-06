@@ -1,8 +1,8 @@
-DreamMemory main — Paper flip viewer and page ordering compile validation
+DreamMemory main — Paper notebook and theme asset ownership compile validation
 
 Source ref: main
-Source SHA: 79f98f5afedb01b49289e36c92fd6c728ef9b4a3
-Expected source SHA at trigger: 79f98f5afedb01b49289e36c92fd6c728ef9b4a3
+Source SHA: c11dc8973989b524ffc8ce72b2f3e748128c98d7
+Expected source SHA at trigger: c11dc8973989b524ffc8ce72b2f3e748128c98d7
 Validation scope: app-compile
 Instrumentation class:
 JVM test classes:
@@ -11,8 +11,8 @@ Deliver APK: no
 
 Compile the integrated :dm-app production Kotlin sources and :dm-app AndroidTest Kotlin sources against this exact immutable source SHA. Verify the checkout SHA equals the pinned Source SHA before compilation.
 
-This source includes the V2 application, Paper notebook pages and image attachments, the swipe-flippable Paper page viewer with page indicator and previous/next controls, and transactional page reordering with first/last boundary handling. Paper pages retain their text editing, image import/removal, and deletion behavior. AndroidTest source now covers page flipping and repository page-order changes, including first/last boundaries and stable resulting order. Existing AssetRepository/AssetReference ownership is reused; no database schema migration was introduced in this batch.
+This source includes the Paper notebook page model and multi-image attachments, horizontal swipe-flipping viewer, page counter and previous/next navigation, stable page keys, and page reordering controls backed by transactional repository ordering. It retains page text edit/delete and shared AssetReference cleanup. The reusable visual asset library is centralized under My > Theme assets, with import, existing-image linking, personal sticker management, and Cyber Punch derived-material creation that preserves the original image. Theme assets are selected by feature contexts rather than managed as duplicate libraries in Create.
 
-It also retains existing Media3, Readium, Legado, media download/offline playback, anime continue integration, Pantry aggregation optimization, inbox import and centralized theme asset management.
+Also retain the existing media, source, offline/cache, library, Life, inbox, theme, backup and data migration functionality.
 
 This request is compile-only. Do not run JVM or Android instrumentation tests, do not package or deliver an APK, and do not perform emulator acceptance in this scope. Do not substitute another branch or resolve a moving ref at build time. Do not modify the source branch while this immutable SHA is being validated.
