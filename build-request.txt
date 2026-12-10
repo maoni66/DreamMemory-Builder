@@ -1,8 +1,8 @@
 DreamMemory first clean app build — full app validation and APK delivery
 
 Source ref: main
-Source SHA: ca1d814e71a03aff95ebd16fd2956177be770db4
-Expected source SHA at trigger: 619e574ae1cab3b7818dffd7af5ed60a60b45fcf
+Source SHA: ad1f6f11e5afbc45dc6e443fb28a97089c20648e
+Expected source SHA at trigger: ad1f6f11e5afbc45dc6e443fb28a97089c20648e
 Validation scope: app
 Instrumentation class:
 JVM test classes:
@@ -26,6 +26,6 @@ Validation required:
 5. Preserve Gradle logs, test reports, emulator evidence, exact source SHA, APK and source archive.
 6. Deliver the installable debug APK through the configured private release flow only if build and workflow gates pass.
 
-This validation follows Builder run #1247 (47628735914), which reached :dm-app:compileDebugKotlin and exposed source-level Kotlin errors. The current exact SHA contains targeted fixes for Life theme-sticker state propagation and JVM tests now compile; run #1261 still flagged the bookmark boundary fixture line; rewrote it as concatenated Kotlin string literals to remove escaping ambiguity. Re-run all validation gates and report any remaining failures without skipping them. Re-run every validation gate from the beginning.
+This validation follows Builder run #1247 (47628735914), which reached :dm-app:compileDebugKotlin and exposed source-level Kotlin errors. The current exact SHA contains targeted fixes for Life theme-sticker state propagation and JVM tests now compile; run #1261 still flagged the bookmark boundary fixture line; rewrote the URL attribute as separately joined fragments, eliminating embedded quote escaping entirely. Re-run all validation gates and report any remaining failures without skipping them. Re-run every validation gate from the beginning.
 
 Do not treat a successful compile alone as app acceptance. Do not change this source SHA while validation is running.
