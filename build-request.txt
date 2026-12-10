@@ -1,8 +1,8 @@
 DreamMemory first clean app build — full app validation and APK delivery
 
 Source ref: main
-Source SHA: ad1f6f11e5afbc45dc6e443fb28a97089c20648e
-Expected source SHA at trigger: ad1f6f11e5afbc45dc6e443fb28a97089c20648e
+Source SHA: 45799898f0d63d07145c3a9d96a8970ad1c1aeb7
+Expected source SHA at trigger: 45799898f0d63d07145c3a9d96a8970ad1c1aeb7
 Validation scope: app
 Instrumentation class:
 JVM test classes:
@@ -26,6 +26,6 @@ Validation required:
 5. Preserve Gradle logs, test reports, emulator evidence, exact source SHA, APK and source archive.
 6. Deliver the installable debug APK through the configured private release flow only if build and workflow gates pass.
 
-This validation follows Builder run #1247 (47628735914), which reached :dm-app:compileDebugKotlin and exposed source-level Kotlin errors. The current exact SHA contains targeted fixes for Life theme-sticker state propagation and JVM tests now compile; run #1261 still flagged the bookmark boundary fixture line; rewrote the URL attribute as separately joined fragments, eliminating embedded quote escaping entirely. Re-run all validation gates and report any remaining failures without skipping them. Re-run every validation gate from the beginning.
+This validation follows Builder run #1 (48564615338). The full JVM suite exposed one Legado regex replacement compatibility failure: imported Legado rules use Java-style $1 capture references, while Kotlin Regex.replace does not interpret them. The source fix now uses bounded java.util.regex.Pattern/Matcher semantics. Re-run all validation gates from the beginning; do not skip JVM, instrumentation, APK or emulator validation.
 
 Do not treat a successful compile alone as app acceptance. Do not change this source SHA while validation is running.
