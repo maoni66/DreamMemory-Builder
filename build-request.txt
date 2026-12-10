@@ -1,8 +1,8 @@
 DreamMemory first clean app build — full app validation and APK delivery
 
 Source ref: main
-Source SHA: b3fa6005c87e2bdb763f3922d752accd59e73a2c
-Expected source SHA at trigger: b3fa6005c87e2bdb763f3922d752accd59e73a2c
+Source SHA: a05aa760b69e2d8222b7b6bb3a772d19f74031dc
+Expected source SHA at trigger: a05aa760b69e2d8222b7b6bb3a772d19f74031dc
 Validation scope: app
 Instrumentation class:
 JVM test classes:
@@ -26,6 +26,6 @@ Validation required:
 5. Preserve Gradle logs, test reports, emulator evidence, exact source SHA, APK and source archive.
 6. Deliver the installable debug APK through the configured private release flow only if build and workflow gates pass.
 
-This validation follows Builder run #1247 (47628735914), which reached :dm-app:compileDebugKotlin and exposed source-level Kotlin errors. The subsequent source commits fix the reported errors, and the current exact SHA includes the updated development log and product state. Re-run every validation gate from the beginning.
+This validation follows Builder run #1247 (47628735914), which reached :dm-app:compileDebugKotlin and exposed source-level Kotlin errors. The current exact SHA contains targeted fixes for the compile failures found in run #1255. Re-run all validation gates and report any remaining failures without skipping them. Re-run every validation gate from the beginning.
 
 Do not treat a successful compile alone as app acceptance. Do not change this source SHA while validation is running.
