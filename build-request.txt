@@ -1,13 +1,13 @@
 DreamMemory first clean app build — full app validation and APK delivery
 
 Source ref: main
-Source SHA: 850e799a8cded50815a3df07f58d8218d1ac3913
-Expected source SHA at trigger: 850e799a8cded50815a3df07f58d8218d1ac3913
+Source SHA: b3fa6005c87e2bdb763f3922d752accd59e73a2c
+Expected source SHA at trigger: b3fa6005c87e2bdb763f3922d752accd59e73a2c
 Validation scope: app
 Instrumentation class:
 JVM test classes:
 Run JVM tests: yes
-Deliver APK: yes
+Deliver APK: verify
 
 Build and validate this exact immutable source commit. Verify the checked-out HEAD equals Source SHA before any build step. Do not substitute the moving main branch head if it differs.
 
