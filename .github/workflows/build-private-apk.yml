@@ -766,32 +766,10 @@ jobs:
           disable-animations: true
           disable-spellchecker: true
           script: bash "$RUNNER_TEMP/run-app-instrumentation.sh"
+          # The action invokes each hook line in a separate /usr/bin/sh process.
+          # Keep the entire setup in one Bash invocation so conditionals/functions retain scope.
           pre-emulator-launch-script: |
-            # android-emulator-runner executes this hook with /usr/bin/sh, not Bash.
-            set -eu
-            AVD_HOME="${ANDROID_AVD_HOME:-$HOME/.android/avd}"
-            AVD_CONFIG="$(find "$HOME/.android" -type f -path '*/test.avd/config.ini' -print -quit 2>/dev/null || true)"
-            if [ -z "$AVD_CONFIG" ]; then
-              echo "Could not locate generated test AVD config (AVD_HOME=$AVD_HOME)" >&2
-              exit 1
-            fi
-            set_avd_value() {
-              local key="$1" value="$2"
-              if grep -q "^$key=" "$AVD_CONFIG"; then
-                sed -i "s/^$key=.*/$key=$value/" "$AVD_CONFIG"
-              else
-                printf '\n%s=%s\n' "$key" "$value" >> "$AVD_CONFIG"
-              fi
-            }
-            # Constrain the Pixel 2 AVD to expose memory-sensitive UI/image/database paths.
-            set_avd_value hw.sensor.accelerometer no
-            set_avd_value hw.ramSize 2048
-            set_avd_value vm.heapSize 256
-            set_avd_value hw.cpu.ncore 2
-            set_avd_value hw.gpu.enabled yes
-            set_avd_value hw.gpu.mode swiftshader_indirect
-            echo "Configured strict Pixel 2 AVD:"
-            grep -E '^(hw.sensor.accelerometer|hw.ramSize|vm.heapSize|hw.cpu.ncore|hw.gpu.enabled|hw.gpu.mode)=' "$AVD_CONFIG"
+            bash -c 'set -euo pipefail; AVD_HOME="${ANDROID_AVD_HOME:-$HOME/.android/avd}"; AVD_CONFIG="$(find "$HOME/.android" -type f -path "*/test.avd/config.ini" -print -quit 2>/dev/null || true)"; test -n "$AVD_CONFIG" || { echo "Could not locate generated test AVD config (AVD_HOME=$AVD_HOME)" >&2; exit 1; }; for pair in hw.sensor.accelerometer=no hw.ramSize=2048 vm.heapSize=256 hw.cpu.ncore=2 hw.gpu.enabled=yes hw.gpu.mode=swiftshader_indirect; do key="${pair%%=*}"; value="${pair#*=}"; if grep -q "^$key=" "$AVD_CONFIG"; then sed -i "s/^$key=.*/$key=$value/" "$AVD_CONFIG"; else printf "\\n%s=%s\\n" "$key" "$value" >> "$AVD_CONFIG"; fi; done; echo "Configured strict Pixel 2 AVD:"; grep -E "^(hw.sensor.accelerometer|hw.ramSize|vm.heapSize|hw.cpu.ncore|hw.gpu.enabled|hw.gpu.mode)=" "$AVD_CONFIG"'
 
 
       - name: Capture host diagnostics when app emulator step fails
