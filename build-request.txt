@@ -1,4 +1,4 @@
-DreamMemory app validation — package test provider with isolated acceptance sources
+DreamMemory app validation — retry after emulator hook shell fix
 
 Source ref: main
 Source SHA: b36bf4269833ab6e799ecfa88f9f9c0f092e7f29
@@ -27,6 +27,6 @@ Validation required:
 5. Preserve Gradle logs, test reports, emulator evidence, exact source SHA, APK and source archive.
 6. Deliver the installable debug APK through the configured private release flow only if build and workflow gates pass.
 
-The prior run #7 (48755430256) passed JVM tests, production APK assembly and AndroidTest compilation, but instrumentation crashed before the test because AndroidTest/AndroidManifest.xml declared TestImageProvider while the provider Kotlin source was excluded by the isolated AndroidTest Kotlin source set. The host then could not launch MainActivity because the target test process had failed during provider installation. This source commit adds TestImageProvider under src/androidTest/validation so the manifest declaration resolves in the active test APK. Re-run every gate and confirm the test itself executes; do not mark the legacy suite or skipped Room/Life validation jobs as passed.
+The prior run #8 (48757290505) passed JVM tests, APK assembly and AndroidTest compilation, but the emulator action's pre-emulator-launch-script was executed by /usr/bin/sh while containing Bash-only `set -o pipefail`. The emulator was consequently not booted and no app instrumentation test ran. Builder workflow commit 2ff0a107b62160c115b1b1ff0bd1b866a2e36528 changes that hook to POSIX-compatible `set -eu`. Source commit b36bf4269833ab6e799ecfa88f9f9c0f092e7f29 also packages TestImageProvider under the active validation source set. Re-run every gate and confirm the test itself executes; do not mark the legacy suite or skipped Room/Life validation jobs as passed.
 
 Do not change this source SHA while validation is running.
