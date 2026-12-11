@@ -763,7 +763,8 @@ jobs:
           disable-spellchecker: true
           script: bash "$RUNNER_TEMP/run-app-instrumentation.sh"
           pre-emulator-launch-script: |
-            set -euo pipefail
+            # android-emulator-runner executes this hook with /usr/bin/sh, not Bash.
+            set -eu
             AVD_HOME="${ANDROID_AVD_HOME:-$HOME/.android/avd}"
             AVD_CONFIG="$(find "$HOME/.android" -type f -path '*/test.avd/config.ini' -print -quit 2>/dev/null || true)"
             if [ -z "$AVD_CONFIG" ]; then
