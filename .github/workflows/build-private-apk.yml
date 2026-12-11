@@ -719,7 +719,11 @@ jobs:
             adb pull /sdcard/dm-media-library-mainactivity.png dm-app/build/diagnostics/media-library-mainactivity.png || true
             adb pull /sdcard/dm-media-library-detail.png dm-app/build/diagnostics/media-library-detail.png || true
             adb pull /sdcard/Android/data/com.dreammemory.app/files/Pictures/dreammemory-test-evidence/media-reader-epub.png dm-app/build/diagnostics/media-reader-epub.png || true
-            adb shell am start -W -n com.dreammemory.app/.MainActivity || true
+            # AndroidJUnitRunner/AGP may remove the target package after instrumentation.
+            # Reinstall the exact immutable APK before the post-test launch/evidence capture.
+            adb install -r "$target_apk"
+            adb shell pm path com.dreammemory.app
+            adb shell am start -W -n com.dreammemory.app/.MainActivity
             sleep 3
             adb shell screencap -p /sdcard/dm-emulator-final.png || true
             adb pull /sdcard/dm-emulator-final.png dm-app/build/diagnostics/emulator-final.png || true
