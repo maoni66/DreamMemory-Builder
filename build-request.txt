@@ -1,8 +1,8 @@
-DreamMemory first clean app build — full app validation and APK delivery
+DreamMemory app validation — correct AGP 9 Kotlin AndroidTest source isolation
 
 Source ref: main
-Source SHA: aa2914159eb410c1b0808be8b95dc3d0776151df
-Expected source SHA at trigger: aa2914159eb410c1b0808be8b95dc3d0776151df
+Source SHA: 7a13740efc02bf040d5f648ed07f644bcc68240b
+Expected source SHA at trigger: 7a13740efc02bf040d5f648ed07f644bcc68240b
 Validation scope: app
 Instrumentation class: com.dreammemory.app.validation.DreamMemoryAppSmokeTest
 JVM test classes:
