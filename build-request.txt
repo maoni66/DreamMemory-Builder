@@ -1,8 +1,8 @@
-DreamMemory app validation — correct AGP 9 Kotlin AndroidTest source isolation
+DreamMemory app validation — package test provider with isolated acceptance sources
 
 Source ref: main
-Source SHA: 7a13740efc02bf040d5f648ed07f644bcc68240b
-Expected source SHA at trigger: 7a13740efc02bf040d5f648ed07f644bcc68240b
+Source SHA: b36bf4269833ab6e799ecfa88f9f9c0f092e7f29
+Expected source SHA at trigger: b36bf4269833ab6e799ecfa88f9f9c0f092e7f29
 Validation scope: app
 Instrumentation class: com.dreammemory.app.validation.DreamMemoryAppSmokeTest
 JVM test classes:
@@ -17,23 +17,16 @@ Product baseline:
 - Create is a Paper image flipbook only: create notebook, add/reorder/delete pages, import/remove images, cover, short captions, swipe/button page navigation. No free canvas, layers, drawing, or general asset management. New page creation is image-first; text remains optional page annotation.
 - Reusable stickers/backgrounds/paper textures/chat bubbles/avatar frames are managed under My > Theme/Personalization; other modules only select context-compatible assets.
 - Media is the real online/local reading, watching, listening and playback bookshelf with progress, download/cache/offline support. Library is a separate personal works log. Discover is recommendation and single/multi-source exploration. Do not claim unsupported adapters as complete.
+- Life notebooks, themes/UI polish, robust Legado-compatible reading, website/app link intake, and safe backup/restore remain required product capabilities; do not simplify them away.
 
 Validation required:
 1. Compile :dm-app production Kotlin and AndroidTest Kotlin.
-2. Run JVM unit tests and Android instrumentation tests selected by the app workflow.
+2. Run JVM unit tests and the focused Android instrumentation test.
 3. Assemble :dm-app debug APK.
-4. Run the fixed app emulator profile from the Builder workflow; install the exact APK, launch, capture diagnostics, and perform the defined smoke/compact-screen checks.
+4. Run the fixed Pixel 2 app emulator profile; install the exact APK, launch, capture diagnostics, and perform defined smoke/compact-screen checks.
 5. Preserve Gradle logs, test reports, emulator evidence, exact source SHA, APK and source archive.
 6. Deliver the installable debug APK through the configured private release flow only if build and workflow gates pass.
 
-The previous full instrumentation suite could not compile because of accumulated stale test-source/API mismatches across multiple modules. Keep those tests in the repository for staged repair; for this delivery gate, compile and run the focused real-app launch plus Room close/reopen persistence acceptance test named above. Do not represent the skipped legacy instrumentation suite as passed.
+The prior run #7 (48755430256) passed JVM tests, production APK assembly and AndroidTest compilation, but instrumentation crashed before the test because AndroidTest/AndroidManifest.xml declared TestImageProvider while the provider Kotlin source was excluded by the isolated AndroidTest Kotlin source set. The host then could not launch MainActivity because the target test process had failed during provider installation. This source commit adds TestImageProvider under src/androidTest/validation so the manifest declaration resolves in the active test APK. Re-run every gate and confirm the test itself executes; do not mark the legacy suite or skipped Room/Life validation jobs as passed.
 
-This validation follows Builder run #5 (48747617748), which completed production and JVM compilation but failed while compiling legacy AndroidTest sources. The failure list includes outdated constructor arguments, stale imports, and test helpers no longer present in the current API. The focused acceptance test is isolated under src/androidTest/validation.
-
-This validation follows Builder run #4 (48746203230), which exposed one remaining Legado regex fixture mismatch: the fixture searched only the digits but expected the unmatched prefix to disappear. The pattern now captures the full `Words: ` prefix plus digits and replaces the whole match with `$1`. Re-run all gates from the beginning; do not skip JVM, instrumentation, APK or emulator validation.
-
-Previous context: Builder run #3 (48744646246), which exposed three remaining JVM test failures. The batch fixes correct the Legado capture-group replacement matcher, normalize historical habit test dates to ISO format, and repair escaped JSON strings in the music POST fixtures. Re-run every gate from the beginning; do not skip JVM, instrumentation, APK or emulator validation.
-
-Previous context: Builder run #2 (48565922216). The full JVM suite exposed five failures: Legado capture replacement fixture/semantics, a habit stats test constructing the repository with throwing placeholders, a music URL test invoking Android Uri in host JVM, a music no-playback fixture that failed to remove JSON fields, and malformed escaped JSON body fixture. The current source fixes capture expansion, makes URL encoding JVM-safe, and corrects the affected test fixtures. Re-run all validation gates from the beginning; do not skip JVM, instrumentation, APK or emulator validation.
-
-Do not treat a successful compile alone as app acceptance. Do not change this source SHA while validation is running.
+Do not change this source SHA while validation is running.
