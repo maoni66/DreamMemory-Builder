@@ -1,8 +1,8 @@
-DreamMemory app validation — retry after emulator hook shell fix
+DreamMemory final validation — Legado pagination/replacement and post-instrumentation relaunch fix
 
 Source ref: main
-Source SHA: b36bf4269833ab6e799ecfa88f9f9c0f092e7f29
-Expected source SHA at trigger: b36bf4269833ab6e799ecfa88f9f9c0f092e7f29
+Source SHA: 3f0f8d0c11f9bf53581ec4da5ff090a9819afc38
+Expected source SHA at trigger: 3f0f8d0c11f9bf53581ec4da5ff090a9819afc38
 Validation scope: app
 Instrumentation class: com.dreammemory.app.validation.DreamMemoryAppSmokeTest
 JVM test classes:
@@ -30,3 +30,9 @@ Validation required:
 The prior run #8 (48757290505) passed JVM tests, APK assembly and AndroidTest compilation, but the emulator action's pre-emulator-launch-script was executed by /usr/bin/sh while containing Bash-only `set -o pipefail`. The emulator was consequently not booted and no app instrumentation test ran. Builder workflow commit 2ff0a107b62160c115b1b1ff0bd1b866a2e36528 changes that hook to POSIX-compatible `set -eu`. Source commit b36bf4269833ab6e799ecfa88f9f9c0f092e7f29 also packages TestImageProvider under the active validation source set. Re-run every gate and confirm the test itself executes; do not mark the legacy suite or skipped Room/Life validation jobs as passed.
 
 Do not change this source SHA while validation is running.
+
+Final-batch changes after the previous validation:
+- Legado chapter content now follows nextContentUrl with a 12-page cap, visited-URL loop prevention, bounded total content size, and per-page extraction.
+- Legado plain replaceRegex rules are applied in sequence. An explicit empty replacement now removes matched text rather than returning the match.
+- JVM regression tests cover multi-page content, repeated-page loop prevention, and ordered plain regex replacement.
+- Builder post-instrumentation evidence capture now reinstalls the exact immutable debug APK before relaunching MainActivity, because the prior run's AndroidJUnitRunner step removed the launchable target package after the smoke test passed.
