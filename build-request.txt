@@ -1,8 +1,8 @@
-DreamMemory build 1/10 — liquid glass material foundation
+DreamMemory build 2/10 — liquid glass surface and preference integration
 
 Source ref: main
-Source SHA: 9796d70e9e3825c18c70998ac86b4e8ece59ee56
-Expected source SHA at trigger: 9796d70e9e3825c18c70998ac86b4e8ece59ee56
+Source SHA: dad4386718eb6600efe3f22a85d2fc7f9c5dc987
+Expected source SHA at trigger: dad4386718eb6600efe3f22a85d2fc7f9c5dc987
 Validation scope: app-compile
 Instrumentation class: com.dreammemory.app.validation.DreamMemoryAppSmokeTest
 JVM test classes:
@@ -38,4 +38,4 @@ Final-batch changes after the previous validation:
 - Builder post-instrumentation evidence capture now reinstalls the exact immutable debug APK before relaunching MainActivity, because the prior run's AndroidJUnitRunner step removed the launchable target package after the smoke test passed.
 
 
-Build 1/10 scope: compile the integrated app production Kotlin and AndroidTest Kotlin against the newly-added LIQUID_GLASS material enum and light/dark color schemes. This is a compile gate only; no emulator or APK delivery claim is made. The liquid-glass visual treatment still requires layered glass surfaces, backdrop treatment with performance fallback, and real-device comparison before it is complete.
+Build 2/10 scope: compile integrated production and AndroidTest Kotlin for the reusable LiquidGlassSurface, theme-aware palette, main navigation integration, and persisted user blur-performance toggle. Compile gate only; no APK delivery or emulator acceptance claim.
