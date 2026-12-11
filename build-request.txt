@@ -1,8 +1,8 @@
-DreamMemory build 2/10 — liquid glass surface and preference integration
+DreamMemory build 3/10 — liquid glass compile correction
 
 Source ref: main
-Source SHA: dad4386718eb6600efe3f22a85d2fc7f9c5dc987
-Expected source SHA at trigger: dad4386718eb6600efe3f22a85d2fc7f9c5dc987
+Source SHA: d8a1d8e9b86b9738f0eb295eecf71914b3c07f5f
+Expected source SHA at trigger: d8a1d8e9b86b9738f0eb295eecf71914b3c07f5f
 Validation scope: app-compile
 Instrumentation class: com.dreammemory.app.validation.DreamMemoryAppSmokeTest
 JVM test classes:
@@ -38,4 +38,4 @@ Final-batch changes after the previous validation:
 - Builder post-instrumentation evidence capture now reinstalls the exact immutable debug APK before relaunching MainActivity, because the prior run's AndroidJUnitRunner step removed the launchable target package after the smoke test passed.
 
 
-Build 2/10 scope: compile integrated production and AndroidTest Kotlin for the reusable LiquidGlassSurface, theme-aware palette, main navigation integration, and persisted user blur-performance toggle. Compile gate only; no APK delivery or emulator acceptance claim.
+Build 3/10 scope: recompile production and AndroidTest Kotlin after fixing the Color.luminance extension invocation reported by build 2. This is a compile gate only; no APK delivery or emulator acceptance claim.
