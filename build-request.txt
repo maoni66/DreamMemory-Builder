@@ -1,8 +1,8 @@
 DreamMemory first clean app build — full app validation and APK delivery
 
 Source ref: main
-Source SHA: d8227d2952a065b977dcb8a680b18d1c4d1838a9
-Expected source SHA at trigger: d8227d2952a065b977dcb8a680b18d1c4d1838a9
+Source SHA: 756e2d9b2315b3d4cdffec77b62ec9e6fa34c5f7
+Expected source SHA at trigger: 756e2d9b2315b3d4cdffec77b62ec9e6fa34c5f7
 Validation scope: app
 Instrumentation class:
 JVM test classes:
@@ -26,7 +26,9 @@ Validation required:
 5. Preserve Gradle logs, test reports, emulator evidence, exact source SHA, APK and source archive.
 6. Deliver the installable debug APK through the configured private release flow only if build and workflow gates pass.
 
-This validation follows Builder run #3 (48744646246), which exposed three remaining JVM test failures. The batch fixes correct the Legado capture-group replacement matcher, normalize historical habit test dates to ISO format, and repair escaped JSON strings in the music POST fixtures. Re-run every gate from the beginning; do not skip JVM, instrumentation, APK or emulator validation.
+This validation follows Builder run #4 (48746203230), which exposed one remaining Legado regex fixture mismatch: the fixture searched only the digits but expected the unmatched prefix to disappear. The pattern now captures the full `Words: ` prefix plus digits and replaces the whole match with `$1`. Re-run all gates from the beginning; do not skip JVM, instrumentation, APK or emulator validation.
+
+Previous context: Builder run #3 (48744646246), which exposed three remaining JVM test failures. The batch fixes correct the Legado capture-group replacement matcher, normalize historical habit test dates to ISO format, and repair escaped JSON strings in the music POST fixtures. Re-run every gate from the beginning; do not skip JVM, instrumentation, APK or emulator validation.
 
 Previous context: Builder run #2 (48565922216). The full JVM suite exposed five failures: Legado capture replacement fixture/semantics, a habit stats test constructing the repository with throwing placeholders, a music URL test invoking Android Uri in host JVM, a music no-playback fixture that failed to remove JSON fields, and malformed escaped JSON body fixture. The current source fixes capture expansion, makes URL encoding JVM-safe, and corrects the affected test fixtures. Re-run all validation gates from the beginning; do not skip JVM, instrumentation, APK or emulator validation.
 
