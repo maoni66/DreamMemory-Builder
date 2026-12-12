@@ -1,8 +1,8 @@
-DreamMemory build 11 — verify removal of unrequested cross-module favorites
+DreamMemory build 12 — verify Haze backdrop blur and scoped favorites correction
 
 Source ref: main
-Source SHA: a104739a548a0e70ef2134b74b0c4eae1c058f6a
-Expected source SHA at trigger: a104739a548a0e70ef2134b74b0c4eae1c058f6a
+Source SHA: ac24bc1a407938bdb3d298bad8705ae3fe71dc3c
+Expected source SHA at trigger: ac24bc1a407938bdb3d298bad8705ae3fe71dc3c
 Validation scope: full
 Instrumentation class:
 JVM test classes:
@@ -13,15 +13,14 @@ Build and validate this exact immutable source commit. Verify checked-out HEAD e
 
 Validation focus:
 - Compile production Kotlin and Room/KSP schema/query generation.
+- Verify Haze 1.1.0 and Compose BOM 2024.11.01 dependency resolution with Kotlin 2.2.10.
 - Compile all configured AndroidTest Kotlin.
 - Run complete JVM unit-test suite.
 - Build and retain the exact debug APK.
 - Run Room Android SQLite runtime validation.
 - Run fixed Pixel 2 API 35 x86_64 emulator profile and compact-screen matrix.
-- Run the configured validation source-set suite (HomeFavoriteShelfTest, MediaReaderAnnotationEditingTest, WebArticleOfflineStoreTest, ExternalShareDuplicateConfirmationTest and DreamMemoryAppSmokeTest) on the fixed emulator.
-- Run HomeFavoriteShelfTest, MediaReaderAnnotationEditingTest, WebArticleOfflineStoreTest and DreamMemoryAppSmokeTest in portrait and landscape compact-screen conditions.
-- Compact-screen matrix selectors must refer only to classes under dm-app/src/androidTest/validation, the only active androidTest source directory; do not select legacy classes under src/androidTest/java.
+- Run the configured validation source-set suite on the fixed emulator.
 - Capture available screenshots and reports. Missing optional screenshots must not be treated as product failures; instrumentation assertions remain blocking.
 - Do not modify source SHA during this run.
 
-Build 11: compile, JVM, Room runtime, AndroidTest compile, Android 15 emulator instrumentation, compact-screen matrix. Preserve APK and test artifacts.
+Build 12: validate real Haze backdrop sampling integration on the fixed app content source, bottom navigation and mini player; ensure non-glass themes and media playback interactions remain unchanged. Verify the corrected home media-library favorites preview remains the only favorites shelf.
