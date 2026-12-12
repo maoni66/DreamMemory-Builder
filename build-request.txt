@@ -1,8 +1,8 @@
-DreamMemory build 12 — verify Haze backdrop blur and scoped favorites correction
+DreamMemory build 12 retry — fix Haze catalog alias
 
 Source ref: main
-Source SHA: ac24bc1a407938bdb3d298bad8705ae3fe71dc3c
-Expected source SHA at trigger: ac24bc1a407938bdb3d298bad8705ae3fe71dc3c
+Source SHA: fb598eb39dd9a6b9eb8b7fc9d49e33c4f1841252
+Expected source SHA at trigger: fb598eb39dd9a6b9eb8b7fc9d49e33c4f1841252
 Validation scope: full
 Instrumentation class:
 JVM test classes:
@@ -12,15 +12,11 @@ Deliver APK: yes
 Build and validate this exact immutable source commit. Verify checked-out HEAD equals Source SHA before any build step.
 
 Validation focus:
+- Resolve version catalog alias libs.haze for dev.chrisbanes.haze:haze:1.1.0.
 - Compile production Kotlin and Room/KSP schema/query generation.
-- Verify Haze 1.1.0 and Compose BOM 2024.11.01 dependency resolution with Kotlin 2.2.10.
-- Compile all configured AndroidTest Kotlin.
-- Run complete JVM unit-test suite.
-- Build and retain the exact debug APK.
+- Compile all configured AndroidTest Kotlin and run complete JVM suite.
+- Build and retain exact debug APK.
 - Run Room Android SQLite runtime validation.
 - Run fixed Pixel 2 API 35 x86_64 emulator profile and compact-screen matrix.
-- Run the configured validation source-set suite on the fixed emulator.
-- Capture available screenshots and reports. Missing optional screenshots must not be treated as product failures; instrumentation assertions remain blocking.
+- Validate Haze API calls, backdrop source registration, bottom navigation and mini player; verify media playback and Home media-library favorites preview.
 - Do not modify source SHA during this run.
-
-Build 12: validate real Haze backdrop sampling integration on the fixed app content source, bottom navigation and mini player; ensure non-glass themes and media playback interactions remain unchanged. Verify the corrected home media-library favorites preview remains the only favorites shelf.
