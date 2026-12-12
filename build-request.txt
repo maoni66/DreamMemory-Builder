@@ -1,8 +1,8 @@
 DreamMemory build 10/10 — final integrated validation after Home favorites scope correction
 
 Source ref: main
-Source SHA: undefined
-Expected source SHA at trigger: undefined
+Source SHA: f91f7e394096650272bdd17c0bf126fad7753e05
+Expected source SHA at trigger: f91f7e394096650272bdd17c0bf126fad7753e05
 Validation scope: full
 Instrumentation class:
 JVM test classes:
