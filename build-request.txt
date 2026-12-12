@@ -1,8 +1,8 @@
 DreamMemory full warm-paper Liquid Glass Compose translation — pinned source build
 
 Source ref: main
-Source SHA: e56b9dc0008b3741c6f05e9433a36ffef772f98d
-Expected source SHA at trigger: e56b9dc0008b3741c6f05e9433a36ffef772f98d
+Source SHA: e32f393de1742309dade006fa0513c098a977ed4
+Expected source SHA at trigger: e32f393de1742309dade006fa0513c098a977ed4
 Validation scope: app
 Instrumentation class:
 JVM test classes:
@@ -17,4 +17,5 @@ Validation:
 - Verify Home has only the circular top-right global-search action; tapping opens the existing full search screen; no large search card or duplicate inbox search field remains.
 - Verify Home inbox, mood selection, quick tools, reminders, pickup codes and capture remain accessible.
 - Verify six mood stickers are rendered inside clean round warm containers, with no opaque square tile.
+- Verify LiquidGlassSurface uses Haze backdrop sampling with visibly translucent warm tint, at least 24dp backdrop blur, refracted highlights and noise; verify all Material default card shapes use 20dp medium radius.
 - Retain build logs, emulator test results and signed APK artifact. Do not modify this pinned source during the run.
