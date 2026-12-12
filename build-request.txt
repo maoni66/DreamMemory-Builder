@@ -1,8 +1,8 @@
-DreamMemory build 10/10 — final integrated validation after Home favorites scope correction
+DreamMemory build 11 — verify removal of unrequested cross-module favorites
 
 Source ref: main
-Source SHA: f91f7e394096650272bdd17c0bf126fad7753e05
-Expected source SHA at trigger: f91f7e394096650272bdd17c0bf126fad7753e05
+Source SHA: a104739a548a0e70ef2134b74b0c4eae1c058f6a
+Expected source SHA at trigger: a104739a548a0e70ef2134b74b0c4eae1c058f6a
 Validation scope: full
 Instrumentation class:
 JVM test classes:
@@ -24,4 +24,4 @@ Validation focus:
 - Capture available screenshots and reports. Missing optional screenshots must not be treated as product failures; instrumentation assertions remain blocking.
 - Do not modify source SHA during this run.
 
-Build budget: build 10 of 10; final authorized build. Preserve reports, screenshots, diagnostics and APK artifacts. Preserve reports, screenshots, diagnostics and APK artifacts.
+Build 11: compile, JVM, Room runtime, AndroidTest compile, Android 15 emulator instrumentation, compact-screen matrix. Preserve APK and test artifacts.
