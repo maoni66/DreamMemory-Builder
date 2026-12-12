@@ -1,8 +1,8 @@
-DreamMemory build 7/10 — verify corrected home favorites instrumentation on immutable source
+DreamMemory build 8/10 — verify indexed favorite shelf instrumentation selector
 
 Source ref: main
-Source SHA: e868180e7973e2a0ffb8fd10456d6bc22f724d77
-Expected source SHA at trigger: e868180e7973e2a0ffb8fd10456d6bc22f724d77
+Source SHA: ac89505042847467e7f7e40842ce13b64d7ebd79
+Expected source SHA at trigger: ac89505042847467e7f7e40842ce13b64d7ebd79
 Validation scope: full
 Instrumentation class:
 JVM test classes:
@@ -19,8 +19,8 @@ Validation focus:
 - Run Room Android SQLite runtime validation.
 - Run fixed Pixel 2 API 35 x86_64 emulator profile and compact-screen matrix.
 - Re-run HomeFavoriteShelfTest, MediaReaderAnnotationEditingTest, WebArticleOfflineStoreTest and the full configured instrumentation suite.
-- HomeFavoriteShelfTest now explicitly selects the last matching text node, which is the favorite shelf row rather than the inbox preview.
+- HomeFavoriteShelfTest selects the second matching semantics node by index: the first is the Inbox preview and the second is the favorite shelf row.
 - Capture available screenshots and reports. Missing optional screenshots must not be treated as product failures; instrumentation assertions remain blocking.
 - Do not modify source SHA during this run.
 
-Build budget: build 7 of 10; three builds remain after trigger. Preserve reports and APK artifacts.
+Build budget: build 8 of 10; two builds remain after trigger. Preserve reports and APK artifacts.
