@@ -1,8 +1,8 @@
-DreamMemory build 4/10 — cross-module Favorites full validation
+DreamMemory build 5/10 — favorites wiring compile fix and full validation
 
 Source ref: main
-Source SHA: 169da6a81f1eaa062ec59757eb78ff8feca5813d
-Expected source SHA at trigger: 169da6a81f1eaa062ec59757eb78ff8feca5813d
+Source SHA: a774809cc995cc23eb1e31c47c7f6e4d29fdda49
+Expected source SHA at trigger: a774809cc995cc23eb1e31c47c7f6e4d29fdda49
 Validation scope: app
 Instrumentation class:
 JVM test classes:
@@ -14,12 +14,10 @@ Build and validate this exact immutable source commit. Verify checked-out HEAD e
 Validation focus:
 - Compile integrated Android production Kotlin and Room/KSP FavoriteDao query projection.
 - Compile all configured AndroidTest Kotlin, including cross-module Favorites DAO and Home shelf tests.
-- Run the complete JVM unit-test suite, including Rhino sandbox fixes and web article parser fixes.
-- Build and retain the debug APK.
-- Run configured instrumentation on the fixed Pixel 2 API 35 x86_64 emulator profile (2 cores, 2048 MB RAM, 256 MB heap, SwiftShader, no animations); capture screenshots, test reports, and diagnostics.
-- Verify FavoriteDao display projection and cross-module navigation paths where instrumentation coverage exists. Report any missing runtime coverage explicitly.
-- Do not modify the source SHA during this run. Do not equate a successful build with complete product acceptance.
+- Run complete JVM unit-test suite.
+- Build and retain debug APK.
+- Run Room 2.8.5 Android SQLite runtime validation and fixed Pixel 2 API 35 x86_64 emulator profile (2 cores, 2048 MB RAM, 256 MB heap, SwiftShader, no animations); capture screenshots, test reports, and diagnostics.
+- Verify Favorites query and navigation paths where instrumentation coverage exists; report missing coverage explicitly.
+- Do not modify source SHA during this run. A successful build is not equivalent to product acceptance.
 
-Build budget:
-- This is build 4 of the newly authorized ten-build budget. Six builds remain after this request is triggered.
-- Preserve all reports and APK artifacts. Report exact source SHA, workflow run, tests, emulator evidence, and APK artifact.
+Build budget: this is build 5 of 10; five builds remain after trigger. Preserve all reports and APK artifacts.
