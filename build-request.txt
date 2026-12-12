@@ -1,8 +1,8 @@
-DreamMemory build 6/10 — Legado integrated compile fixes
+DreamMemory build 7/10 — verify Legado header CR/LF compile correction
 
 Source ref: main
-Source SHA: b489f8bf8a8fe932d579fcc6367d88e156aa5c56
-Expected source SHA at trigger: b489f8bf8a8fe932d579fcc6367d88e156aa5c56
+Source SHA: e554d8c617dc3e127966111bd2eb7c6be43c28ed
+Expected source SHA at trigger: e554d8c617dc3e127966111bd2eb7c6be43c28ed
 Validation scope: app-compile
 Instrumentation class: com.dreammemory.app.validation.DreamMemoryAppSmokeTest
 JVM test classes:
@@ -14,7 +14,8 @@ Build and validate this exact immutable source commit. Verify the checked-out HE
 Validation focus:
 - Compile production Kotlin and AndroidTest Kotlin.
 - Run JVM unit tests.
-- Verify LiquidGlassSurface, nullable Discover media type handling, Legado request header validation, book detail parser tests and reader/source parser regressions.
+- Confirm LegadoRuleExecutor request-option and source header guards compile with CR/LF rejection preserved.
+- Re-run reader/source parser and Legado book info regressions.
 - Do not claim APK delivery or emulator acceptance; this is a compile/test gate only.
 
 Product guardrails:
