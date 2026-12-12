@@ -1,8 +1,8 @@
 DreamMemory UI correction — Compose clickable import compile fix
 
 Source ref: main
-Source SHA: d0b4d59cd7da7d27ed09ef29f9c6040a5e2d4848
-Expected source SHA at trigger: 94d3b430251b6502938ec64d50e993395b1d0af8
+Source SHA: 516e7ff0eadcb2a0338940c63de9e593d6399049
+Expected source SHA at trigger: d0b4d59cd7da7d27ed09ef29f9c6040a5e2d4848
 Validation scope: app
 Instrumentation class:
 JVM test classes:
