@@ -1,8 +1,8 @@
-DreamMemory build 3/10 — liquid glass compile correction
+DreamMemory build 4/10 — Legado book detail UI and shelf metadata integration
 
 Source ref: main
-Source SHA: d8a1d8e9b86b9738f0eb295eecf71914b3c07f5f
-Expected source SHA at trigger: d8a1d8e9b86b9738f0eb295eecf71914b3c07f5f
+Source SHA: 3d3504efbf5e737899ba9e27b03cfbc176f209fe
+Expected source SHA at trigger: 3d3504efbf5e737899ba9e27b03cfbc176f209fe
 Validation scope: app-compile
 Instrumentation class: com.dreammemory.app.validation.DreamMemoryAppSmokeTest
 JVM test classes:
@@ -11,31 +11,13 @@ Deliver APK: no
 
 Build and validate this exact immutable source commit. Verify the checked-out HEAD equals Source SHA before any build step. Do not substitute the moving main branch head if it differs.
 
-Product baseline:
-- This is the first clean DreamMemory app. No legacy user data or previously released app version exists; do not run old database migrations or retain legacy Album/Canvas compatibility.
-- Room schema starts at version 1. Do not add destructive migration fallback. Future public schema changes require explicit tested forward migrations.
-- Create is a Paper image flipbook only: create notebook, add/reorder/delete pages, import/remove images, cover, short captions, swipe/button page navigation. No free canvas, layers, drawing, or general asset management. New page creation is image-first; text remains optional page annotation.
-- Reusable stickers/backgrounds/paper textures/chat bubbles/avatar frames are managed under My > Theme/Personalization; other modules only select context-compatible assets.
-- Media is the real online/local reading, watching, listening and playback bookshelf with progress, download/cache/offline support. Library is a separate personal works log. Discover is recommendation and single/multi-source exploration. Do not claim unsupported adapters as complete.
-- Life notebooks, themes/UI polish, robust Legado-compatible reading, website/app link intake, and safe backup/restore remain required product capabilities; do not simplify them away.
+Validation focus:
+- Compile production Kotlin and AndroidTest Kotlin.
+- Run JVM unit tests.
+- Verify the Legado book detail parser tests and existing reader/source parser regression suite.
+- Do not claim APK delivery or emulator acceptance; this is a compile/test gate only.
 
-Validation required:
-1. Compile :dm-app production Kotlin and AndroidTest Kotlin.
-2. Run JVM unit tests and the focused Android instrumentation test.
-3. Assemble :dm-app debug APK.
-4. Run the fixed Pixel 2 app emulator profile; install the exact APK, launch, capture diagnostics, and perform defined smoke/compact-screen checks.
-5. Preserve Gradle logs, test reports, emulator evidence, exact source SHA, APK and source archive.
-6. Deliver the installable debug APK through the configured private release flow only if build and workflow gates pass.
-
-The prior run #8 (48757290505) passed JVM tests, APK assembly and AndroidTest compilation, but the emulator action's pre-emulator-launch-script was executed by /usr/bin/sh while containing Bash-only `set -o pipefail`. The emulator was consequently not booted and no app instrumentation test ran. Builder workflow commit 2ff0a107b62160c115b1b1ff0bd1b866a2e36528 changes that hook to POSIX-compatible `set -eu`. Source commit b36bf4269833ab6e799ecfa88f9f9c0f092e7f29 also packages TestImageProvider under the active validation source set. Re-run every gate and confirm the test itself executes; do not mark the legacy suite or skipped Room/Life validation jobs as passed.
-
-Do not change this source SHA while validation is running.
-
-Final-batch changes after the previous validation:
-- Legado chapter content now follows nextContentUrl with a 12-page cap, visited-URL loop prevention, bounded total content size, and per-page extraction.
-- Legado plain replaceRegex rules are applied in sequence. An explicit empty replacement now removes matched text rather than returning the match.
-- JVM regression tests cover multi-page content, repeated-page loop prevention, and ordered plain regex replacement.
-- Builder post-instrumentation evidence capture now reinstalls the exact immutable debug APK before relaunching MainActivity, because the prior run's AndroidJUnitRunner step removed the launchable target package after the smoke test passed.
-
-
-Build 3/10 scope: recompile production and AndroidTest Kotlin after fixing the Color.luminance extension invocation reported by build 2. This is a compile gate only; no APK delivery or emulator acceptance claim.
+Product guardrails:
+- Do not change source SHA while validation is running.
+- Do not skip or silently downgrade any selected compile/test step.
+- Preserve exact source SHA and logs in the build report.
