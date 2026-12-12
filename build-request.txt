@@ -1,8 +1,8 @@
-DreamMemory build 9/10 — run configured validation suite on compact-screen matrix
+DreamMemory build 10/10 — final integrated validation after Home favorites scope correction
 
 Source ref: main
-Source SHA: ac89505042847467e7f7e40842ce13b64d7ebd79
-Expected source SHA at trigger: ac89505042847467e7f7e40842ce13b64d7ebd79
+Source SHA: undefined
+Expected source SHA at trigger: undefined
 Validation scope: full
 Instrumentation class:
 JVM test classes:
@@ -24,4 +24,4 @@ Validation focus:
 - Capture available screenshots and reports. Missing optional screenshots must not be treated as product failures; instrumentation assertions remain blocking.
 - Do not modify source SHA during this run.
 
-Build budget: build 9 of 10; one build remains after trigger. Preserve reports, screenshots, diagnostics and APK artifacts.
+Build budget: build 10 of 10; final authorized build. Preserve reports, screenshots, diagnostics and APK artifacts. Preserve reports, screenshots, diagnostics and APK artifacts.
