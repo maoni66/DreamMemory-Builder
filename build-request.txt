@@ -1,8 +1,8 @@
-DreamMemory build 12 retry — fix Haze catalog alias
+DreamMemory UI refinement build — Home visual hierarchy
 
 Source ref: main
-Source SHA: 8cb40ff8587bf79f936bf7a8cd4dd9128ce5ff87
-Expected source SHA at trigger: e593aa3087d5bc249c9e714ef9b901181a58850b
+Source SHA: 63d3648df8d73b5558dd08939e368b9e18782429
+Expected source SHA at trigger: 63d3648df8d73b5558dd08939e368b9e18782429
 Validation scope: full
 Instrumentation class:
 JVM test classes:
@@ -12,11 +12,10 @@ Deliver APK: yes
 Build and validate this exact immutable source commit. Verify checked-out HEAD equals Source SHA before any build step.
 
 Validation focus:
-- Resolve version catalog alias libs.haze for dev.chrisbanes.haze:haze:1.1.0.
 - Compile production Kotlin and Room/KSP schema/query generation.
 - Compile all configured AndroidTest Kotlin and run complete JVM suite.
 - Build and retain exact debug APK.
 - Run Room Android SQLite runtime validation.
 - Run fixed Pixel 2 API 35 x86_64 emulator profile and compact-screen matrix.
-- Validate Haze API calls, backdrop source registration, bottom navigation and mini player; verify media playback and Home media-library favorites preview.
+- Capture Home screenshot and verify the favorites shelf poster layout, global search entry and compact mood row render without clipping.
 - Do not modify source SHA during this run.
