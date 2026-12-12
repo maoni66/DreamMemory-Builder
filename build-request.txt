@@ -1,28 +1,24 @@
-DreamMemory build 2/10 — app-wide visual system and Rhino return-type repair
+DreamMemory build 3/10 — cross-module Favorites implementation compile gate
 
 Source ref: main
-Source SHA: 78b4e0df19fe6a5ea78cc1efbeda16d01804f4c6
-Expected source SHA at trigger: 78b4e0df19fe6a5ea78cc1efbeda16d01804f4c6
-Validation scope: app
-Instrumentation class: com.dreammemory.app.validation.DreamMemoryAppSmokeTest
+Source SHA: 287e01088b563de9c82678d4045ecb9b07d26df3
+Expected source SHA at trigger: 287e01088b563de9c82678d4045ecb9b07d26df3
+Validation scope: app-compile
+Instrumentation class:
 JVM test classes:
-Run JVM tests: yes
-Deliver APK: yes
+Run JVM tests: no
+Deliver APK: no
 
 Build and validate this exact immutable source commit. Verify checked-out HEAD equals Source SHA before any build step.
 
 Validation focus:
-- Compile production Kotlin and configured AndroidTest Kotlin.
-- Run the full JVM unit-test suite.
-- Assemble integrated debug APK and AndroidTest APK.
-- Run configured app instrumentation on the fixed API 35 Pixel 2 emulator; retain screenshots, logs and reports.
-- Specifically validate the Rhino Scriptable serialization return type, shared Material typography definitions, Discover spacing, Media TabRow styling, Life/Create/My layout changes.
-- Verify existing reader, Legado parser/runtime, Home inbox/favorites/mood, Life, themes, backup/restore and Liquid Glass production paths compile and smoke coverage runs.
-- Report exact failed test names and preserve artifacts; do not silently skip stages.
+- Compile integrated app production Kotlin, including Room/KSP-generated FavoriteDao display projection.
+- Compile configured AndroidTest Kotlin, including updated cross-module favorites database and Home shelf tests.
+- Verify the new FavoritesScreen, Home integration, Inbox/Life/Saved URL/Paper/Media/Creative Work favorite controls, and cross-module navigation signatures.
+- Preserve exact source SHA; do not modify source while validation is running.
+- This compile gate intentionally does not claim JVM test, APK, or emulator success. Those stages remain for the next validation batch after compile issues are resolved.
 
-Product guardrails:
-- This is build 2 of the newly authorized ten-build budget; nine remain after this run is initiated.
-- Do not change source SHA while validation is running.
-- Do not skip or downgrade compile, JVM, APK, or configured instrumentation steps.
-- Do not claim installation, persistence, or emulator acceptance unless corresponding reports confirm it.
-- Record exact source SHA, builder commit, workflow run, artifact IDs and test results.
+Build budget:
+- This is build 3 of the newly authorized ten-build budget. Seven builds remain after this request is triggered.
+- Report compile failures with exact file/line and preserve artifacts.
+- Do not claim APK installation, persistence, or emulator acceptance from this compile-only run.
