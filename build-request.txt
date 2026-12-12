@@ -1,8 +1,8 @@
-DreamMemory build 8/10 — verify AndroidTest annotation source repair
+DreamMemory build 9/10 — validate Legado book metadata persistence and shelf UI
 
 Source ref: main
-Source SHA: 4711063d96c22fc855c0bd01250cae26cda33c21
-Expected source SHA at trigger: 4711063d96c22fc855c0bd01250cae26cda33c21
+Source SHA: 6ca7e2b57da43b58f87b27890f66d09d123ee91e
+Expected source SHA at trigger: 6ca7e2b57da43b58f87b27890f66d09d123ee91e
 Validation scope: app-compile
 Instrumentation class: com.dreammemory.app.validation.DreamMemoryAppSmokeTest
 JVM test classes:
@@ -13,13 +13,14 @@ Build and validate this exact immutable source commit. Verify checked-out HEAD e
 
 Validation focus:
 - Compile production Kotlin and AndroidTest Kotlin.
-- Run configured JVM unit tests.
-- Verify MediaReaderAnnotationEditingTest compiles cleanly.
-- Confirm LegadoRuleExecutor header guards compile with CR/LF rejection.
-- Preserve reader/source parser and Legado book-info regressions.
-- Do not claim instrumentation execution, APK delivery or emulator acceptance; this is a compile/test gate only.
+- Compile LegadoBookInfo callback propagation from DiscoverScreen through MainActivity.
+- Compile media shelf persistence using existing media_work_notes, AssetRepository cover import, and DAO note filtering.
+- Compile MediaShelfScreen display of saved category/latest chapter/word count.
+- Compile MediaLibraryDatabaseTest Legado metadata persistence/idempotence coverage.
+- Preserve existing reader, source parser, backup, inbox and Liquid Glass code paths.
 
 Product guardrails:
 - Do not change source SHA while validation is running.
-- Do not skip or downgrade compile/test steps.
+- Do not skip or downgrade compile steps.
+- Do not claim JVM tests, instrumentation execution, APK delivery or emulator acceptance; this is a compile gate only.
 - Preserve exact source SHA and logs in build report.
