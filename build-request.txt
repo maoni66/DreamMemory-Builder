@@ -1,8 +1,8 @@
-DreamMemory UI correction — Compose clickable import compile fix
+DreamMemory Home hierarchy refinement — compact first-screen validation
 
 Source ref: main
-Source SHA: 516e7ff0eadcb2a0338940c63de9e593d6399049
-Expected source SHA at trigger: d0b4d59cd7da7d27ed09ef29f9c6040a5e2d4848
+Source SHA: a55feb5e086f5d979b7fe36b905d3de649057dfa
+Expected source SHA at trigger: a55feb5e086f5d979b7fe36b905d3de649057dfa
 Validation scope: app
 Instrumentation class:
 JVM test classes:
@@ -13,10 +13,12 @@ Build and validate this exact immutable source commit. Verify checked-out HEAD e
 
 Validation focus:
 - Compile production Kotlin, KSP and all configured AndroidTest Kotlin.
-- Run complete JVM suite, then app Android instrumentation and Pixel 2 emulator validation. Skip the separate Room 2.8.5 validation spike in this run because Maven Central returned HTTP 429 during dependency download; this is an external rate-limit failure, not an application test failure.
+- Run complete JVM suite and app Android instrumentation.
 - Build and retain the exact debug APK.
-- Run fixed Pixel 2 API 35 x86_64 emulator profile and compact-screen matrix.
-- Verify the five main destinations render as one floating capsule navigation with the packaged supplied SVG assets.
-- Verify the Home screen does not render a favorites box or favorites shelf.
-- Capture final Home screenshot and retain emulator diagnostics.
+- Run the fixed Pixel 2 API 35 x86_64 emulator profile and compact-screen matrix.
+- Verify five main destinations remain in the floating capsule navigation using the packaged custom SVG assets.
+- Verify Home has no favorites box/shelf and the primary content hierarchy remains intact.
+- Verify empty reminders do not render an empty panel; populated reminders remain actionable.
+- Verify the duplicate four-destination Home navigation grid is absent.
+- Capture Home screenshot and retain emulator diagnostics.
 - Do not modify source SHA during this run.
