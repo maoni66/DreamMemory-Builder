@@ -1,8 +1,8 @@
-DreamMemory Home hierarchy refinement — compact first-screen validation
+DreamMemory Home mood/profile compact polish — pinned build and validation
 
 Source ref: main
-Source SHA: a55feb5e086f5d979b7fe36b905d3de649057dfa
-Expected source SHA at trigger: a55feb5e086f5d979b7fe36b905d3de649057dfa
+Source SHA: e79bb5e24957b5e1293277c5b60c98dea2ea9a0d
+Expected source SHA at trigger: e79bb5e24957b5e1293277c5b60c98dea2ea9a0d
 Validation scope: app
 Instrumentation class:
 JVM test classes:
@@ -10,15 +10,10 @@ Run JVM tests: yes
 Deliver APK: yes
 
 Build and validate this exact immutable source commit. Verify checked-out HEAD equals Source SHA before any build step.
-
 Validation focus:
-- Compile production Kotlin, KSP and all configured AndroidTest Kotlin.
-- Run complete JVM suite and app Android instrumentation.
-- Build and retain the exact debug APK.
-- Run the fixed Pixel 2 API 35 x86_64 emulator profile and compact-screen matrix.
-- Verify five main destinations remain in the floating capsule navigation using the packaged custom SVG assets.
-- Verify Home has no favorites box/shelf and the primary content hierarchy remains intact.
-- Verify empty reminders do not render an empty panel; populated reminders remain actionable.
-- Verify the duplicate four-destination Home navigation grid is absent.
-- Capture Home screenshot and retain emulator diagnostics.
-- Do not modify source SHA during this run.
+- Compile production Kotlin, KSP and configured AndroidTest Kotlin.
+- Run JVM suite and app Android instrumentation on the fixed Pixel 2 API 35 x86_64 profile.
+- Verify Home profile entry renders the new packaged user-round.svg through DreamMemoryNavigationIcon.
+- Verify six mood choices remain accessible, horizontal, selectable, persisted for today and clearable.
+- Verify Home still retains global search, inbox-local search, inbox previews, quick tools, capture, reminders and pickup code.
+- Retain APK and emulator diagnostics; do not modify this pinned source during the run.
