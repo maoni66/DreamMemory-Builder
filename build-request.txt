@@ -1,8 +1,8 @@
 DreamMemory build 12 retry — fix Haze catalog alias
 
 Source ref: main
-Source SHA: fb598eb39dd9a6b9eb8b7fc9d49e33c4f1841252
-Expected source SHA at trigger: fb598eb39dd9a6b9eb8b7fc9d49e33c4f1841252
+Source SHA: e593aa3087d5bc249c9e714ef9b901181a58850b
+Expected source SHA at trigger: e593aa3087d5bc249c9e714ef9b901181a58850b
 Validation scope: full
 Instrumentation class:
 JVM test classes:
