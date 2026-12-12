@@ -1,8 +1,8 @@
-DreamMemory Home mood/profile compact polish — pinned build and validation
+DreamMemory full warm-paper Liquid Glass Compose translation — pinned source build
 
 Source ref: main
-Source SHA: e79bb5e24957b5e1293277c5b60c98dea2ea9a0d
-Expected source SHA at trigger: e79bb5e24957b5e1293277c5b60c98dea2ea9a0d
+Source SHA: e56b9dc0008b3741c6f05e9433a36ffef772f98d
+Expected source SHA at trigger: e56b9dc0008b3741c6f05e9433a36ffef772f98d
 Validation scope: app
 Instrumentation class:
 JVM test classes:
@@ -10,10 +10,11 @@ Run JVM tests: yes
 Deliver APK: yes
 
 Build and validate this exact immutable source commit. Verify checked-out HEAD equals Source SHA before any build step.
-Validation focus:
-- Compile production Kotlin, KSP and configured AndroidTest Kotlin.
-- Run JVM suite and app Android instrumentation on the fixed Pixel 2 API 35 x86_64 profile.
-- Verify Home profile entry renders the new packaged user-round.svg through DreamMemoryNavigationIcon.
-- Verify six mood choices remain accessible, horizontal, selectable, persisted for today and clearable.
-- Verify Home still retains global search, inbox-local search, inbox previews, quick tools, capture, reminders and pickup code.
-- Retain APK and emulator diagnostics; do not modify this pinned source during the run.
+Validation:
+- Compile production and AndroidTest Kotlin.
+- Run full JVM suite and Android instrumentation on the fixed Pixel 2 API 35 x86_64 profile.
+- Verify the bottom navigation is a floating inset warm Liquid Glass capsule with white highlight border, soft shadow and animated sliding selection.
+- Verify Home has only the circular top-right global-search action; tapping opens the existing full search screen; no large search card or duplicate inbox search field remains.
+- Verify Home inbox, mood selection, quick tools, reminders, pickup codes and capture remain accessible.
+- Verify six mood stickers are rendered inside clean round warm containers, with no opaque square tile.
+- Retain build logs, emulator test results and signed APK artifact. Do not modify this pinned source during the run.
