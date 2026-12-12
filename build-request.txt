@@ -1,24 +1,25 @@
-DreamMemory build 3/10 — cross-module Favorites implementation compile gate
+DreamMemory build 4/10 — cross-module Favorites full validation
 
 Source ref: main
-Source SHA: 287e01088b563de9c82678d4045ecb9b07d26df3
-Expected source SHA at trigger: 287e01088b563de9c82678d4045ecb9b07d26df3
-Validation scope: app-compile
+Source SHA: 169da6a81f1eaa062ec59757eb78ff8feca5813d
+Expected source SHA at trigger: 169da6a81f1eaa062ec59757eb78ff8feca5813d
+Validation scope: app
 Instrumentation class:
 JVM test classes:
-Run JVM tests: no
-Deliver APK: no
+Run JVM tests: yes
+Deliver APK: yes
 
 Build and validate this exact immutable source commit. Verify checked-out HEAD equals Source SHA before any build step.
 
 Validation focus:
-- Compile integrated app production Kotlin, including Room/KSP-generated FavoriteDao display projection.
-- Compile configured AndroidTest Kotlin, including updated cross-module favorites database and Home shelf tests.
-- Verify the new FavoritesScreen, Home integration, Inbox/Life/Saved URL/Paper/Media/Creative Work favorite controls, and cross-module navigation signatures.
-- Preserve exact source SHA; do not modify source while validation is running.
-- This compile gate intentionally does not claim JVM test, APK, or emulator success. Those stages remain for the next validation batch after compile issues are resolved.
+- Compile integrated Android production Kotlin and Room/KSP FavoriteDao query projection.
+- Compile all configured AndroidTest Kotlin, including cross-module Favorites DAO and Home shelf tests.
+- Run the complete JVM unit-test suite, including Rhino sandbox fixes and web article parser fixes.
+- Build and retain the debug APK.
+- Run configured instrumentation on the fixed Pixel 2 API 35 x86_64 emulator profile (2 cores, 2048 MB RAM, 256 MB heap, SwiftShader, no animations); capture screenshots, test reports, and diagnostics.
+- Verify FavoriteDao display projection and cross-module navigation paths where instrumentation coverage exists. Report any missing runtime coverage explicitly.
+- Do not modify the source SHA during this run. Do not equate a successful build with complete product acceptance.
 
 Build budget:
-- This is build 3 of the newly authorized ten-build budget. Seven builds remain after this request is triggered.
-- Report compile failures with exact file/line and preserve artifacts.
-- Do not claim APK installation, persistence, or emulator acceptance from this compile-only run.
+- This is build 4 of the newly authorized ten-build budget. Six builds remain after this request is triggered.
+- Preserve all reports and APK artifacts. Report exact source SHA, workflow run, tests, emulator evidence, and APK artifact.
