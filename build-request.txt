@@ -1,8 +1,8 @@
-DreamMemory build 4/10 — Legado book detail UI and shelf metadata integration
+DreamMemory build 5/10 — Liquid Glass compile fix and Legado book detail integration
 
 Source ref: main
-Source SHA: 3d3504efbf5e737899ba9e27b03cfbc176f209fe
-Expected source SHA at trigger: 3d3504efbf5e737899ba9e27b03cfbc176f209fe
+Source SHA: aede3aaff3208778f6f49aae70cca6aa0ff3d843
+Expected source SHA at trigger: aede3aaff3208778f6f49aae70cca6aa0ff3d843
 Validation scope: app-compile
 Instrumentation class: com.dreammemory.app.validation.DreamMemoryAppSmokeTest
 JVM test classes:
@@ -14,7 +14,7 @@ Build and validate this exact immutable source commit. Verify the checked-out HE
 Validation focus:
 - Compile production Kotlin and AndroidTest Kotlin.
 - Run JVM unit tests.
-- Verify the Legado book detail parser tests and existing reader/source parser regression suite.
+- Verify the LiquidGlassSurface compile fix, Legado book detail parser tests, repository/UI integration and existing reader/source parser regression suite.
 - Do not claim APK delivery or emulator acceptance; this is a compile/test gate only.
 
 Product guardrails:
