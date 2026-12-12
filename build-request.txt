@@ -1,4 +1,4 @@
-DreamMemory build 8/10 — verify indexed favorite shelf instrumentation selector
+DreamMemory build 9/10 — run configured validation suite on compact-screen matrix
 
 Source ref: main
 Source SHA: ac89505042847467e7f7e40842ce13b64d7ebd79
@@ -18,9 +18,10 @@ Validation focus:
 - Build and retain the exact debug APK.
 - Run Room Android SQLite runtime validation.
 - Run fixed Pixel 2 API 35 x86_64 emulator profile and compact-screen matrix.
-- Re-run HomeFavoriteShelfTest, MediaReaderAnnotationEditingTest, WebArticleOfflineStoreTest and the full configured instrumentation suite.
-- HomeFavoriteShelfTest selects the second matching semantics node by index: the first is the Inbox preview and the second is the favorite shelf row.
+- Run the configured validation source-set suite (HomeFavoriteShelfTest, MediaReaderAnnotationEditingTest, WebArticleOfflineStoreTest, ExternalShareDuplicateConfirmationTest and DreamMemoryAppSmokeTest) on the fixed emulator.
+- Run HomeFavoriteShelfTest, MediaReaderAnnotationEditingTest, WebArticleOfflineStoreTest and DreamMemoryAppSmokeTest in portrait and landscape compact-screen conditions.
+- Compact-screen matrix selectors must refer only to classes under dm-app/src/androidTest/validation, the only active androidTest source directory; do not select legacy classes under src/androidTest/java.
 - Capture available screenshots and reports. Missing optional screenshots must not be treated as product failures; instrumentation assertions remain blocking.
 - Do not modify source SHA during this run.
 
-Build budget: build 8 of 10; two builds remain after trigger. Preserve reports and APK artifacts.
+Build budget: build 9 of 10; one build remains after trigger. Preserve reports, screenshots, diagnostics and APK artifacts.
