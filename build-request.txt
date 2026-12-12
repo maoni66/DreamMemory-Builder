@@ -1,8 +1,8 @@
-DreamMemory build 6/10 — fix instrumentation fixture assumptions and repeat full acceptance
+DreamMemory build 7/10 — verify corrected home favorites instrumentation on immutable source
 
 Source ref: main
-Source SHA: 18c497a70c61878e8a24f82d2ee7fe262030054e
-Expected source SHA at trigger: 18c497a70c61878e8a24f82d2ee7fe262030054e
+Source SHA: e868180e7973e2a0ffb8fd10456d6bc22f724d77
+Expected source SHA at trigger: e868180e7973e2a0ffb8fd10456d6bc22f724d77
 Validation scope: full
 Instrumentation class:
 JVM test classes:
@@ -12,14 +12,15 @@ Deliver APK: yes
 Build and validate this exact immutable source commit. Verify checked-out HEAD equals Source SHA before any build step.
 
 Validation focus:
-- Compile integrated Android production Kotlin and Room/KSP schema/query generation.
+- Compile production Kotlin and Room/KSP schema/query generation.
 - Compile all configured AndroidTest Kotlin.
 - Run complete JVM unit-test suite.
 - Build and retain the exact debug APK.
-- Run Room 2.8.5 Android SQLite runtime validation.
-- Run the fixed Pixel 2 API 35 x86_64 emulator profile (2 cores, 2048 MB RAM, 256 MB heap, SwiftShader, no animations).
-- Re-run HomeFavoriteShelfTest, MediaReaderAnnotationEditingTest, and WebArticleOfflineStoreTest on device; run the complete configured instrumentation suite and compact-screen matrix.
-- Capture screenshots, test reports, and diagnostics; distinguish test failures from evidence-collection failures.
-- Do not modify source SHA during this run. A successful build is not equivalent to product acceptance.
+- Run Room Android SQLite runtime validation.
+- Run fixed Pixel 2 API 35 x86_64 emulator profile and compact-screen matrix.
+- Re-run HomeFavoriteShelfTest, MediaReaderAnnotationEditingTest, WebArticleOfflineStoreTest and the full configured instrumentation suite.
+- HomeFavoriteShelfTest now explicitly selects the last matching text node, which is the favorite shelf row rather than the inbox preview.
+- Capture available screenshots and reports. Missing optional screenshots must not be treated as product failures; instrumentation assertions remain blocking.
+- Do not modify source SHA during this run.
 
-Build budget: this is build 6 of 10; four builds remain after trigger. Preserve all reports and APK artifacts.
+Build budget: build 7 of 10; three builds remain after trigger. Preserve reports and APK artifacts.
