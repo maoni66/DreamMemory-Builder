@@ -1,8 +1,8 @@
-DreamMemory build 10/10 — final integrated app validation and private APK
+DreamMemory build 1/10 — baseline integration verification after renewed authorization
 
 Source ref: main
-Source SHA: 37214b89a0fcc0713a55b4fdbcf507c9a6363989
-Expected source SHA at trigger: 37214b89a0fcc0713a55b4fdbcf507c9a6363989
+Source SHA: d43a9b4c1e9ec0075190cf8a2f45d1602e664d51
+Expected source SHA at trigger: d43a9b4c1e9ec0075190cf8a2f45d1602e664d51
 Validation scope: app
 Instrumentation class: com.dreammemory.app.validation.DreamMemoryAppSmokeTest
 JVM test classes:
@@ -12,17 +12,16 @@ Deliver APK: yes
 Build and validate this exact immutable source commit. Verify checked-out HEAD equals Source SHA before any build step.
 
 Validation focus:
-- Compile production Kotlin and AndroidTest Kotlin.
-- Run the JVM unit-test suite.
-- Assemble the integrated debug APK and AndroidTest APK.
-- Run the configured app instrumentation suite on the workflow's fixed API 35 Pixel 2 emulator configuration; retain screenshots, logs and test reports.
-- Verify LegadoBookInfo callback propagation from DiscoverScreen through MainActivity.
-- Verify media shelf metadata persistence, internal-note filtering, duplicate-add refresh, cover import fallback, and shelf UI compilation.
-- Preserve existing reader, source parser, backup, inbox and Liquid Glass code paths.
+- Compile production Kotlin and configured AndroidTest Kotlin.
+- Run the full JVM unit-test suite, including bounded Legado JavaScript and Home mood layout-related tests.
+- Assemble integrated debug APK and AndroidTest APK.
+- Run configured app instrumentation on the fixed API 35 Pixel 2 emulator; retain screenshots, logs and reports.
+- Verify reader, Legado parser/runtime, Home inbox/favorites/mood, Life, themes, backup/restore and Liquid Glass production paths compile and existing smoke coverage runs.
+- Report exact failed test names and preserve artifacts; do not silently skip stages.
 
 Product guardrails:
-- This is the final reserved build in the ten-build budget. Do not trigger another build request.
+- This is build 1 of the newly authorized ten-build budget.
 - Do not change source SHA while validation is running.
 - Do not skip or downgrade compile, JVM, APK, or configured instrumentation steps.
-- Do not claim installation, persistence, or emulator acceptance unless the corresponding test/report confirms it.
-- Preserve exact source SHA and all logs/artifacts in the build report.
+- Do not claim installation, persistence, or emulator acceptance unless corresponding reports confirm it.
+- Record exact source SHA, builder commit, workflow run, artifact IDs and test results.
