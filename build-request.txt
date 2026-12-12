@@ -1,26 +1,28 @@
-DreamMemory build 9/10 — validate Legado book metadata persistence and shelf UI
+DreamMemory build 10/10 — final integrated app validation and private APK
 
 Source ref: main
-Source SHA: 6ca7e2b57da43b58f87b27890f66d09d123ee91e
-Expected source SHA at trigger: 6ca7e2b57da43b58f87b27890f66d09d123ee91e
-Validation scope: app-compile
+Source SHA: 37214b89a0fcc0713a55b4fdbcf507c9a6363989
+Expected source SHA at trigger: 37214b89a0fcc0713a55b4fdbcf507c9a6363989
+Validation scope: app
 Instrumentation class: com.dreammemory.app.validation.DreamMemoryAppSmokeTest
 JVM test classes:
 Run JVM tests: yes
-Deliver APK: no
+Deliver APK: yes
 
 Build and validate this exact immutable source commit. Verify checked-out HEAD equals Source SHA before any build step.
 
 Validation focus:
 - Compile production Kotlin and AndroidTest Kotlin.
-- Compile LegadoBookInfo callback propagation from DiscoverScreen through MainActivity.
-- Compile media shelf persistence using existing media_work_notes, AssetRepository cover import, and DAO note filtering.
-- Compile MediaShelfScreen display of saved category/latest chapter/word count.
-- Compile MediaLibraryDatabaseTest Legado metadata persistence/idempotence coverage.
+- Run the JVM unit-test suite.
+- Assemble the integrated debug APK and AndroidTest APK.
+- Run the configured app instrumentation suite on the workflow's fixed API 35 Pixel 2 emulator configuration; retain screenshots, logs and test reports.
+- Verify LegadoBookInfo callback propagation from DiscoverScreen through MainActivity.
+- Verify media shelf metadata persistence, internal-note filtering, duplicate-add refresh, cover import fallback, and shelf UI compilation.
 - Preserve existing reader, source parser, backup, inbox and Liquid Glass code paths.
 
 Product guardrails:
+- This is the final reserved build in the ten-build budget. Do not trigger another build request.
 - Do not change source SHA while validation is running.
-- Do not skip or downgrade compile steps.
-- Do not claim JVM tests, instrumentation execution, APK delivery or emulator acceptance; this is a compile gate only.
-- Preserve exact source SHA and logs in build report.
+- Do not skip or downgrade compile, JVM, APK, or configured instrumentation steps.
+- Do not claim installation, persistence, or emulator acceptance unless the corresponding test/report confirms it.
+- Preserve exact source SHA and all logs/artifacts in the build report.
