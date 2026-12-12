@@ -1,7 +1,7 @@
-DreamMemory UI correction — capsule navigation and home scope cleanup
+DreamMemory UI correction — Compose import compile fix
 
 Source ref: main
-Source SHA: 94d3b430251b6502938ec64d50e993395b1d0af8
+Source SHA: b4c2d453d6ae3cab9fd37c9f07a6b5481d8dfad1
 Expected source SHA at trigger: 94d3b430251b6502938ec64d50e993395b1d0af8
 Validation scope: full
 Instrumentation class:
