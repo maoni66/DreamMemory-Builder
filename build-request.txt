@@ -3,7 +3,7 @@ DreamMemory UI correction — Compose clickable import compile fix
 Source ref: main
 Source SHA: d0b4d59cd7da7d27ed09ef29f9c6040a5e2d4848
 Expected source SHA at trigger: 94d3b430251b6502938ec64d50e993395b1d0af8
-Validation scope: full
+Validation scope: app
 Instrumentation class:
 JVM test classes:
 Run JVM tests: yes
@@ -13,7 +13,7 @@ Build and validate this exact immutable source commit. Verify checked-out HEAD e
 
 Validation focus:
 - Compile production Kotlin, KSP and all configured AndroidTest Kotlin.
-- Run complete JVM suite and Room Android SQLite runtime validation.
+- Run complete JVM suite, then app Android instrumentation and Pixel 2 emulator validation. Skip the separate Room 2.8.5 validation spike in this run because Maven Central returned HTTP 429 during dependency download; this is an external rate-limit failure, not an application test failure.
 - Build and retain the exact debug APK.
 - Run fixed Pixel 2 API 35 x86_64 emulator profile and compact-screen matrix.
 - Verify the five main destinations render as one floating capsule navigation with the packaged supplied SVG assets.
