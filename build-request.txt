@@ -1,8 +1,8 @@
-DreamMemory UI refinement build — Home visual hierarchy
+DreamMemory UI correction — capsule navigation and home scope cleanup
 
 Source ref: main
-Source SHA: 63d3648df8d73b5558dd08939e368b9e18782429
-Expected source SHA at trigger: 63d3648df8d73b5558dd08939e368b9e18782429
+Source SHA: 94d3b430251b6502938ec64d50e993395b1d0af8
+Expected source SHA at trigger: 94d3b430251b6502938ec64d50e993395b1d0af8
 Validation scope: full
 Instrumentation class:
 JVM test classes:
@@ -12,10 +12,11 @@ Deliver APK: yes
 Build and validate this exact immutable source commit. Verify checked-out HEAD equals Source SHA before any build step.
 
 Validation focus:
-- Compile production Kotlin and Room/KSP schema/query generation.
-- Compile all configured AndroidTest Kotlin and run complete JVM suite.
-- Build and retain exact debug APK.
-- Run Room Android SQLite runtime validation.
+- Compile production Kotlin, KSP and all configured AndroidTest Kotlin.
+- Run complete JVM suite and Room Android SQLite runtime validation.
+- Build and retain the exact debug APK.
 - Run fixed Pixel 2 API 35 x86_64 emulator profile and compact-screen matrix.
-- Capture Home screenshot and verify the favorites shelf poster layout, global search entry and compact mood row render without clipping.
+- Verify the five main destinations render as one floating capsule navigation with the packaged supplied SVG assets.
+- Verify the Home screen does not render a favorites box or favorites shelf.
+- Capture final Home screenshot and retain emulator diagnostics.
 - Do not modify source SHA during this run.
