@@ -1,8 +1,8 @@
-DreamMemory UI baseline and theme assertion repair — pinned source validation
+DreamMemory authorized WebView extraction — pinned source validation
 
 Source ref: main
-Source SHA: 9c5ab0957eb07c032d74349c913cefb38e05fda3
-Expected source SHA at trigger: 9c5ab0957eb07c032d74349c913cefb38e05fda3
+Source SHA: 215bd2945462b5f5d537fc1232a6de5872a1bec7
+Expected source SHA at trigger: 215bd2945462b5f5d537fc1232a6de5872a1bec7
 Validation scope: app
 Instrumentation class:
 JVM test classes:
