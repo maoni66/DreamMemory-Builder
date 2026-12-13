@@ -1,11 +1,11 @@
-DreamMemory compile after restoring media shelf Intent import
+DreamMemory media runtime boundary compile and APK validation
 
 Source ref: feature/media-legacy-runtime-removal
 Source SHA: 68f1ec50b1363a4f5e2f2c6f8ae01b11dec579b9
 Expected source SHA at trigger: 68f1ec50b1363a4f5e2f2c6f8ae01b11dec579b9
-Validation scope: app-compile
+Validation scope: app
 
-Instrumentation class: com.dreammemory.app.feature.my.MyScreenSectionDensityValidationTest,com.dreammemory.app.FourDestinationNavigationValidationTest,com.dreammemory.app.feature.media.MediaLibraryOnlyValidationTest,com.dreammemory.app.feature.my.ThemeAssetLibraryValidationTest
+Instrumentation class: com.dreammemory.app.FourDestinationNavigationValidationTest,com.dreammemory.app.feature.media.MediaLibraryOnlyValidationTest,com.dreammemory.app.feature.my.ThemeAssetLibraryValidationTest
 JVM test classes:
 Run JVM tests: yes
 Deliver APK: yes
@@ -19,7 +19,7 @@ APK packaging:
 - Apply the committed workflow step that asserts each APK contains only its target ABI before packaging.
 - Fail if the arm64-v8a APK is missing or if the delivered APK contains x86_64/armeabi-v7a/x86 native libraries.
 Validation:
-- Compile production Kotlin and the configured AndroidTest validation source set.
+- Compile production Kotlin and AndroidTest validation sources.
 - Run JVM unit tests.
 - Build both ABI split APKs.
 - Run four-destination navigation, media-library-only, and theme asset library category Android instrumentation tests on the fixed Pixel 2 API 35 x86_64 profile.
