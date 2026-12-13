@@ -1,8 +1,8 @@
-DreamMemory Pixel 2 validation flow fix
+DreamMemory P0.12 storage overview boundary cleanup
 
 Source ref: feature/my-center-section-density
-Source SHA: 225aaf52396e28776835435becbd6428b6b399a6
-Expected source SHA at trigger: 225aaf52396e28776835435becbd6428b6b399a6
+Source SHA: 6c06762e62a5df72477815463dc85d015172db7f
+Expected source SHA at trigger: 6c06762e62a5df72477815463dc85d015172db7f
 Validation scope: app
 Instrumentation class: com.dreammemory.app.feature.my.MyScreenSectionDensityValidationTest,com.dreammemory.app.FourDestinationNavigationValidationTest,com.dreammemory.app.feature.media.MediaLibraryOnlyValidationTest
 JVM test classes:
