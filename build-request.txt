@@ -1,8 +1,8 @@
-DreamMemory unified editorial palette assertion correction
+DreamMemory media Compose teardown lifecycle fix
 
 Source ref: feature/my-center-section-density
-Source SHA: c2de65fee5f9b506b874088adcbcec150b1ebab7
-Expected source SHA at trigger: c2de65fee5f9b506b874088adcbcec150b1ebab7
+Source SHA: 77a1ecd8f1431d5ab160f647ab5a595f969523c8
+Expected source SHA at trigger: 77a1ecd8f1431d5ab160f647ab5a595f969523c8
 Validation scope: app
 Instrumentation class: com.dreammemory.app.feature.my.MyScreenSectionDensityValidationTest,com.dreammemory.app.FourDestinationNavigationValidationTest,com.dreammemory.app.feature.media.MediaLibraryOnlyValidationTest
 JVM test classes:
