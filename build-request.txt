@@ -1,8 +1,8 @@
-DreamMemory external share confirmation race fix — pinned source validation
+DreamMemory navigation inset and My information architecture — pinned source validation
 
 Source ref: main
-Source SHA: 3f0a3e934a7fac525b9170904b70dc9aad70d695
-Expected source SHA at trigger: 3f0a3e934a7fac525b9170904b70dc9aad70d695
+Source SHA: 61c2fac0bc197dc836307f88ee854eee5f2b44b4
+Expected source SHA at trigger: 61c2fac0bc197dc836307f88ee854eee5f2b44b4
 Validation scope: app
 Instrumentation class:
 JVM test classes:
@@ -13,7 +13,8 @@ Build and validate this exact immutable source commit. Verify checked-out HEAD e
 Validation:
 - Compile production and AndroidTest Kotlin.
 - Run full JVM suite and Android instrumentation on the fixed Pixel 2 API 35 x86_64 profile.
-- Verify the bottom navigation is a floating inset warm Liquid Glass capsule with white highlight border, soft shadow and animated sliding selection.
+- Verify the custom floating bottom navigation stays visible above Android gesture/navigation insets on compact and tall screens, while still hiding only for IME/full-screen modes.
+- Verify My is organized into the visible sections Personal space, Content & personalization, Appearance & experience, Usage preferences, and Data & backup without removing any existing entry or action.
 - Verify Home has only the circular top-right global-search action; tapping opens the existing full search screen; no large search card or duplicate inbox search field remains.
 - Verify Home inbox, mood selection, quick tools, reminders, pickup codes and capture remain accessible.
 - Verify six mood stickers are rendered inside clean round warm containers, with no opaque square tile.
