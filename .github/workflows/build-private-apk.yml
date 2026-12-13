@@ -609,6 +609,34 @@ jobs:
               sleep 1
             done
 
+            # API 35 first-boot services can restore accelerometer rotation after the
+            # initial lock appears successful. Require three stable observations and
+            # re-apply the lock between observations before accepting the device.
+            stable_rotation_checks=0
+            for attempt in $(seq 1 12); do
+              adb shell settings put system accelerometer_rotation 0 || return $?
+              adb shell settings put system user_rotation 0 || return $?
+              adb shell wm user-rotation lock 0 || return $?
+              sleep 1
+              rotation_lock="$(adb shell wm user-rotation | tr -d '\r')"
+              accelerometer="$(adb shell settings get system accelerometer_rotation | tr -d '\r')"
+              rotation="$(adb shell settings get system user_rotation | tr -d '\r')"
+              if [[ "$rotation_lock" == "lock 0" && "$accelerometer" == "0" && "$rotation" == "0" ]]; then
+                stable_rotation_checks=$((stable_rotation_checks + 1))
+                if [[ "$stable_rotation_checks" -ge 3 ]]; then
+                  echo "Portrait lock stable across three observations"
+                  break
+                fi
+              else
+                stable_rotation_checks=0
+                echo "Re-applying portrait lock: wm=$rotation_lock accelerometer_rotation=$accelerometer user_rotation=$rotation"
+              fi
+            done
+            [[ "$stable_rotation_checks" -ge 3 ]] || {
+              echo "Could not stabilize Pixel 2 portrait rotation after first-boot setup"
+              return 1
+            }
+
             sdk="$(adb shell getprop ro.build.version.sdk | tr -d '\r')"
             size="$(adb shell wm size)"
             density="$(adb shell wm density)"
