@@ -1,8 +1,8 @@
-DreamMemory home and media visual refinement
+DreamMemory home inbox hierarchy correction and media object styling
 
 Source ref: main
-Source SHA: 82c8440795eb7af0874798107b1f149a7bb4ebc2
-Expected source SHA at trigger: 82c8440795eb7af0874798107b1f149a7bb4ebc2
+Source SHA: c655e4e009a08ad9ee3e04527a8a57cd7b76a619
+Expected source SHA at trigger: c655e4e009a08ad9ee3e04527a8a57cd7b76a619
 Validation scope: app
 Instrumentation class:
 JVM test classes:
@@ -12,14 +12,13 @@ Deliver APK: yes
 Build and validate this exact immutable source commit. Verify checked-out HEAD equals Source SHA before any build step.
 Validation:
 - Compile production Kotlin and AndroidTest Kotlin.
-- Run JVM tests.
+- Run JVM unit tests.
 - Build debug APK.
-- Run Android instrumentation on the repository's fixed Pixel 2 API 35 x86_64 profile and compact-screen matrix.
-- Verify launcher label remains 梦迹 and package/applicationId/database identifiers remain unchanged.
-- Verify bottom destinations remain Home, Life, Media, Create; Discover remains absent.
-- Verify Home retains the existing pending-organize inbox and existing capture flow; do not add a separate favorites box or any new quick-record feature.
-- Verify mood remains compact and existing reminders, quick tools and pickup-code preview remain unchanged in behavior.
-- Verify Media library renders book, visual, music and game works with type-specific physical-object styling while preserving cover, status, rating, favorite and open actions.
+- Run app instrumentation and compact-screen matrix on the fixed Pixel 2 API 35 x86_64 profile.
+- Verify Home has one pending-organize inbox surface. The existing text/link capture, duplicate check, and full media/voice capture entry must remain inside that inbox; no separate quick-record card or favorites box.
+- Verify the compact mood component, quick tools, reminders and pickup-code preview remain unchanged in behavior.
+- Verify the four bottom destinations remain Home, Life, Media, Create; Discover remains absent.
+- Verify the media library's type-specific physical object styling for books, screen works, music and games; preserve cover/status/rating/favorite/open behavior.
 - Verify Life and Paper Create remain reachable.
 - Retain build logs, emulator test results and APK artifact.
 - Do not modify this pinned source during the run.
