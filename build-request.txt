@@ -1,20 +1,23 @@
-DreamMemory media-record cover status visual refinement
+DreamMemory / 梦迹 branding and media progress card validation
 
 Source ref: main
-Source SHA: 5be5a6a62d6654c8010ba8194dc440e12e8ba2e3
-Expected source SHA at trigger: 5be5a6a62d6654c8010ba8194dc440e12e8ba2e3
+Source SHA: 87ae35e969e105d1af39d112753a610da2f5ee16
+Expected source SHA at trigger: 87ae35e969e105d1af39d112753a610da2f5ee16
 Validation scope: app
-Instrumentation class: com.dreammemory.app.MainActivityTest
+Instrumentation class:
 JVM test classes:
 Run JVM tests: yes
 Deliver APK: yes
 
 Build and validate this exact immutable source commit. Verify checked-out HEAD equals Source SHA before any build step.
 Validation:
-- Compile production and AndroidTest Kotlin.
-- Run the full JVM suite and MainActivityTest instrumentation on the fixed Pixel 2 API 35 x86_64 profile and compact-screen matrix.
+- Compile production Kotlin and AndroidTest Kotlin.
+- Run the full JVM test suite.
+- Build debug APK.
+- Run Android instrumentation suite on fixed Pixel 2 API 35 x86_64 profile and compact-screen matrix. Do not pass a stale or incorrect instrumentation class selector; discover test classes from the compiled test APK if a targeted selector is needed.
+- Verify launcher label is 梦迹 and package/applicationId/database identifiers remain unchanged.
 - Verify four bottom destinations: Home, Life, Media, Create; Discover absent.
-- Verify media library poster cards compile and render personal progress/status labels from existing media item data without changing storage or status semantics.
+- Verify media library cover cards show status labels from existing status values without changing persistence semantics.
 - Verify Life, Media library and Paper Create remain reachable.
 - Verify Home retains pending-organize inbox and no favorites box.
 - Retain build logs, emulator test results and APK artifact.
