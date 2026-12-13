@@ -1,10 +1,10 @@
-DreamMemory personal center section density and four-tab navigation regression
+DreamMemory home favorites shelf, personal center density and four-tab navigation
 
 Source ref: feature/my-center-section-density
-Source SHA: d577dd2bbe703a11e0b466b54fb34eae2b52badc
-Expected source SHA at trigger: d577dd2bbe703a11e0b466b54fb34eae2b52badc
+Source SHA: c9aabee7b1519382281b1b8bd1e99f488379ca84
+Expected source SHA at trigger: c9aabee7b1519382281b1b8bd1e99f488379ca84
 Validation scope: app
-Instrumentation class: com.dreammemory.app.feature.my.MyScreenTest,com.dreammemory.app.MainActivityTest
+Instrumentation class: com.dreammemory.app.feature.my.MyScreenSectionDensityValidationTest,com.dreammemory.app.FourDestinationNavigationValidationTest,com.dreammemory.app.feature.inbox.HomeFavoriteShelfTest
 JVM test classes:
 Run JVM tests: yes
 Deliver APK: yes
@@ -18,9 +18,9 @@ APK packaging:
 - Apply the committed workflow step that asserts each APK contains only its target ABI before packaging.
 - Fail if the arm64-v8a APK is missing or if the delivered APK contains x86_64/armeabi-v7a/x86 native libraries.
 Validation:
-- Compile production Kotlin and AndroidTest Kotlin.
+- Compile production Kotlin and the configured AndroidTest validation source set.
 - Run JVM unit tests.
 - Build both ABI split APKs.
-- Run MyScreen and four-destination navigation Android instrumentation tests on the fixed Pixel 2 API 35 x86_64 profile.
+- Run the home favorites shelf, personal center density, and four-destination navigation Android instrumentation tests on the fixed Pixel 2 API 35 x86_64 profile.
 - Retain build logs, emulator test results and APK artifact.
 - Do not modify this pinned source during the run.
