@@ -1,8 +1,8 @@
-DreamMemory authorized WebView extraction — pinned source validation
+DreamMemory external share confirmation race fix — pinned source validation
 
 Source ref: main
-Source SHA: 215bd2945462b5f5d537fc1232a6de5872a1bec7
-Expected source SHA at trigger: 215bd2945462b5f5d537fc1232a6de5872a1bec7
+Source SHA: 3f0a3e934a7fac525b9170904b70dc9aad70d695
+Expected source SHA at trigger: 3f0a3e934a7fac525b9170904b70dc9aad70d695
 Validation scope: app
 Instrumentation class:
 JVM test classes:
