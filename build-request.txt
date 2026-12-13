@@ -1,10 +1,10 @@
-DreamMemory home favorites shelf, personal center density and four-tab navigation
+DreamMemory personal center density and four-tab navigation
 
 Source ref: feature/my-center-section-density
-Source SHA: c9aabee7b1519382281b1b8bd1e99f488379ca84
-Expected source SHA at trigger: c9aabee7b1519382281b1b8bd1e99f488379ca84
+Source SHA: eb06703252b8d8b9bcb6c8c7aabe070b718b28ff
+Expected source SHA at trigger: eb06703252b8d8b9bcb6c8c7aabe070b718b28ff
 Validation scope: app
-Instrumentation class: com.dreammemory.app.feature.my.MyScreenSectionDensityValidationTest,com.dreammemory.app.FourDestinationNavigationValidationTest,com.dreammemory.app.feature.inbox.HomeFavoriteShelfTest
+Instrumentation class: com.dreammemory.app.feature.my.MyScreenSectionDensityValidationTest,com.dreammemory.app.FourDestinationNavigationValidationTest
 JVM test classes:
 Run JVM tests: yes
 Deliver APK: yes
