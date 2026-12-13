@@ -1,10 +1,10 @@
-DreamMemory My settings navigation refactor — final pinned source validation
+DreamMemory navigation correction — remove Discover and validate four core destinations
 
 Source ref: main
-Source SHA: 7eb206336ac091d4a31d4145c40e3dc1b28e5ff1
-Expected source SHA at trigger: 7eb206336ac091d4a31d4145c40e3dc1b28e5ff1
+Source SHA: c1a87b0136b3dc1855f05f50382b3f5e8ab92478
+Expected source SHA at trigger: c1a87b0136b3dc1855f05f50382b3f5e8ab92478
 Validation scope: app
-Instrumentation class:
+Instrumentation class: com.dreammemory.app.MainActivityTest
 JVM test classes:
 Run JVM tests: yes
 Deliver APK: yes
@@ -12,9 +12,10 @@ Deliver APK: yes
 Build and validate this exact immutable source commit. Verify checked-out HEAD equals Source SHA before any build step.
 Validation:
 - Compile production and AndroidTest Kotlin.
-- Run the full JVM suite and Android instrumentation on the fixed Pixel 2 API 35 x86_64 profile and compact-screen matrix.
-- Verify the My overview exposes five independent sections: personal, content, appearance, usage preferences, and data/backup.
-- Verify each section opens independently, resets its scroll position, back returns to the overview, and existing profile editing, tags, theme assets, theme preferences, reminder sound, storage overview, diagnostics, Nian import, and backup/restore remain reachable.
-- Verify Home and all five bottom navigation destinations remain intact.
+- Run the full JVM suite and MainActivityTest instrumentation on the fixed Pixel 2 API 35 x86_64 profile and compact-screen matrix.
+- Verify bottom navigation contains exactly Home, Life, Media, Create; Discover is absent.
+- Verify Life, Media library and Paper Create remain reachable and their selected states align with the four-item navigation.
+- Verify Home retains only the pending-organize inbox as the front collection entry; no favorites box is introduced.
+- Verify Home quick tools, mood component, My entry, search, share-to-inbox and all existing data flows remain intact.
 - Retain build logs, emulator test results and signed APK artifact.
 - Do not modify this pinned source during the run.
