@@ -1,8 +1,8 @@
-DreamMemory unified editorial tokens, page alignment and instrumentation lifecycle fixes
+DreamMemory unified editorial palette assertion correction
 
 Source ref: feature/my-center-section-density
-Source SHA: 76a06e95e6c2e0fd7e697b56fac03fa9699d904e
-Expected source SHA at trigger: 76a06e95e6c2e0fd7e697b56fac03fa9699d904e
+Source SHA: c2de65fee5f9b506b874088adcbcec150b1ebab7
+Expected source SHA at trigger: c2de65fee5f9b506b874088adcbcec150b1ebab7
 Validation scope: app
 Instrumentation class: com.dreammemory.app.feature.my.MyScreenSectionDensityValidationTest,com.dreammemory.app.FourDestinationNavigationValidationTest,com.dreammemory.app.feature.media.MediaLibraryOnlyValidationTest
 JVM test classes:
