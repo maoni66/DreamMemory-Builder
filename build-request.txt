@@ -4,6 +4,7 @@ Source ref: feature/media-legacy-runtime-removal
 Source SHA: 0aed0c844487aaf842aca227f2343f2a1a191f65
 Expected source SHA at trigger: 0aed0c844487aaf842aca227f2343f2a1a191f65
 Validation scope: app-compile
+
 Instrumentation class: com.dreammemory.app.feature.my.MyScreenSectionDensityValidationTest,com.dreammemory.app.FourDestinationNavigationValidationTest,com.dreammemory.app.feature.media.MediaLibraryOnlyValidationTest,com.dreammemory.app.feature.my.ThemeAssetLibraryValidationTest
 JVM test classes:
 Run JVM tests: yes
