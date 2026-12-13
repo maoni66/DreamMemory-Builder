@@ -1,9 +1,9 @@
-DreamMemory fresh-install Room schema v1 and favorites cleanup
+DreamMemory retired standalone reader and Readium cleanup
 
-Source ref: feature/my-center-section-density
-Source SHA: e69a70647d282a198b94359fce5d028114c73c6b
-Expected source SHA at trigger: e69a70647d282a198b94359fce5d028114c73c6b
-Validation scope: app
+Source ref: feature/media-legacy-runtime-removal
+Source SHA: 922bd13fe7072865dee6a8c2e933249cacae3d4c
+Expected source SHA at trigger: 922bd13fe7072865dee6a8c2e933249cacae3d4c
+Validation scope: app-compile
 Instrumentation class: com.dreammemory.app.feature.my.MyScreenSectionDensityValidationTest,com.dreammemory.app.FourDestinationNavigationValidationTest,com.dreammemory.app.feature.media.MediaLibraryOnlyValidationTest,com.dreammemory.app.feature.my.ThemeAssetLibraryValidationTest
 JVM test classes:
 Run JVM tests: yes
@@ -21,6 +21,6 @@ Validation:
 - Compile production Kotlin and the configured AndroidTest validation source set.
 - Run JVM unit tests.
 - Build both ABI split APKs.
-- Run personal center density, four-destination navigation, media-library-only, and theme asset library category and four-destination Android instrumentation tests on the fixed Pixel 2 API 35 x86_64 profile.
+- Run four-destination navigation, media-library-only, and theme asset library category Android instrumentation tests on the fixed Pixel 2 API 35 x86_64 profile.
 - Retain build logs, emulator test results and APK artifact.
 - Do not modify this pinned source during the run.
