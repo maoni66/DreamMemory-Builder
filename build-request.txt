@@ -1,8 +1,8 @@
-DreamMemory / 梦迹 branding and media progress card validation
+DreamMemory home and media visual refinement
 
 Source ref: main
-Source SHA: 87ae35e969e105d1af39d112753a610da2f5ee16
-Expected source SHA at trigger: 87ae35e969e105d1af39d112753a610da2f5ee16
+Source SHA: 82c8440795eb7af0874798107b1f149a7bb4ebc2
+Expected source SHA at trigger: 82c8440795eb7af0874798107b1f149a7bb4ebc2
 Validation scope: app
 Instrumentation class:
 JVM test classes:
@@ -12,13 +12,14 @@ Deliver APK: yes
 Build and validate this exact immutable source commit. Verify checked-out HEAD equals Source SHA before any build step.
 Validation:
 - Compile production Kotlin and AndroidTest Kotlin.
-- Run the full JVM test suite.
+- Run JVM tests.
 - Build debug APK.
-- Run Android instrumentation suite on fixed Pixel 2 API 35 x86_64 profile and compact-screen matrix. Do not pass a stale or incorrect instrumentation class selector; discover test classes from the compiled test APK if a targeted selector is needed.
-- Verify launcher label is 梦迹 and package/applicationId/database identifiers remain unchanged.
-- Verify four bottom destinations: Home, Life, Media, Create; Discover absent.
-- Verify media library cover cards show status labels from existing status values without changing persistence semantics.
-- Verify Life, Media library and Paper Create remain reachable.
-- Verify Home retains pending-organize inbox and no favorites box.
+- Run Android instrumentation on the repository's fixed Pixel 2 API 35 x86_64 profile and compact-screen matrix.
+- Verify launcher label remains 梦迹 and package/applicationId/database identifiers remain unchanged.
+- Verify bottom destinations remain Home, Life, Media, Create; Discover remains absent.
+- Verify Home retains the existing pending-organize inbox and existing capture flow; do not add a separate favorites box or any new quick-record feature.
+- Verify mood remains compact and existing reminders, quick tools and pickup-code preview remain unchanged in behavior.
+- Verify Media library renders book, visual, music and game works with type-specific physical-object styling while preserving cover, status, rating, favorite and open actions.
+- Verify Life and Paper Create remain reachable.
 - Retain build logs, emulator test results and APK artifact.
 - Do not modify this pinned source during the run.
