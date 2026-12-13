@@ -1,10 +1,10 @@
-DreamMemory theme-aware conversation bubble compile fix
+DreamMemory bubble material taxonomy and theme library validation
 
 Source ref: feature/my-center-section-density
-Source SHA: 4435914df1ca1a2f1465f9e95a14d01ed5196f8f
-Expected source SHA at trigger: 4435914df1ca1a2f1465f9e95a14d01ed5196f8f
+Source SHA: 2c0751326e56bd5db467527138147c344fb6c2e5
+Expected source SHA at trigger: 2c0751326e56bd5db467527138147c344fb6c2e5
 Validation scope: app
-Instrumentation class: com.dreammemory.app.feature.my.MyScreenSectionDensityValidationTest,com.dreammemory.app.FourDestinationNavigationValidationTest,com.dreammemory.app.feature.media.MediaLibraryOnlyValidationTest,com.dreammemory.app.feature.life.ConversationNotebookScreenTest
+Instrumentation class: com.dreammemory.app.feature.my.MyScreenSectionDensityValidationTest,com.dreammemory.app.FourDestinationNavigationValidationTest,com.dreammemory.app.feature.media.MediaLibraryOnlyValidationTest,com.dreammemory.app.feature.my.ThemeAssetLibraryScreenTest
 JVM test classes:
 Run JVM tests: yes
 Deliver APK: yes
@@ -21,6 +21,6 @@ Validation:
 - Compile production Kotlin and the configured AndroidTest validation source set.
 - Run JVM unit tests.
 - Build both ABI split APKs.
-- Run personal center density, four-destination navigation, media-library-only, and conversation notebook/theme asset Android instrumentation tests on the fixed Pixel 2 API 35 x86_64 profile.
+- Run personal center density, four-destination navigation, media-library-only, and theme asset library category and four-destination Android instrumentation tests on the fixed Pixel 2 API 35 x86_64 profile.
 - Retain build logs, emulator test results and APK artifact.
 - Do not modify this pinned source during the run.
