@@ -1,8 +1,8 @@
-DreamMemory home inbox hierarchy correction and media object styling
+DreamMemory HTML reference adaptation and ABI-specific APK size validation
 
 Source ref: main
-Source SHA: c655e4e009a08ad9ee3e04527a8a57cd7b76a619
-Expected source SHA at trigger: c655e4e009a08ad9ee3e04527a8a57cd7b76a619
+Source SHA: 9a9fdddc0b85294df91fb7a288cc7af011274c7a
+Expected source SHA at trigger: 9a9fdddc0b85294df91fb7a288cc7af011274c7a
 Validation scope: app
 Instrumentation class:
 JVM test classes:
@@ -10,15 +10,19 @@ Run JVM tests: yes
 Deliver APK: yes
 
 Build and validate this exact immutable source commit. Verify checked-out HEAD equals Source SHA before any build step.
+APK packaging:
+- Build ABI split APKs only for arm64-v8a and x86_64; do not generate a universal APK.
+- On the fixed Pixel 2 API 35 x86_64 emulator, install and test the x86_64 split.
+- For user delivery and private release, select only the arm64-v8a APK.
+- Print exact APK filenames and byte sizes for both outputs in the build log.
+- Fail if the arm64-v8a APK is missing or if the delivered APK contains x86_64/armeabi-v7a/x86 native libraries.
 Validation:
 - Compile production Kotlin and AndroidTest Kotlin.
 - Run JVM unit tests.
-- Build debug APK.
-- Run app instrumentation and compact-screen matrix on the fixed Pixel 2 API 35 x86_64 profile.
-- Verify Home has one pending-organize inbox surface. The existing text/link capture, duplicate check, and full media/voice capture entry must remain inside that inbox; no separate quick-record card or favorites box.
-- Verify the compact mood component, quick tools, reminders and pickup-code preview remain unchanged in behavior.
-- Verify the four bottom destinations remain Home, Life, Media, Create; Discover remains absent.
-- Verify the media library's type-specific physical object styling for books, screen works, music and games; preserve cover/status/rating/favorite/open behavior.
+- Build both ABI split APKs.
+- Run full app instrumentation and compact-screen matrix on fixed Pixel 2 API 35 x86_64 profile.
+- Verify Home has a single pending-organize inbox surface and no separate quick-record card or favorites box.
+- Verify the media library uses real-data horizontal category shelf rows and entity-specific cover treatment; verify book/visual/anime/music/game filters and existing detail open flow.
 - Verify Life and Paper Create remain reachable.
 - Retain build logs, emulator test results and APK artifact.
 - Do not modify this pinned source during the run.
