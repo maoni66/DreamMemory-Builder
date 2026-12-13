@@ -1,8 +1,8 @@
-DreamMemory HTML reference adaptation and ABI-specific APK size validation
+DreamMemory HTML design adaptation, compact mood widget and ABI-specific APK validation
 
 Source ref: main
-Source SHA: 9a9fdddc0b85294df91fb7a288cc7af011274c7a
-Expected source SHA at trigger: 9a9fdddc0b85294df91fb7a288cc7af011274c7a
+Source SHA: d80685cf0875465aa32a3cd2b705468a0e03a5c0
+Expected source SHA at trigger: d80685cf0875465aa32a3cd2b705468a0e03a5c0
 Validation scope: app
 Instrumentation class:
 JVM test classes:
@@ -23,6 +23,7 @@ Validation:
 - Build both ABI split APKs.
 - Run full app instrumentation and compact-screen matrix on fixed Pixel 2 API 35 x86_64 profile.
 - Verify Home has a single pending-organize inbox surface and no separate quick-record card or favorites box.
+- Verify the mood check-in remains functional but is compact and secondary, with theme-aware surfaces.
 - Verify the media library uses real-data horizontal category shelf rows and entity-specific cover treatment; verify book/visual/anime/music/game filters and existing detail open flow.
 - Verify Life and Paper Create remain reachable.
 - Retain build logs, emulator test results and APK artifact.
