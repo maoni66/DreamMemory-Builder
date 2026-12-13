@@ -1,11 +1,11 @@
-DreamMemory media runtime boundary compile and APK validation
+DreamMemory Paper photo-first notebook shelf and full app validation
 
 Source ref: feature/media-legacy-runtime-removal
-Source SHA: 68f1ec50b1363a4f5e2f2c6f8ae01b11dec579b9
-Expected source SHA at trigger: 68f1ec50b1363a4f5e2f2c6f8ae01b11dec579b9
+Source SHA: 433bc8af217054f3832a4755f677e553678ff71f
+Expected source SHA at trigger: 433bc8af217054f3832a4755f677e553678ff71f
 Validation scope: app
 
-Instrumentation class: com.dreammemory.app.FourDestinationNavigationValidationTest,com.dreammemory.app.feature.media.MediaLibraryOnlyValidationTest,com.dreammemory.app.feature.my.ThemeAssetLibraryValidationTest
+Instrumentation class: com.dreammemory.app.FourDestinationNavigationValidationTest,com.dreammemory.app.feature.media.MediaLibraryOnlyValidationTest,com.dreammemory.app.feature.my.ThemeAssetLibraryValidationTest,com.dreammemory.app.feature.create.CreativeProjectScreenTest
 JVM test classes:
 Run JVM tests: yes
 Deliver APK: yes
