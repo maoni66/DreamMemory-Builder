@@ -671,7 +671,7 @@ jobs:
           timeout --signal=TERM --kill-after=20s 5m gradle :dm-app:installDebug --stacktrace --console=plain
           # Install the exact APK explicitly as a guard against Gradle's install task
           # reporting success without the target package being present on this AVD.
-          target_apk="$(find dm-app/build/outputs/apk/debug -maxdepth 1 -type f -name '*.apk' -print -quit)"
+          target_apk="$(find dm-app/build/outputs/apk/debug -maxdepth 1 -type f -name '*x86_64*.apk' -print -quit)"
           test -n "$target_apk" && test -s "$target_apk" || {
             echo "Debug APK missing before emulator launch."
             snapshot_emulator
@@ -821,7 +821,7 @@ jobs:
         run: |
           set -euo pipefail
           test -n "${ARTIFACT_PASSWORD:-}" || { echo "Missing repository secret DREAMMEMORY_ARTIFACT_PASSWORD"; exit 1; }
-          apk="$(find dm-app/build/outputs/apk/debug -maxdepth 1 -type f -name '*.apk' -print -quit)"
+          apk="$(find dm-app/build/outputs/apk/debug -maxdepth 1 -type f -name '*arm64-v8a*.apk' -print -quit)"
           test -n "$apk" && test -s "$apk" || { echo "New :dm-app APK not found"; exit 1; }
           mkdir -p "$RUNNER_TEMP/dreammemory-transfer"
           source_zip="$RUNNER_TEMP/DreamMemory-$SOURCE_SHA-source.zip"
