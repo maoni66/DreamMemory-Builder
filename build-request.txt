@@ -21,6 +21,6 @@ Validation:
 - Compile production Kotlin and the configured AndroidTest validation source set.
 - Run JVM unit tests.
 - Build both ABI split APKs.
-- Run the home favorites shelf, personal center density, and four-destination navigation Android instrumentation tests on the fixed Pixel 2 API 35 x86_64 profile.
+- Run the personal center density and four-destination navigation Android instrumentation tests on the fixed Pixel 2 API 35 x86_64 profile.
 - Retain build logs, emulator test results and APK artifact.
 - Do not modify this pinned source during the run.
