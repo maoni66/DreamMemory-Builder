@@ -1,8 +1,8 @@
-DreamMemory retired media startup wiring cleanup
+DreamMemory retired media startup wiring compile fix
 
 Source ref: feature/my-center-section-density
-Source SHA: 41567f8a77cfeb11ad9a67e1a8d2d76a7986a23c
-Expected source SHA at trigger: 41567f8a77cfeb11ad9a67e1a8d2d76a7986a23c
+Source SHA: e12cff10801755ab092dde76415bda54aed22d7c
+Expected source SHA at trigger: e12cff10801755ab092dde76415bda54aed22d7c
 Validation scope: app
 Instrumentation class: com.dreammemory.app.feature.my.MyScreenSectionDensityValidationTest,com.dreammemory.app.FourDestinationNavigationValidationTest,com.dreammemory.app.feature.media.MediaLibraryOnlyValidationTest,com.dreammemory.app.feature.my.ThemeAssetLibraryValidationTest
 JVM test classes:
