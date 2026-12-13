@@ -1,10 +1,10 @@
 DreamMemory personal center density and four-tab navigation
 
 Source ref: feature/my-center-section-density
-Source SHA: eb06703252b8d8b9bcb6c8c7aabe070b718b28ff
-Expected source SHA at trigger: eb06703252b8d8b9bcb6c8c7aabe070b718b28ff
+Source SHA: c99791dc799118f54e4d4334fb8d2dee884b482b
+Expected source SHA at trigger: c99791dc799118f54e4d4334fb8d2dee884b482b
 Validation scope: app
-Instrumentation class: com.dreammemory.app.feature.my.MyScreenSectionDensityValidationTest,com.dreammemory.app.FourDestinationNavigationValidationTest
+Instrumentation class: com.dreammemory.app.feature.my.MyScreenSectionDensityValidationTest,com.dreammemory.app.FourDestinationNavigationValidationTest,com.dreammemory.app.feature.media.MediaLibraryOnlyValidationTest
 JVM test classes:
 Run JVM tests: yes
 Deliver APK: yes
@@ -21,6 +21,6 @@ Validation:
 - Compile production Kotlin and the configured AndroidTest validation source set.
 - Run JVM unit tests.
 - Build both ABI split APKs.
-- Run the personal center density and four-destination navigation Android instrumentation tests on the fixed Pixel 2 API 35 x86_64 profile.
+- Run personal center density, four-destination navigation, and media-library-only Android instrumentation tests on the fixed Pixel 2 API 35 x86_64 profile.
 - Retain build logs, emulator test results and APK artifact.
 - Do not modify this pinned source during the run.
