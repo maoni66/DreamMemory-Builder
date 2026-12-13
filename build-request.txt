@@ -1,8 +1,8 @@
-DreamMemory theme-aware conversation bubbles and avatar styling
+DreamMemory theme-aware conversation bubble compile fix
 
 Source ref: feature/my-center-section-density
-Source SHA: a2ea53f3d6d2af9357522857090540c10f68fe3a
-Expected source SHA at trigger: a2ea53f3d6d2af9357522857090540c10f68fe3a
+Source SHA: 4435914df1ca1a2f1465f9e95a14d01ed5196f8f
+Expected source SHA at trigger: 4435914df1ca1a2f1465f9e95a14d01ed5196f8f
 Validation scope: app
 Instrumentation class: com.dreammemory.app.feature.my.MyScreenSectionDensityValidationTest,com.dreammemory.app.FourDestinationNavigationValidationTest,com.dreammemory.app.feature.media.MediaLibraryOnlyValidationTest,com.dreammemory.app.feature.life.ConversationNotebookScreenTest
 JVM test classes:
