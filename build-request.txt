@@ -1,8 +1,8 @@
 DreamMemory Paper photo-first notebook shelf and full app validation
 
 Source ref: feature/media-legacy-runtime-removal
-Source SHA: 433bc8af217054f3832a4755f677e553678ff71f
-Expected source SHA at trigger: 433bc8af217054f3832a4755f677e553678ff71f
+Source SHA: a55456f5f91578ce0f3e3c2555d7ba14140d3992
+Expected source SHA at trigger: a55456f5f91578ce0f3e3c2555d7ba14140d3992
 Validation scope: app
 
 Instrumentation class: com.dreammemory.app.FourDestinationNavigationValidationTest,com.dreammemory.app.feature.media.MediaLibraryOnlyValidationTest,com.dreammemory.app.feature.my.ThemeAssetLibraryValidationTest,com.dreammemory.app.feature.create.CreativeProjectScreenTest
