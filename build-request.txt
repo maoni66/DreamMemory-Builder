@@ -1,8 +1,8 @@
-DreamMemory My settings navigation refactor — pinned source validation
+DreamMemory My settings navigation refactor — final pinned source validation
 
 Source ref: main
-Source SHA: 5400d73ca92796bfbf050a91086aa93a9d023510
-Expected source SHA at trigger: 5400d73ca92796bfbf050a91086aa93a9d023510
+Source SHA: 7eb206336ac091d4a31d4145c40e3dc1b28e5ff1
+Expected source SHA at trigger: 7eb206336ac091d4a31d4145c40e3dc1b28e5ff1
 Validation scope: app
 Instrumentation class:
 JVM test classes:
@@ -14,7 +14,7 @@ Validation:
 - Compile production and AndroidTest Kotlin.
 - Run the full JVM suite and Android instrumentation on the fixed Pixel 2 API 35 x86_64 profile and compact-screen matrix.
 - Verify the My overview exposes five independent sections: personal, content, appearance, usage preferences, and data/backup.
-- Verify each section opens independently, back returns to the overview, and existing profile editing, tags, theme assets, theme preferences, reminder sound, storage overview, diagnostics, Nian import, and backup/restore remain reachable.
+- Verify each section opens independently, resets its scroll position, back returns to the overview, and existing profile editing, tags, theme assets, theme preferences, reminder sound, storage overview, diagnostics, Nian import, and backup/restore remain reachable.
 - Verify Home and all five bottom navigation destinations remain intact.
 - Retain build logs, emulator test results and signed APK artifact.
 - Do not modify this pinned source during the run.
