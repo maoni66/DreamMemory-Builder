@@ -1,8 +1,8 @@
-DreamMemory navigation inset and My information architecture — pinned source validation
+DreamMemory My settings navigation refactor — pinned source validation
 
 Source ref: main
-Source SHA: 61c2fac0bc197dc836307f88ee854eee5f2b44b4
-Expected source SHA at trigger: 61c2fac0bc197dc836307f88ee854eee5f2b44b4
+Source SHA: 5400d73ca92796bfbf050a91086aa93a9d023510
+Expected source SHA at trigger: 5400d73ca92796bfbf050a91086aa93a9d023510
 Validation scope: app
 Instrumentation class:
 JVM test classes:
@@ -12,11 +12,9 @@ Deliver APK: yes
 Build and validate this exact immutable source commit. Verify checked-out HEAD equals Source SHA before any build step.
 Validation:
 - Compile production and AndroidTest Kotlin.
-- Run full JVM suite and Android instrumentation on the fixed Pixel 2 API 35 x86_64 profile.
-- Verify the custom floating bottom navigation stays visible above Android gesture/navigation insets on compact and tall screens, while still hiding only for IME/full-screen modes.
-- Verify My is organized into the visible sections Personal space, Content & personalization, Appearance & experience, Usage preferences, and Data & backup without removing any existing entry or action.
-- Verify Home has only the circular top-right global-search action; tapping opens the existing full search screen; no large search card or duplicate inbox search field remains.
-- Verify Home inbox, mood selection, quick tools, reminders, pickup codes and capture remain accessible.
-- Verify six mood stickers are rendered inside clean round warm containers, with no opaque square tile.
-- Verify LiquidGlassSurface uses Haze backdrop sampling with visibly translucent warm tint, at least 24dp backdrop blur, refracted highlights and noise; verify all Material default card shapes use 20dp medium radius.
-- Retain build logs, emulator test results and signed APK artifact. Do not modify this pinned source during the run.
+- Run the full JVM suite and Android instrumentation on the fixed Pixel 2 API 35 x86_64 profile and compact-screen matrix.
+- Verify the My overview exposes five independent sections: personal, content, appearance, usage preferences, and data/backup.
+- Verify each section opens independently, back returns to the overview, and existing profile editing, tags, theme assets, theme preferences, reminder sound, storage overview, diagnostics, Nian import, and backup/restore remain reachable.
+- Verify Home and all five bottom navigation destinations remain intact.
+- Retain build logs, emulator test results and signed APK artifact.
+- Do not modify this pinned source during the run.
