@@ -1,10 +1,10 @@
-DreamMemory bubble material taxonomy and theme library validation
+DreamMemory theme asset validation source-set fix
 
 Source ref: feature/my-center-section-density
-Source SHA: 2c0751326e56bd5db467527138147c344fb6c2e5
-Expected source SHA at trigger: 2c0751326e56bd5db467527138147c344fb6c2e5
+Source SHA: 6eadb04970a1590958e1ccfb5ee4e89373f7dc0e
+Expected source SHA at trigger: 6eadb04970a1590958e1ccfb5ee4e89373f7dc0e
 Validation scope: app
-Instrumentation class: com.dreammemory.app.feature.my.MyScreenSectionDensityValidationTest,com.dreammemory.app.FourDestinationNavigationValidationTest,com.dreammemory.app.feature.media.MediaLibraryOnlyValidationTest,com.dreammemory.app.feature.my.ThemeAssetLibraryScreenTest
+Instrumentation class: com.dreammemory.app.feature.my.MyScreenSectionDensityValidationTest,com.dreammemory.app.FourDestinationNavigationValidationTest,com.dreammemory.app.feature.media.MediaLibraryOnlyValidationTest,com.dreammemory.app.feature.my.ThemeAssetLibraryValidationTest
 JVM test classes:
 Run JVM tests: yes
 Deliver APK: yes
