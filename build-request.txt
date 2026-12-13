@@ -1,8 +1,8 @@
-DreamMemory media runtime boundary cleanup
+DreamMemory fresh-install Room schema v1 and favorites cleanup
 
 Source ref: feature/my-center-section-density
-Source SHA: 88c20943341ae2b095b60568ab1a83635212cc71
-Expected source SHA at trigger: 88c20943341ae2b095b60568ab1a83635212cc71
+Source SHA: e69a70647d282a198b94359fce5d028114c73c6b
+Expected source SHA at trigger: e69a70647d282a198b94359fce5d028114c73c6b
 Validation scope: app
 Instrumentation class: com.dreammemory.app.feature.my.MyScreenSectionDensityValidationTest,com.dreammemory.app.FourDestinationNavigationValidationTest,com.dreammemory.app.feature.media.MediaLibraryOnlyValidationTest,com.dreammemory.app.feature.my.ThemeAssetLibraryValidationTest
 JVM test classes:
