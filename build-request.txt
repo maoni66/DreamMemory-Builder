@@ -1,10 +1,10 @@
-DreamMemory personal center section density refinement
+DreamMemory personal center section density and four-tab navigation regression
 
 Source ref: feature/my-center-section-density
-Source SHA: d2eb5b2d4e21f443958df8acbf424ecf5731a3a9
-Expected source SHA at trigger: d2eb5b2d4e21f443958df8acbf424ecf5731a3a9
+Source SHA: d577dd2bbe703a11e0b466b54fb34eae2b52badc
+Expected source SHA at trigger: d577dd2bbe703a11e0b466b54fb34eae2b52badc
 Validation scope: app
-Instrumentation class: com.dreammemory.app.feature.my.MyScreenTest
+Instrumentation class: com.dreammemory.app.feature.my.MyScreenTest,com.dreammemory.app.MainActivityTest
 JVM test classes:
 Run JVM tests: yes
 Deliver APK: yes
@@ -21,6 +21,6 @@ Validation:
 - Compile production Kotlin and AndroidTest Kotlin.
 - Run JVM unit tests.
 - Build both ABI split APKs.
-- Run the targeted MyScreen Android instrumentation test on the fixed Pixel 2 API 35 x86_64 profile.
+- Run MyScreen and four-destination navigation Android instrumentation tests on the fixed Pixel 2 API 35 x86_64 profile.
 - Retain build logs, emulator test results and APK artifact.
 - Do not modify this pinned source during the run.
