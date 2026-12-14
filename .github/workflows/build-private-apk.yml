@@ -484,7 +484,7 @@ jobs:
           script: |
             adb start-server
             adb devices -l
-            gradle :life-validation-app:connectedDebugAndroidTest --stacktrace --console=plain
+            gradle -PincludeLifeValidation=true :life-validation-app:connectedDebugAndroidTest --stacktrace --console=plain
 
       - name: Capture Life emulator host diagnostics on failure
         if: failure() && steps.request.outputs.validation_scope == 'life-app'
