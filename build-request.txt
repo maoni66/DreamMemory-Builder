@@ -1,8 +1,8 @@
-DreamMemory Home timeline DAO fix — full app validation and APK delivery
+DreamMemory full application integration validation and APK delivery
 
 Source ref: feature/life-annual-activity-heatmap
-Source SHA: 9fff032e124968cb915e9b6738d8bd0439683844
-Expected source SHA at trigger: 9fff032e124968cb915e9b6738d8bd0439683844
+Source SHA: 87b8b491d774bf0c35b34135e8a319a37eeb22fc
+Expected source SHA at trigger: 87b8b491d774bf0c35b34135e8a319a37eeb22fc
 Validation scope: app
 Instrumentation class: com.dreammemory.app.feature.inbox.HomeFavoriteShelfTest,com.dreammemory.app.feature.life.LifePhotoWallValidationTest,com.dreammemory.app.feature.life.TimerPomodoroValidationTest,com.dreammemory.app.feature.life.CycleTrackerValidationTest
 Run JVM tests: yes
