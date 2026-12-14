@@ -337,7 +337,7 @@ jobs:
           fi
           echo "Runner memory before Kotlin/KSP processing:"
           free -h
-          gradle :dm-app:testDebugUnitTest "${test_args[@]}" --info --stacktrace --console=plain &
+          gradle :dm-app:testDebugUnitTest "${test_args[@]}" --rerun-tasks --no-configuration-cache --info --stacktrace --console=plain &
           gradle_pid=$!
           monitor_count=0
           while kill -0 "$gradle_pid" 2>/dev/null; do
@@ -366,7 +366,7 @@ jobs:
         timeout-minutes: 60
         shell: bash
         run: |
-          gradle :dm-app:assembleDebug --stacktrace --console=plain &
+          gradle :dm-app:assembleDebug --rerun-tasks --no-configuration-cache --stacktrace --console=plain &
           gradle_pid=$!
           monitor_count=0
           while kill -0 "$gradle_pid" 2>/dev/null; do
@@ -469,7 +469,7 @@ jobs:
         if: steps.request.outputs.needs_build == 'true' && (steps.request.outputs.validation_scope == 'quick' || steps.request.outputs.validation_scope == 'app' || steps.request.outputs.validation_scope == 'emulator' || steps.request.outputs.validation_scope == 'full')
         timeout-minutes: 30
         shell: bash
-        run: gradle :dm-app:assembleDebugAndroidTest --stacktrace --console=plain
+        run: gradle :dm-app:assembleDebugAndroidTest --rerun-tasks --no-configuration-cache --stacktrace --console=plain
 
       - name: Enable KVM for Android emulator
         if: steps.request.outputs.needs_build == 'true' && (steps.request.outputs.validation_scope == 'life-app' || steps.request.outputs.validation_scope == 'app' || steps.request.outputs.validation_scope == 'emulator' || steps.request.outputs.validation_scope == 'full')
@@ -808,7 +808,7 @@ jobs:
           else
             echo "Running the complete instrumentation suite."
           fi
-          if timeout --signal=TERM --kill-after=30s 12m gradle :dm-app:connectedDebugAndroidTest "${test_args[@]}" --stacktrace --console=plain; then
+          if timeout --signal=TERM --kill-after=30s 12m gradle :dm-app:connectedDebugAndroidTest "${test_args[@]}" --rerun-tasks --no-configuration-cache --stacktrace --console=plain; then
             mkdir -p dm-app/build/diagnostics
             adb pull /sdcard/dm-media-library-mainactivity.png dm-app/build/diagnostics/media-library-mainactivity.png || true
             adb pull /sdcard/dm-media-library-detail.png dm-app/build/diagnostics/media-library-detail.png || true
