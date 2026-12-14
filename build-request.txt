@@ -1,8 +1,8 @@
-DreamMemory Life validation with staged sources ordered before KSP
+DreamMemory Life validation with explicit Kotlin source roots for KSP
 
 Source ref: feature/media-legacy-runtime-removal
-Source SHA: 8ee532a2a8a8cbc4e06357bca824691df93d1382
-Expected source SHA at trigger: 8ee532a2a8a8cbc4e06357bca824691df93d1382
+Source SHA: 608974479c94497bba34948dd9ec30de8b0d13f5
+Expected source SHA at trigger: 608974479c94497bba34948dd9ec30de8b0d13f5
 Validation scope: life-app
 
 Run JVM tests: no
