@@ -1,18 +1,17 @@
 DreamMemory Life validation with AGP-compatible staged Kotlin source roots
 
 Source ref: feature/media-legacy-runtime-removal
-Source SHA: 9cb39b7dd554432b02a2133eca34e27a6b4297f3
-Expected source SHA at trigger: 9cb39b7dd554432b02a2133eca34e27a6b4297f3
-Validation scope: life-app
+Source SHA: e833bd24b2f7609af7d778cf8e8ce5f16b78ed03
+Expected source SHA at trigger: e833bd24b2f7609af7d778cf8e8ce5f16b78ed03
+Validation scope: life-app-assemble
 
 Run JVM tests: no
 Deliver APK: no
 
 Build and validate this exact immutable source commit. Verify checked-out HEAD equals Source SHA before any build step.
 Validation:
-- Compile isolated Life domain and feature modules.
-- Assemble isolated Life validation APK and instrumentation sources.
-- Compile integrated app Kotlin sources and instrumentation sources.
-- Run isolated Life validation instrumentation on fixed Pixel 2 API 35 x86_64 emulator.
-- Retain test reports and emulator evidence.
-- Do not modify pinned source during this run.
+- Run only :life-validation-app:assembleDebug.
+- Verify DreamMemoryDatabase and DreamMemoryDatabase_Impl are both present in the resulting APK dex.
+- Do not run instrumentation compilation, integrated app compilation, or emulator tests in this focused build.
+- Retain the APK and build log as evidence.
+- Build this exact immutable source commit; do not modify it during the run.
