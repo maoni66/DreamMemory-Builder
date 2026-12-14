@@ -1,8 +1,8 @@
-DreamMemory Life integrated batch — compile and validation
+DreamMemory Life integration — emulator regression and APK delivery
 
 Source ref: feature/life-annual-activity-heatmap
-Source SHA: 8bf96e8a3329f7c28bbcb5aa0058a7d07b8fd633
-Expected source SHA at trigger: 8bf96e8a3329f7c28bbcb5aa0058a7d07b8fd633
+Source SHA: df995da613b3f8c73c42213de629b68d9dc51e79
+Expected source SHA at trigger: df995da613b3f8c73c42213de629b68d9dc51e79
 Validation scope: app
 Instrumentation class: com.dreammemory.app.feature.inbox.HomeFavoriteShelfTest,com.dreammemory.app.feature.life.LifePhotoWallValidationTest,com.dreammemory.app.feature.life.TimerPomodoroValidationTest,com.dreammemory.app.feature.life.CycleTrackerValidationTest
 Run JVM tests: yes
@@ -12,7 +12,7 @@ Build and validate this exact immutable source commit. Verify checked-out HEAD e
 Validation:
 - Run the complete :dm-app:testDebugUnitTest suite incrementally.
 - Build debug APKs for arm64-v8a and x86_64 and verify ABI outputs.
-- Compile every enabled AndroidTest validation source, including the Life photo wall, Pomodoro, and cycle tracker onboarding validations.
+- Compile every enabled AndroidTest validation source.
+- Run the selected app instrumentation regression suite on the fixed Pixel 2 emulator and the compact-screen matrix.
 - Preserve build/test reports and APK as workflow artifacts.
 - Do not modify the pinned source commit during the run.
-- Emulator acceptance is a separate later step and must not be claimed by this app-fast run.
