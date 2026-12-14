@@ -1,8 +1,8 @@
 DreamMemory complete integrated application and fixed Pixel 2 validation
 
 Source ref: feature/media-legacy-runtime-removal
-Source SHA: e833bd24b2f7609af7d778cf8e8ce5f16b78ed03
-Expected source SHA at trigger: e833bd24b2f7609af7d778cf8e8ce5f16b78ed03
+Source SHA: fae7a38dc8955b8821a1e82eeda640f81591f271
+Expected source SHA at trigger: fae7a38dc8955b8821a1e82eeda640f81591f271
 Validation scope: app
 
 Run JVM tests: yes
