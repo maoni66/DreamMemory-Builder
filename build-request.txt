@@ -1,8 +1,8 @@
 DreamMemory Life validation with AGP-compatible staged Kotlin source roots
 
 Source ref: feature/media-legacy-runtime-removal
-Source SHA: 09170045490b63074eb42eb5d47ca3eb1c4439d3
-Expected source SHA at trigger: 09170045490b63074eb42eb5d47ca3eb1c4439d3
+Source SHA: 9cb39b7dd554432b02a2133eca34e27a6b4297f3
+Expected source SHA at trigger: 9cb39b7dd554432b02a2133eca34e27a6b4297f3
 Validation scope: life-app
 
 Run JVM tests: no
