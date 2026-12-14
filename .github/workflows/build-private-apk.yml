@@ -479,7 +479,11 @@ jobs:
           emulator-boot-timeout: 900
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
           disable-animations: true
+          pre-emulator-launch-script: |
+            bash -c 'set -euo pipefail; adb start-server; for attempt in $(seq 1 30); do if adb devices >/dev/null 2>&1; then echo "ADB server ready on port 5037"; adb devices -l; exit 0; fi; sleep 1; done; echo "ADB server did not become ready before emulator launch" >&2; ps -ef | grep -E "[a]db|[e]mulator" || true; exit 1'
           script: |
+            adb start-server
+            adb devices -l
             gradle :life-validation-app:connectedDebugAndroidTest --stacktrace --console=plain
 
       - name: Capture Life emulator host diagnostics on failure
@@ -519,6 +523,7 @@ jobs:
             life-validation-app/build/reports/androidTests/connected/**
             life-validation-app/build/outputs/androidTest-results/connected/**
             life-validation-app/build/reports/**
+            life-validation-app/build/diagnostics/**
           if-no-files-found: warn
           retention-days: 14
 
