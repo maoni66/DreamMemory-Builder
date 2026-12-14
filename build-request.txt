@@ -3,7 +3,7 @@ Life photo wall + Pomodoro integration — validation and private test APK
 Source ref: feature/life-photo-wall-test-fixtures
 Source SHA: e7a04fd129e44fc5a503c40874e5b95a9000fdda
 Expected source SHA at trigger: e7a04fd129e44fc5a503c40874e5b95a9000fdda
-Validation scope: emulator
+Validation scope: app
 Instrumentation class: com.dreammemory.app.feature.life.LifePhotoWallValidationTest,com.dreammemory.app.feature.life.TimerPomodoroValidationTest
 
 Run JVM tests: yes
