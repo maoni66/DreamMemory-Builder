@@ -1,8 +1,8 @@
-DreamMemory Life Pomodoro cycle configuration fix validation and private APK delivery
+DreamMemory Shell navigation state preservation and Pomodoro validation
 
 Source ref: feature/life-pomodoro-cycle
-Source SHA: f7dc7e67bdfc275e75345916e073bbc0397cfd41
-Expected source SHA at trigger: f7dc7e67bdfc275e75345916e073bbc0397cfd41
+Source SHA: 39b69133f66acd883a5b86616927d0dd73524de1
+Expected source SHA at trigger: 39b69133f66acd883a5b86616927d0dd73524de1
 Validation scope: app
 
 Run JVM tests: yes
@@ -10,9 +10,9 @@ Deliver APK: yes
 
 Build and validate this exact immutable source commit. Verify checked-out HEAD equals Source SHA before any build step.
 Validation:
-- Run the complete :dm-app:testDebugUnitTest suite.
+- Run the complete :dm-app:testDebugUnitTest suite with tasks forced to rerun and configuration cache disabled.
 - Build debug APKs for arm64-v8a and x86_64 and verify ABI outputs.
-- Compile all enabled AndroidTest validation sources, including TimerPomodoroValidationTest.
+- Compile all enabled AndroidTest validation sources, including TimerPomodoroValidationTest and FourDestinationNavigationValidationTest.
 - Run the installed app instrumentation and compact-screen matrix on the workflow's fixed Pixel 2 API 35 emulator configuration.
 - Preserve all build/test reports and emulator evidence as workflow artifacts.
 - Encrypt and privately deliver the arm64-v8a APK; do not publish the APK or source ZIP publicly.
