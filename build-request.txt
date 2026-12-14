@@ -1,8 +1,8 @@
-DreamMemory Paper page identity assertions and full app build
+DreamMemory Paper page persistence timing fix and full app build
 
 Source ref: feature/media-legacy-runtime-removal
-Source SHA: 4faac9f843cb3dd8538538af61a23616c17f7dd0
-Expected source SHA at trigger: 4faac9f843cb3dd8538538af61a23616c17f7dd0
+Source SHA: 506aacf64939231c4afc5da6cda91ef3d113d43b
+Expected source SHA at trigger: 506aacf64939231c4afc5da6cda91ef3d113d43b
 Validation scope: app
 
 Instrumentation class: com.dreammemory.app.FourDestinationNavigationValidationTest,com.dreammemory.app.feature.media.MediaLibraryOnlyValidationTest,com.dreammemory.app.feature.my.ThemeAssetLibraryValidationTest,com.dreammemory.app.feature.create.CreativeProjectScreenTest
@@ -22,6 +22,6 @@ Validation:
 - Compile production Kotlin and AndroidTest validation sources.
 - Run JVM unit tests.
 - Build both ABI split APKs.
-- Run four-destination navigation, media-library-only, and theme asset library category Android instrumentation tests on the fixed Pixel 2 API 35 x86_64 profile.
+- Run four-destination navigation, media-library-only, theme asset library category, and Paper creative album Android instrumentation tests on the fixed Pixel 2 API 35 x86_64 profile.
 - Retain build logs, emulator test results and APK artifact.
 - Do not modify this pinned source during the run.
