@@ -1,8 +1,8 @@
-DreamMemory Paper pager viewport validation and full app build
+DreamMemory Paper page identity assertions and full app build
 
 Source ref: feature/media-legacy-runtime-removal
-Source SHA: b7db863594560dde315b50ad651b136e0e3fb68f
-Expected source SHA at trigger: b7db863594560dde315b50ad651b136e0e3fb68f
+Source SHA: f2932bc4b55bf2fda1ace230b7916c7b022fa079
+Expected source SHA at trigger: f2932bc4b55bf2fda1ace230b7916c7b022fa079
 Validation scope: app
 
 Instrumentation class: com.dreammemory.app.FourDestinationNavigationValidationTest,com.dreammemory.app.feature.media.MediaLibraryOnlyValidationTest,com.dreammemory.app.feature.my.ThemeAssetLibraryValidationTest,com.dreammemory.app.feature.create.CreativeProjectScreenTest
