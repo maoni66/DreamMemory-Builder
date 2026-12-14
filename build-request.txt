@@ -1,10 +1,10 @@
 Life unified integration batch — app-fast validation
 
 Source ref: feature/life-annual-activity-heatmap
-Source SHA: 15aae92ac67caab38a3c39e9e387e709573ff54c
-Expected source SHA at trigger: 15aae92ac67caab38a3c39e9e387e709573ff54c
+Source SHA: 30ff11b7be7dd1bcec58cb0e4b44eda50650c24c
+Expected source SHA at trigger: 30ff11b7be7dd1bcec58cb0e4b44eda50650c24c
 Validation scope: app-fast
-Instrumentation class: com.dreammemory.app.feature.life.LifePhotoWallValidationTest,com.dreammemory.app.feature.life.TimerPomodoroValidationTest
+Instrumentation class: com.dreammemory.app.feature.life.LifePhotoWallValidationTest,com.dreammemory.app.feature.life.TimerPomodoroValidationTest,com.dreammemory.app.feature.life.CycleTrackerValidationTest
 Run JVM tests: yes
 Deliver APK: yes
 
@@ -12,7 +12,7 @@ Build and validate this exact immutable source commit. Verify checked-out HEAD e
 Validation:
 - Run the complete :dm-app:testDebugUnitTest suite incrementally.
 - Build debug APKs for arm64-v8a and x86_64 and verify ABI outputs.
-- Compile every enabled AndroidTest validation source, including LifePhotoWallValidationTest and TimerPomodoroValidationTest.
+- Compile every enabled AndroidTest validation source, including the Life photo wall, Pomodoro, and cycle tracker onboarding validations.
 - Preserve build/test reports and APK as workflow artifacts.
 - Do not modify the pinned source commit during the run.
 - Emulator acceptance is a separate later step and must not be claimed by this app-fast run.
