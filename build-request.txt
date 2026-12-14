@@ -1,8 +1,8 @@
-DreamMemory 72-icon catalog + Life compile repair — app-fast validation
+DreamMemory Life integrated batch — compile and validation
 
 Source ref: feature/life-annual-activity-heatmap
-Source SHA: 389c9400d7d204920bffb8bb53a2e337d591c74a
-Expected source SHA at trigger: 389c9400d7d204920bffb8bb53a2e337d591c74a
+Source SHA: 22d43e952a10c82788eebed7304e4011d77a5dab
+Expected source SHA at trigger: 22d43e952a10c82788eebed7304e4011d77a5dab
 Validation scope: app-fast
 Instrumentation class: com.dreammemory.app.feature.life.LifePhotoWallValidationTest,com.dreammemory.app.feature.life.TimerPomodoroValidationTest,com.dreammemory.app.feature.life.CycleTrackerValidationTest
 Run JVM tests: yes
