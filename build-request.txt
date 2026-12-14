@@ -1,21 +1,18 @@
-Life photo wall + Pomodoro integration — validation and private test APK
+Life photo wall + Pomodoro integration — app-fast revalidation
 
-Source ref: feature/life-photo-wall-test-fixtures
-Source SHA: e7a04fd129e44fc5a503c40874e5b95a9000fdda
-Expected source SHA at trigger: e7a04fd129e44fc5a503c40874e5b95a9000fdda
-Validation scope: app
+Source ref: fix/life-photo-wall-test-suspend
+Source SHA: 2bbabaa59b8dbaa4cbcc1ab45d1733732563f7bf
+Expected source SHA at trigger: 2bbabaa59b8dbaa4cbcc1ab45d1733732563f7bf
+Validation scope: app-fast
 Instrumentation class: com.dreammemory.app.feature.life.LifePhotoWallValidationTest,com.dreammemory.app.feature.life.TimerPomodoroValidationTest
-
 Run JVM tests: yes
 Deliver APK: yes
 
 Build and validate this exact immutable source commit. Verify checked-out HEAD equals Source SHA before any build step.
 Validation:
-- Run the complete :dm-app:testDebugUnitTest suite with tasks forced to rerun and configuration cache disabled.
+- Run the complete :dm-app:testDebugUnitTest suite incrementally.
 - Build debug APKs for arm64-v8a and x86_64 and verify ABI outputs.
 - Compile every enabled AndroidTest validation source, including LifePhotoWallValidationTest and TimerPomodoroValidationTest.
-- Run both LifePhotoWallValidationTest and TimerPomodoroValidationTest on the fixed Pixel 2 API 35 emulator configuration.
-- Run the compact-screen matrix on the same fixed Pixel 2 API 35 emulator.
-- Preserve all build/test reports and emulator evidence as workflow artifacts.
-- Encrypt and privately deliver the arm64-v8a APK; do not publish the APK or source ZIP publicly.
+- Preserve build/test reports and APK as workflow artifacts.
 - Do not modify the pinned source commit during the run.
+- Emulator acceptance is a separate later step and must not be claimed by this app-fast run.
