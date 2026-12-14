@@ -1,4 +1,4 @@
-DreamMemory complete integrated application and fixed Pixel 2 validation
+DreamMemory complete integrated application and fixed Pixel 2 validation with private APK delivery
 
 Source ref: feature/media-legacy-runtime-removal
 Source SHA: fae7a38dc8955b8821a1e82eeda640f81591f271
@@ -6,7 +6,7 @@ Expected source SHA at trigger: fae7a38dc8955b8821a1e82eeda640f81591f271
 Validation scope: app
 
 Run JVM tests: yes
-Deliver APK: no
+Deliver APK: yes
 
 Build and validate this exact immutable source commit. Verify checked-out HEAD equals Source SHA before any build step.
 Validation:
@@ -15,4 +15,5 @@ Validation:
 - Compile all enabled AndroidTest validation sources.
 - Run the installed app instrumentation and compact-screen matrix on the workflow's fixed Pixel 2 API 35 emulator configuration.
 - Preserve all build/test reports and emulator evidence as workflow artifacts.
+- Encrypt and privately deliver the arm64-v8a APK; do not publish the APK or source ZIP publicly.
 - Do not modify the pinned source commit during the run.
