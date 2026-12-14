@@ -1,8 +1,8 @@
 DreamMemory Life Pomodoro cycle integrated app validation and private APK delivery
 
 Source ref: feature/life-pomodoro-cycle
-Source SHA: c04a6ba309d2b09b52defacd0632af5362f62a19
-Expected source SHA at trigger: c04a6ba309d2b09b52defacd0632af5362f62a19
+Source SHA: 0b781891f3ca20095b2157a1fd4b194bcbaa45e4
+Expected source SHA at trigger: 0b781891f3ca20095b2157a1fd4b194bcbaa45e4
 Validation scope: app
 
 Run JVM tests: yes
