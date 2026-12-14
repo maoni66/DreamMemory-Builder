@@ -1,4 +1,4 @@
-DreamMemory isolated Life emulator validation with ADB bootstrap
+DreamMemory isolated Life emulator validation with opt-in project flag
 
 Source ref: feature/media-legacy-runtime-removal
 Source SHA: a67bef5f31dcba7de1b5fc6d052014b26b2dad0b
