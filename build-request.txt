@@ -8,7 +8,8 @@ Instrumentation class: com.dreammemory.app.feature.inbox.HomeFavoriteShelfTest,c
 Run JVM tests: yes
 Deliver APK: yes
 
-Build and validate this exact immutable source commit. Verify checked-out HEAD equals Source SHA before any build step.
+Build and validate this exact immutable source commit.
+Retry note: use the updated Compose node collection assertion fix; do not reuse prior workflow artifacts. Verify checked-out HEAD equals Source SHA before any build step.
 Validation:
 - Run the complete :dm-app:testDebugUnitTest suite incrementally.
 - Build debug APKs for arm64-v8a and x86_64 and verify ABI outputs.
