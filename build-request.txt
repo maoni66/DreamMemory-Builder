@@ -1,8 +1,8 @@
 DreamMemory Paper pager reorder fix and full app validation
 
 Source ref: feature/media-legacy-runtime-removal
-Source SHA: c717f422b8a939086bd589e70a7653a9d478a121
-Expected source SHA at trigger: c717f422b8a939086bd589e70a7653a9d478a121
+Source SHA: 802d2f37a358882a85e3b88383111f424803ac70
+Expected source SHA at trigger: 802d2f37a358882a85e3b88383111f424803ac70
 Validation scope: app
 
 Instrumentation class: com.dreammemory.app.FourDestinationNavigationValidationTest,com.dreammemory.app.feature.media.MediaLibraryOnlyValidationTest,com.dreammemory.app.feature.my.ThemeAssetLibraryValidationTest,com.dreammemory.app.feature.create.CreativeProjectScreenTest
