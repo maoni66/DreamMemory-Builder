@@ -1,8 +1,8 @@
-DreamMemory isolated Life emulator validation with opt-in project flag
+DreamMemory Life validation with staged sources ordered before KSP
 
 Source ref: feature/media-legacy-runtime-removal
-Source SHA: a67bef5f31dcba7de1b5fc6d052014b26b2dad0b
-Expected source SHA at trigger: a67bef5f31dcba7de1b5fc6d052014b26b2dad0b
+Source SHA: 8ee532a2a8a8cbc4e06357bca824691df93d1382
+Expected source SHA at trigger: 8ee532a2a8a8cbc4e06357bca824691df93d1382
 Validation scope: life-app
 
 Run JVM tests: no
