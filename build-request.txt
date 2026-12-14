@@ -1,10 +1,10 @@
 DreamMemory Life integrated batch — compile and validation
 
 Source ref: feature/life-annual-activity-heatmap
-Source SHA: 22d43e952a10c82788eebed7304e4011d77a5dab
-Expected source SHA at trigger: 22d43e952a10c82788eebed7304e4011d77a5dab
-Validation scope: app-fast
-Instrumentation class: com.dreammemory.app.feature.life.LifePhotoWallValidationTest,com.dreammemory.app.feature.life.TimerPomodoroValidationTest,com.dreammemory.app.feature.life.CycleTrackerValidationTest
+Source SHA: 8bf96e8a3329f7c28bbcb5aa0058a7d07b8fd633
+Expected source SHA at trigger: 8bf96e8a3329f7c28bbcb5aa0058a7d07b8fd633
+Validation scope: app
+Instrumentation class: com.dreammemory.app.feature.inbox.HomeFavoriteShelfTest,com.dreammemory.app.feature.life.LifePhotoWallValidationTest,com.dreammemory.app.feature.life.TimerPomodoroValidationTest,com.dreammemory.app.feature.life.CycleTrackerValidationTest
 Run JVM tests: yes
 Deliver APK: yes
 
