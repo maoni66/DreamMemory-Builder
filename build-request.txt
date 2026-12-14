@@ -1,10 +1,10 @@
 DreamMemory full application integration validation and APK delivery
 
 Source ref: feature/life-annual-activity-heatmap
-Source SHA: 14d79df7eb4ea8d3b1a53002237e51b8036b2054
-Expected source SHA at trigger: 14d79df7eb4ea8d3b1a53002237e51b8036b2054
+Source SHA: 6e0b56f3d802d2d6b224dde768a09bf9645d6084
+Expected source SHA at trigger: 6e0b56f3d802d2d6b224dde768a09bf9645d6084
 Validation scope: app
-Instrumentation class: com.dreammemory.app.feature.inbox.HomeFavoriteShelfTest,com.dreammemory.app.feature.life.LifePhotoWallValidationTest,com.dreammemory.app.feature.life.TimerPomodoroValidationTest,com.dreammemory.app.feature.life.CycleTrackerValidationTest,com.dreammemory.app.feature.my.ThemeAssetLibraryValidationTest
+Instrumentation class: com.dreammemory.app.feature.inbox.HomeFavoriteShelfTest,com.dreammemory.app.feature.life.LifePhotoWallValidationTest,com.dreammemory.app.feature.life.TimerPomodoroValidationTest,com.dreammemory.app.feature.life.CycleTrackerValidationTest,com.dreammemory.app.feature.my.ThemeAssetLibraryValidationTest,com.dreammemory.app.feature.media.MediaLibraryOnlyValidationTest
 Run JVM tests: yes
 Deliver APK: yes
 
