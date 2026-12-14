@@ -1,9 +1,10 @@
-DreamMemory Shell navigation state preservation and Pomodoro validation
+Life photo wall integration — Life feature validation
 
-Source ref: feature/life-pomodoro-cycle
-Source SHA: 39b69133f66acd883a5b86616927d0dd73524de1
-Expected source SHA at trigger: 39b69133f66acd883a5b86616927d0dd73524de1
+Source ref: feature/life-photo-wall-integration
+Source SHA: 64c9464db613f1ff220b53133b1c7b37166c3d82
+Expected source SHA at trigger: 64c9464db613f1ff220b53133b1c7b37166c3d82
 Validation scope: app
+Instrumentation class: com.dreammemory.app.feature.life.LifePhotoWallValidationTest
 
 Run JVM tests: yes
 Deliver APK: yes
@@ -12,8 +13,8 @@ Build and validate this exact immutable source commit. Verify checked-out HEAD e
 Validation:
 - Run the complete :dm-app:testDebugUnitTest suite with tasks forced to rerun and configuration cache disabled.
 - Build debug APKs for arm64-v8a and x86_64 and verify ABI outputs.
-- Compile all enabled AndroidTest validation sources, including TimerPomodoroValidationTest and FourDestinationNavigationValidationTest.
-- Run the installed app instrumentation and compact-screen matrix on the workflow's fixed Pixel 2 API 35 emulator configuration.
+- Compile every enabled AndroidTest validation source, including LifePhotoWallValidationTest.
+- Run LifePhotoWallValidationTest and the workflow's compact-screen matrix on the fixed Pixel 2 API 35 emulator configuration.
 - Preserve all build/test reports and emulator evidence as workflow artifacts.
 - Encrypt and privately deliver the arm64-v8a APK; do not publish the APK or source ZIP publicly.
 - Do not modify the pinned source commit during the run.
