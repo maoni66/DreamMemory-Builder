@@ -237,6 +237,7 @@ jobs:
             ${{ runner.temp }}/life-validation-app-android-test.log
             life-validation-app/build/outputs/apk/debug/**
             life-validation-app/build/reports/**
+            life-validation-app/build/diagnostics/**
           if-no-files-found: warn
           retention-days: 14
 
@@ -457,7 +458,7 @@ jobs:
         run: gradle :dm-app:assembleDebugAndroidTest --stacktrace --console=plain
 
       - name: Enable KVM for Android emulator
-        if: steps.request.outputs.needs_build == 'true' && (steps.request.outputs.validation_scope == 'app' || steps.request.outputs.validation_scope == 'emulator' || steps.request.outputs.validation_scope == 'full')
+        if: steps.request.outputs.needs_build == 'true' && (steps.request.outputs.validation_scope == 'life-app' || steps.request.outputs.validation_scope == 'app' || steps.request.outputs.validation_scope == 'emulator' || steps.request.outputs.validation_scope == 'full')
         timeout-minutes: 5
         shell: bash
         run: |
@@ -480,6 +481,34 @@ jobs:
           disable-animations: true
           script: |
             gradle :life-validation-app:connectedDebugAndroidTest --stacktrace --console=plain
+
+      - name: Capture Life emulator host diagnostics on failure
+        if: failure() && steps.request.outputs.validation_scope == 'life-app'
+        shell: bash
+        run: |
+          mkdir -p life-validation-app/build/diagnostics
+          {
+            echo "=== Host resources ==="
+            date -u +%FT%TZ
+            free -h
+            df -h
+            uptime
+            echo "=== KVM ==="
+            ls -l /dev/kvm || true
+            id
+            groups
+            echo "=== ADB devices ==="
+            timeout --signal=TERM --kill-after=2s 10s adb devices -l || true
+            echo "=== Emulator processes ==="
+            ps -eo pid,pcpu,pmem,rss,stat,wchan:24,comm,args --sort=-rss | head -n 50
+            echo "=== AVD files and logs ==="
+            find "$HOME/.android/avd" -maxdepth 5 -type f \( -name 'config.ini' -o -name '*.log' \) -print 2>/dev/null || true
+            while IFS= read -r log_file; do
+              [ -f "$log_file" ] || continue
+              echo "--- $log_file ---"
+              tail -n 500 "$log_file" || true
+            done < <(find "$HOME/.android/avd" -maxdepth 5 -type f -name '*.log' -print 2>/dev/null)
+          } > life-validation-app/build/diagnostics/emulator-host-failure.txt 2>&1
 
       - name: Upload Life validation emulator evidence
         if: always() && steps.request.outputs.validation_scope == 'life-app'
