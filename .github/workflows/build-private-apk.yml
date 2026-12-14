@@ -55,8 +55,8 @@ jobs:
           validation_scope="$(awk -F': ' '/^Validation scope:/ {print $2; exit}' builder/build-request.txt)"
           validation_scope="${validation_scope:-full}"
           case "$validation_scope" in
-            database|apk|quick|life-domain|life-feature|life-app|life-app-assemble|app-compile|app|emulator|full) ;;
-            *) echo "Validation scope must be database, apk, quick, life-domain, life-feature, life-app, app-compile, app, emulator, or full."; exit 1 ;;
+            database|apk|quick|life-domain|life-feature|life-app|life-app-assemble|app-compile|app-fast|app|emulator|full) ;;
+            *) echo "Validation scope must be database, apk, quick, life-domain, life-feature, life-app, app-compile, app-fast, app, emulator, or full."; exit 1 ;;
           esac
           echo "validation_scope=$validation_scope" >> "$GITHUB_OUTPUT"
           instrumentation_class="$(awk -F': ' '/^Instrumentation class:/ {print $2; exit}' builder/build-request.txt)"
@@ -263,11 +263,13 @@ jobs:
           gradle :dm-app:compileDebugKotlin --rerun-tasks --no-configuration-cache --stacktrace --console=plain 2>&1 | tee "$RUNNER_TEMP/app-compile-validation.log"
 
       - name: Compile integrated Android app instrumentation sources
-        if: steps.request.outputs.needs_build == 'true' && steps.request.outputs.validation_scope == 'app-compile'
+        if: steps.request.outputs.needs_build == 'true' && (steps.request.outputs.validation_scope == 'app-compile' || steps.request.outputs.validation_scope == 'app-fast')
         shell: bash
         run: |
           set -o pipefail
-          gradle :dm-app:compileDebugAndroidTestKotlin --rerun-tasks --no-configuration-cache --stacktrace --console=plain 2>&1 | tee "$RUNNER_TEMP/app-android-test-compile-validation.log"
+          rerun_args=(--rerun-tasks)
+          if [[ "${{ steps.request.outputs.validation_scope }}" == "app-fast" ]]; then rerun_args=(); fi
+          gradle :dm-app:compileDebugAndroidTestKotlin "${rerun_args[@]}" --no-configuration-cache --stacktrace --console=plain 2>&1 | tee "$RUNNER_TEMP/app-android-test-compile-validation.log"
 
       - name: Upload integrated app compile report
         if: always() && steps.request.outputs.validation_scope == 'app-compile'
@@ -337,7 +339,9 @@ jobs:
           fi
           echo "Runner memory before Kotlin/KSP processing:"
           free -h
-          gradle :dm-app:testDebugUnitTest "${test_args[@]}" --rerun-tasks --no-configuration-cache --info --stacktrace --console=plain &
+          rerun_args=(--rerun-tasks)
+          if [[ "${{ steps.request.outputs.validation_scope }}" == "app-fast" ]]; then rerun_args=(); fi
+          gradle :dm-app:testDebugUnitTest "${test_args[@]}" "${rerun_args[@]}" --no-configuration-cache --info --stacktrace --console=plain &
           gradle_pid=$!
           monitor_count=0
           while kill -0 "$gradle_pid" 2>/dev/null; do
@@ -366,7 +370,9 @@ jobs:
         timeout-minutes: 60
         shell: bash
         run: |
-          gradle :dm-app:assembleDebug --rerun-tasks --no-configuration-cache --stacktrace --console=plain &
+          rerun_args=(--rerun-tasks)
+          if [[ "${{ steps.request.outputs.validation_scope }}" == "app-fast" ]]; then rerun_args=(); fi
+          gradle :dm-app:assembleDebug "${rerun_args[@]}" --no-configuration-cache --stacktrace --console=plain &
           gradle_pid=$!
           monitor_count=0
           while kill -0 "$gradle_pid" 2>/dev/null; do
@@ -888,7 +894,7 @@ jobs:
           } > dm-app/build/diagnostics/emulator-host-failure.txt 2>&1
 
       - name: Upload new DreamMemory app test reports and Room schema
-        if: always() && (steps.request.outputs.validation_scope == 'app' || steps.request.outputs.validation_scope == 'emulator' || steps.request.outputs.validation_scope == 'full')
+        if: always() && (steps.request.outputs.validation_scope == 'app-fast' || steps.request.outputs.validation_scope == 'app' || steps.request.outputs.validation_scope == 'emulator' || steps.request.outputs.validation_scope == 'full')
         uses: actions/upload-artifact@v6
         with:
           name: dm-app-test-report-${{ github.run_id }}-${{ github.run_attempt }}
