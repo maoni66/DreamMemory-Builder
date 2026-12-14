@@ -55,7 +55,7 @@ jobs:
           validation_scope="$(awk -F': ' '/^Validation scope:/ {print $2; exit}' builder/build-request.txt)"
           validation_scope="${validation_scope:-full}"
           case "$validation_scope" in
-            database|apk|quick|life-domain|life-feature|life-app|app-compile|app|emulator|full) ;;
+            database|apk|quick|life-domain|life-feature|life-app|life-app-assemble|app-compile|app|emulator|full) ;;
             *) echo "Validation scope must be database, apk, quick, life-domain, life-feature, life-app, app-compile, app, emulator, or full."; exit 1 ;;
           esac
           echo "validation_scope=$validation_scope" >> "$GITHUB_OUTPUT"
@@ -212,12 +212,26 @@ jobs:
           gradle :feature:life:assembleDebug --no-configuration-cache --stacktrace --console=plain 2>&1 | tee "$RUNNER_TEMP/life-feature-validation.log"
 
       - name: Assemble isolated Life validation APK
-        if: steps.request.outputs.needs_build == 'true' && steps.request.outputs.validation_scope == 'life-app'
+        if: steps.request.outputs.needs_build == 'true' && (steps.request.outputs.validation_scope == 'life-app' || steps.request.outputs.validation_scope == 'life-app-assemble')
         timeout-minutes: 35
         shell: bash
         run: |
           set -o pipefail
           gradle -PincludeLifeValidation=true :life-validation-app:assembleDebug --no-configuration-cache --stacktrace --console=plain 2>&1 | tee "$RUNNER_TEMP/life-validation-app.log"
+
+      - name: Verify Room database and implementation classes in Life APK
+        if: steps.request.outputs.needs_build == 'true' && steps.request.outputs.validation_scope == 'life-app-assemble'
+        shell: bash
+        run: |
+          set -euo pipefail
+          apk="$(find life-validation-app/build/outputs/apk/debug -maxdepth 1 -type f -name '*.apk' -print -quit)"
+          test -n "$apk" && test -s "$apk" || { echo "Life validation APK missing"; exit 1; }
+          dexdump="$ANDROID_HOME/build-tools/36.0.0/dexdump"
+          test -x "$dexdump" || { echo "dexdump missing from Android build-tools"; exit 1; }
+          "$dexdump" -d "$apk" > "$RUNNER_TEMP/life-validation-apk-dex.txt"
+          grep -F 'Lcom/dreammemory/app/data/local/DreamMemoryDatabase;' "$RUNNER_TEMP/life-validation-apk-dex.txt"
+          grep -F 'Lcom/dreammemory/app/data/local/DreamMemoryDatabase_Impl;' "$RUNNER_TEMP/life-validation-apk-dex.txt"
+          echo "Verified DreamMemoryDatabase and DreamMemoryDatabase_Impl are present in APK dex."
 
       - name: Compile isolated Life validation instrumentation sources
         if: steps.request.outputs.needs_build == 'true' && steps.request.outputs.validation_scope == 'life-app'
@@ -228,7 +242,7 @@ jobs:
           gradle -PincludeLifeValidation=true :life-validation-app:compileDebugAndroidTestKotlin --no-configuration-cache --stacktrace --console=plain 2>&1 | tee "$RUNNER_TEMP/life-validation-app-android-test.log"
 
       - name: Upload isolated Life validation APK and reports
-        if: always() && steps.request.outputs.validation_scope == 'life-app'
+        if: always() && (steps.request.outputs.validation_scope == 'life-app' || steps.request.outputs.validation_scope == 'life-app-assemble')
         uses: actions/upload-artifact@v6
         with:
           name: life-validation-app-${{ github.run_id }}-${{ github.run_attempt }}
