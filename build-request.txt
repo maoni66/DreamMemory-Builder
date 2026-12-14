@@ -1,8 +1,8 @@
 DreamMemory Paper page identity assertions and full app build
 
 Source ref: feature/media-legacy-runtime-removal
-Source SHA: f2932bc4b55bf2fda1ace230b7916c7b022fa079
-Expected source SHA at trigger: f2932bc4b55bf2fda1ace230b7916c7b022fa079
+Source SHA: 4faac9f843cb3dd8538538af61a23616c17f7dd0
+Expected source SHA at trigger: 4faac9f843cb3dd8538538af61a23616c17f7dd0
 Validation scope: app
 
 Instrumentation class: com.dreammemory.app.FourDestinationNavigationValidationTest,com.dreammemory.app.feature.media.MediaLibraryOnlyValidationTest,com.dreammemory.app.feature.my.ThemeAssetLibraryValidationTest,com.dreammemory.app.feature.create.CreativeProjectScreenTest
