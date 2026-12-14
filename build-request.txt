@@ -1,8 +1,8 @@
 Life unified integration batch — app-fast validation
 
 Source ref: feature/life-annual-activity-heatmap
-Source SHA: 0bbd206b2ef2df85edf75078d82d10dd93858a56
-Expected source SHA at trigger: 0bbd206b2ef2df85edf75078d82d10dd93858a56
+Source SHA: 36ed3b5cb153df6d8455882d8d8bda9f9ab45f3c
+Expected source SHA at trigger: 36ed3b5cb153df6d8455882d8d8bda9f9ab45f3c
 Validation scope: app-fast
 Instrumentation class: com.dreammemory.app.feature.life.LifePhotoWallValidationTest,com.dreammemory.app.feature.life.TimerPomodoroValidationTest,com.dreammemory.app.feature.life.CycleTrackerValidationTest
 Run JVM tests: yes
