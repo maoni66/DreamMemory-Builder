@@ -1,8 +1,8 @@
-DreamMemory Paper page persistence timing fix and full app build
+DreamMemory Paper pager deletion race fix and full app validation
 
 Source ref: feature/media-legacy-runtime-removal
-Source SHA: 506aacf64939231c4afc5da6cda91ef3d113d43b
-Expected source SHA at trigger: 506aacf64939231c4afc5da6cda91ef3d113d43b
+Source SHA: eba78d85b2519750f0fff97ea76a12f5d4dfe23e
+Expected source SHA at trigger: eba78d85b2519750f0fff97ea76a12f5d4dfe23e
 Validation scope: app
 
 Instrumentation class: com.dreammemory.app.FourDestinationNavigationValidationTest,com.dreammemory.app.feature.media.MediaLibraryOnlyValidationTest,com.dreammemory.app.feature.my.ThemeAssetLibraryValidationTest,com.dreammemory.app.feature.create.CreativeProjectScreenTest
@@ -12,16 +12,14 @@ Deliver APK: yes
 
 Build and validate this exact immutable source commit. Verify checked-out HEAD equals Source SHA before any build step.
 APK packaging:
-- Build ABI split APKs only for arm64-v8a and x86_64; do not generate a universal APK.
-- On the fixed Pixel 2 API 35 x86_64 emulator, install and test the x86_64 split.
-- For user delivery and private release, select only the arm64-v8a APK.
-- Print exact APK filenames and byte sizes for both outputs in the build log.
-- Apply the committed workflow step that asserts each APK contains only its target ABI before packaging.
-- Fail if the arm64-v8a APK is missing or if the delivered APK contains x86_64/armeabi-v7a/x86 native libraries.
+- Build ABI split APKs only for arm64-v8a and x86_64; no universal APK.
+- Install/test x86_64 split on fixed Pixel 2 API 35 x86_64 emulator.
+- Deliver only arm64-v8a APK.
+- Assert each APK contains only its target ABI; fail if arm64 APK missing or includes non-arm64 native libraries.
 Validation:
 - Compile production Kotlin and AndroidTest validation sources.
 - Run JVM unit tests.
 - Build both ABI split APKs.
-- Run four-destination navigation, media-library-only, theme asset library category, and Paper creative album Android instrumentation tests on the fixed Pixel 2 API 35 x86_64 profile.
-- Retain build logs, emulator test results and APK artifact.
-- Do not modify this pinned source during the run.
+- Run navigation, media-library-only, theme asset library, and Paper creative album Android instrumentation on fixed Pixel 2 API 35 profile.
+- Retain test reports, emulator evidence, APK artifacts and exact source SHA.
+- Do not modify pinned source during this run.
