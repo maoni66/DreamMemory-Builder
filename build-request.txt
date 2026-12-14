@@ -1,16 +1,18 @@
-DreamMemory integrated application compile verification after Life Kotlin source-set fix
+DreamMemory complete integrated application and fixed Pixel 2 validation
 
 Source ref: feature/media-legacy-runtime-removal
 Source SHA: e833bd24b2f7609af7d778cf8e8ce5f16b78ed03
 Expected source SHA at trigger: e833bd24b2f7609af7d778cf8e8ce5f16b78ed03
-Validation scope: app-compile
+Validation scope: app
 
-Run JVM tests: no
+Run JVM tests: yes
 Deliver APK: no
 
 Build and validate this exact immutable source commit. Verify checked-out HEAD equals Source SHA before any build step.
 Validation:
-- Re-run all task actions for :dm-app:compileDebugKotlin and :dm-app:compileDebugAndroidTestKotlin (--rerun-tasks).
-- Do not skip KSP or generated Room source processing required by these compile tasks.
-- Do not run unrelated duplicate-class diagnostics, JVM tests, APK packaging, or emulator tests in this focused integration compile.
-- Retain both compile logs and Gradle reports.
+- Run the complete :dm-app:testDebugUnitTest suite.
+- Build debug APKs for arm64-v8a and x86_64 and verify ABI outputs.
+- Compile all enabled AndroidTest validation sources.
+- Run the installed app instrumentation and compact-screen matrix on the workflow's fixed Pixel 2 API 35 emulator configuration.
+- Preserve all build/test reports and emulator evidence as workflow artifacts.
+- Do not modify the pinned source commit during the run.
