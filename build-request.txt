@@ -1,8 +1,8 @@
 DreamMemory isolated Life feature validation after source staging fix
 
 Source ref: feature/media-legacy-runtime-removal
-Source SHA: dfe5085e13d50379edc82b0520694fb5647c1815
-Expected source SHA at trigger: dfe5085e13d50379edc82b0520694fb5647c1815
+Source SHA: eaea8fe1a7e95562eba4dd9024849544c336a277
+Expected source SHA at trigger: eaea8fe1a7e95562eba4dd9024849544c336a277
 Validation scope: life-app
 
 Run JVM tests: no
