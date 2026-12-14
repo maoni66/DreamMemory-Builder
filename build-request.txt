@@ -1,8 +1,8 @@
-Life photo wall + Pomodoro integration — app-fast revalidation
+Life unified integration batch — app-fast validation
 
-Source ref: fix/life-photo-wall-test-suspend
-Source SHA: 2bbabaa59b8dbaa4cbcc1ab45d1733732563f7bf
-Expected source SHA at trigger: 2bbabaa59b8dbaa4cbcc1ab45d1733732563f7bf
+Source ref: feature/life-annual-activity-heatmap
+Source SHA: 15aae92ac67caab38a3c39e9e387e709573ff54c
+Expected source SHA at trigger: 15aae92ac67caab38a3c39e9e387e709573ff54c
 Validation scope: app-fast
 Instrumentation class: com.dreammemory.app.feature.life.LifePhotoWallValidationTest,com.dreammemory.app.feature.life.TimerPomodoroValidationTest
 Run JVM tests: yes
