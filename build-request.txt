@@ -1,8 +1,8 @@
 DreamMemory integrated app acceptance: verify unified attachment library and current integrated app
 
 Source ref: feature/life-annual-activity-heatmap
-Source SHA: e432c676c9dea0c2088783dca21deb5ee15c42e7
-Expected source SHA at trigger: e432c676c9dea0c2088783dca21deb5ee15c42e7
+Source SHA: 25f03faae64d6ab41c496117068da932b585a117
+Expected source SHA at trigger: 25f03faae64d6ab41c496117068da932b585a117
 Validation scope: app
 Instrumentation class:
 Run JVM tests: yes
