@@ -412,6 +412,32 @@ jobs:
           [[ "$arm64_abis" == "arm64-v8a " || "$arm64_abis" == "arm64-v8a" ]] || { echo "arm64 APK contains unexpected ABI libraries"; exit 1; }
           [[ "$x86_abis" == "x86_64 " || "$x86_abis" == "x86_64" ]] || { echo "x86_64 APK contains unexpected ABI libraries"; exit 1; }
 
+      - name: Verify generated Room implementation in integrated app APK and release minification setting
+        if: steps.request.outputs.needs_build == 'true' && steps.request.outputs.validation_scope != 'database' && steps.request.outputs.validation_scope != 'life-domain' && steps.request.outputs.validation_scope != 'life-feature' && steps.request.outputs.validation_scope != 'life-app' && steps.request.outputs.validation_scope != 'life-app-assemble' && steps.request.outputs.validation_scope != 'app-compile'
+        shell: bash
+        run: |
+          set -euo pipefail
+          apk="$(find dm-app/build/outputs/apk/debug -maxdepth 1 -type f -name '*arm64-v8a*.apk' -print -quit)"
+          test -s "$apk" || { echo "Integrated arm64 APK is missing"; exit 1; }
+          dexdump="$(find "$ANDROID_HOME/build-tools" -type f -name dexdump -print -quit)"
+          test -x "$dexdump" || { echo "dexdump is unavailable"; exit 1; }
+          mkdir -p "$RUNNER_TEMP/dm-integrated-apk-dex"
+          unzip -q "$apk" 'classes*.dex' -d "$RUNNER_TEMP/dm-integrated-apk-dex"
+          found=0
+          for dex in "$RUNNER_TEMP"/dm-integrated-apk-dex/classes*.dex; do
+            [ -f "$dex" ] || continue
+            if "$dexdump" -d "$dex" | grep -Fq 'Lcom/dreammemory/app/data/local/DreamMemoryDatabase_Impl;'; then
+              found=1
+              break
+            fi
+          done
+          test "$found" -eq 1 || { echo "Generated DreamMemoryDatabase_Impl is absent from the integrated app APK"; exit 1; }
+          grep -Fq 'isMinifyEnabled = false' dm-app/build.gradle.kts || {
+            echo "Release minification is not explicitly disabled"
+            exit 1
+          }
+          echo "Verified integrated APK contains DreamMemoryDatabase_Impl and release minification is disabled."
+
       - name: Set up Gradle 9.6.0 for Room 2.8.5 validation spike
         if: steps.request.outputs.needs_build == 'true' && (steps.request.outputs.validation_scope == 'full' || steps.request.outputs.validation_scope == 'database')
         uses: gradle/actions/setup-gradle@v4
@@ -827,6 +853,13 @@ jobs:
             adb shell screencap -p /sdcard/dm-emulator-final.png || true
             adb pull /sdcard/dm-emulator-final.png dm-app/build/diagnostics/emulator-final.png || true
             adb logcat -d -t 10000 > dm-app/build/diagnostics/logcat-success.txt || true
+            mkdir -p dm-app/build/diagnostics/navigation
+            for evidence in startup home life media create database-unavailable; do
+              adb pull "/data/user/0/com.dreammemory.app/cache/dm-navigation-$evidence.png" "dm-app/build/diagnostics/navigation/$evidence.png" || true
+              adb pull "/data/user/0/com.dreammemory.app/cache/dm-navigation-$evidence.xml" "dm-app/build/diagnostics/navigation/$evidence.xml" || true
+            done
+            adb shell uiautomator dump /sdcard/dm-emulator-final-hierarchy.xml >/dev/null 2>&1 || true
+            adb pull /sdcard/dm-emulator-final-hierarchy.xml dm-app/build/diagnostics/navigation/emulator-final-hierarchy.xml || true
             snapshot_emulator > dm-app/build/diagnostics/emulator-state-success.txt 2>&1 || true
             if [[ "${VALIDATION_SCOPE:-app}" == "emulator" || "${VALIDATION_SCOPE:-app}" == "full" ]]; then
               sh "$RUNNER_TEMP/short-screen-matrix.sh"
