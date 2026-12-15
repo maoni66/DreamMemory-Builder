@@ -1147,28 +1147,9 @@ jobs:
           yes | sdkmanager --licenses > /dev/null || true
           sdkmanager "build-tools;36.0.0"
 
-      # Signing material is exposed only to this step, after project build code is gone.
-      - name: Sign and verify APK
-        env:
-          DM_RELEASE_KEYSTORE_B64: ${{ secrets.DM_RELEASE_KEYSTORE_B64 }}
-          DM_RELEASE_STORE_PASSWORD: ${{ secrets.DM_RELEASE_STORE_PASSWORD }}
-          DM_RELEASE_KEY_ALIAS: ${{ secrets.DM_RELEASE_KEY_ALIAS }}
-          DM_RELEASE_KEY_PASSWORD: ${{ secrets.DM_RELEASE_KEY_PASSWORD }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          test -n "${DM_RELEASE_KEYSTORE_B64:-}" || { echo "Missing production secret DM_RELEASE_KEYSTORE_B64"; exit 1; }
-          test -n "${DM_RELEASE_KEYSTORE_B64:-}" && test -n "${DM_RELEASE_STORE_PASSWORD:-}" && test -n "${DM_RELEASE_KEY_ALIAS:-}" && test -n "${DM_RELEASE_KEY_PASSWORD:-}" || { echo "Missing production release signing secrets"; exit 1; }
-          printf '%s' "$DM_RELEASE_KEYSTORE_B64" | base64 --decode > "$RUNNER_TEMP/dreammemory-release.keystore"
-          chmod 600 "$RUNNER_TEMP/dreammemory-release.keystore"
-          apksigner="$ANDROID_HOME/build-tools/36.0.0/apksigner"
-          test -x "$apksigner" || { echo "apksigner not found"; exit 1; }
-          "$apksigner" sign --ks "$RUNNER_TEMP/dreammemory-release.keystore" --ks-key-alias "$DM_RELEASE_KEY_ALIAS" --ks-pass env:DM_RELEASE_STORE_PASSWORD --key-pass env:DM_RELEASE_KEY_PASSWORD "$RUNNER_TEMP/app-release-unsigned.apk"
-          "$apksigner" verify --verbose "$RUNNER_TEMP/app-release-unsigned.apk"
-          rm -f "$RUNNER_TEMP/dreammemory-release.keystore"
-
-      # The release token is exposed only to the final publishing step.
-      - name: Publish APK to private DreamMemory release
+      # Production signing is performed by the private source repository workflow.
+      # The private release token is limited to this handoff/publish step.
+      - name: Upload unsigned Release APK and dispatch private signing
         env:
           GH_TOKEN: ${{ secrets.PRIVATE_RELEASE_TOKEN }}
           SOURCE_SHA: ${{ needs.build.outputs.source_sha }}
@@ -1178,13 +1159,17 @@ jobs:
         run: |
           set -euo pipefail
           test -n "${GH_TOKEN:-}" || { echo "Missing repository secret PRIVATE_RELEASE_TOKEN"; exit 1; }
-          test -s "$RUNNER_TEMP/app-release-unsigned.apk" || { echo "Signed Release APK not found"; exit 1; }
-
-          # The publisher runner never executes project build scripts. It only publishes
-          # the already-built, signed APK and exact source archive.
-          tag="build-${SOURCE_SHA:0:12}-${RUN_ID}-${RUN_ATTEMPT}"
-          gh release create "$tag" "$RUNNER_TEMP/app-release-unsigned.apk" "$RUNNER_TEMP/DreamMemory-$SOURCE_SHA-source.zip" \
-            --repo maoni66/DreamMemory \
-            --target "$SOURCE_SHA" \
-            --title "DreamMemory Release build ${SOURCE_SHA:0:12} (run ${RUN_ID}.${RUN_ATTEMPT})" \
-            --notes "Automated private APK build from source commit ${SOURCE_SHA}. JVM unit tests passed; APK was password-encrypted during transfer, decrypted on an isolated runner, signed, and signature-verified. Private release for DreamMemory."
+          test -s "$RUNNER_TEMP/app-release-unsigned.apk" || { echo "Unsigned Release APK not found"; exit 1; }
+          tag="pending-sign-${SOURCE_SHA:0:12}-${RUN_ID}-${RUN_ATTEMPT}"
+          gh release create "$tag" \
+            "$RUNNER_TEMP/app-release-unsigned.apk#dreammemory-release-unsigned.apk" \
+            "$RUNNER_TEMP/DreamMemory-$SOURCE_SHA-source.zip" \
+            --repo maoni66/DreamMemory --target "$SOURCE_SHA" --prerelease \
+            --title "DreamMemory signing handoff ${SOURCE_SHA:0:12}" \
+            --notes "Temporary private handoff. Not a user-installable release until the private source workflow signs and verifies the Release APK."
+          gh api repos/maoni66/DreamMemory/dispatches \
+            -f event_type=dreammemory_release_sign \
+            -f "client_payload[source_sha]=$SOURCE_SHA" \
+            -f "client_payload[release_tag]=$tag" \
+            -f "client_payload[builder_run_id]=$RUN_ID" \
+            -f "client_payload[builder_run_attempt]=$RUN_ATTEMPT"
