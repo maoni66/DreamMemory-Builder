@@ -1,19 +1,20 @@
-DreamMemory database exception diagnostics and always-visible four-tab navigation hotfix (compile correction)
+DreamMemory root-level navigation, resilient theme and database recovery diagnostics
 
 Source ref: feature/life-annual-activity-heatmap
-Source SHA: f4bde10f431c34c61cd7a9f60b81b570ab363848
-Expected source SHA at trigger: f4bde10f431c34c61cd7a9f60b81b570ab363848
+Source SHA: e5022e6e97531733e74d456686cad23d2d7beff7
+Expected source SHA at trigger: e5022e6e97531733e74d456686cad23d2d7beff7
 Validation scope: app
 Run JVM tests: yes
 Deliver APK: yes
 
 Build and validate this exact immutable source commit. Do not alter the source checkout during the run.
 Validation:
-- Compile integrated Android app and all instrumentation sources.
-- Build debug APKs for arm64-v8a and x86_64; verify package metadata and ABI outputs.
-- Run the complete instrumentation suite on the fixed API 35 Pixel 2 emulator.
-- Specifically verify the floating four-tab capsule is displayed, all four tabs are clickable and expose selected state, and the capsule remains visible in the database-unavailable startup state.
-- Verify the database exception card displays the synchronous fully-qualified exception class, message, cause and stack trace rather than a loading placeholder.
-- Verify generated Room database implementation is present in the packaged APK and that release minification remains disabled (R8 is not active for this build).
-- Capture screenshots and UI hierarchy for the startup screen and each of the four tab selections; upload the APK, test reports, screenshots, logs and exact Source SHA.
-- APK delivery enabled. Do not equate Activity launch or JVM test success with UI acceptance.
+- Compile integrated Android app and active instrumentation sources; run the full configured JVM and instrumentation suites.
+- Build arm64-v8a and x86_64 debug APKs and verify package metadata and ABI outputs.
+- Verify the floating four-tab capsule is a root overlay outside DreamMemoryAppTheme/Scaffold, remains visible while the database is locked/unavailable, and all four destinations are clickable and expose selected semantics.
+- Verify database exception class, message, cause and stack trace remain visible both for normal startup failure and failed restore/recovery lock states.
+- Verify database-backed wallpaper Flow failures fall back to the default background without cancelling the root composition.
+- Verify immersive screens can hide the capsule only after repositories are ready; database failure must force it visible.
+- Verify Room generated implementation is present in the packaged app APK and release minification remains disabled.
+- Capture screenshots and UI hierarchy for startup and the four tab selections; upload APK, test reports, screenshots, logs and exact Source SHA.
+- APK delivery enabled. Do not equate JVM test success or Activity launch with UI acceptance.
