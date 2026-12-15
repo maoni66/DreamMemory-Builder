@@ -1,8 +1,8 @@
-DreamMemory integrated validation: shared HTML primitives and Creative inspiration references
+DreamMemory integrated validation: HTML Paper surfaces and Creative inspiration capture
 
 Source ref: feature/life-annual-activity-heatmap
-Source SHA: e1c49e0825104793e8f04008f99007b63fc65ce1
-Expected source SHA at trigger: e1c49e0825104793e8f04008f99007b63fc65ce1
+Source SHA: dfd55abfe71db052b36ec296e378eced9f5165c0
+Expected source SHA at trigger: dfd55abfe71db052b36ec296e378eced9f5165c0
 Validation scope: app-fast
 Instrumentation class:
 Run JVM tests: yes
@@ -14,6 +14,6 @@ Validation:
 - Build debug APKs for arm64-v8a and x86_64 and verify ABI outputs.
 - Compile all enabled AndroidTest validation sources.
 - Preserve build/test reports, APK and exact source archive as workflow artifacts.
-- Verify theme.css is packaged in the APK assets.
-- Include the Creative inspiration-reference lifecycle instrumentation test in the compiled validation source set.
+- Verify theme.css is packaged in APK assets.
+- Compile the Creative inspiration-reference lifecycle test and Paper screen UI validation.
 - Do not modify the pinned source commit during the run.
