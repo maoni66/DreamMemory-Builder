@@ -1,8 +1,8 @@
-DreamMemory canonical main build after four-module product baseline alignment
+DreamMemory navigation visibility and real-database acceptance correction
 
 Source ref: main
-Source SHA: 311c2f2dca5e24d00646efd29e3a851b7e0df8db
-Expected source SHA at trigger: 311c2f2dca5e24d00646efd29e3a851b7e0df8db
+Source SHA: 78210ab3fa772c9ab9c79f621336230619c373f6
+Expected source SHA at trigger: 78210ab3fa772c9ab9c79f621336230619c373f6
 Validation scope: app
 Run JVM tests: yes
 Deliver APK: yes
