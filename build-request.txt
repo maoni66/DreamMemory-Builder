@@ -1,10 +1,10 @@
-DreamMemory integrated app acceptance: verify unified attachment library and current integrated app
+DreamMemory final integrated APK sprint: four-tab navigation and persistence smoke acceptance
 
 Source ref: feature/life-annual-activity-heatmap
-Source SHA: 25f03faae64d6ab41c496117068da932b585a117
-Expected source SHA at trigger: 25f03faae64d6ab41c496117068da932b585a117
+Source SHA: bcc2818d38fe0a261e4d011c8bd7af31ac7eb722
+Expected source SHA at trigger: bcc2818d38fe0a261e4d011c8bd7af31ac7eb722
 Validation scope: app
-Instrumentation class:
+Instrumentation class: com.dreammemory.app.MainActivityTest#bottomNavigationMatchesTheFourConfirmedTopLevelDestinations,com.dreammemory.app.validation.DreamMemoryAppSmokeTest
 Run JVM tests: yes
 Deliver APK: yes
 
