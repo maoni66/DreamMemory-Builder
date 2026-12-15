@@ -1,20 +1,20 @@
-DreamMemory root-level navigation, resilient theme and database recovery diagnostics
+DreamMemory root-level navigation, database-failure resilience and expanded acceptance coverage
 
 Source ref: feature/life-annual-activity-heatmap
-Source SHA: e5022e6e97531733e74d456686cad23d2d7beff7
-Expected source SHA at trigger: e5022e6e97531733e74d456686cad23d2d7beff7
+Source SHA: 6a6762c2dbf7c31eb57f3bdf457f2821810e3e6d
+Expected source SHA at trigger: 6a6762c2dbf7c31eb57f3bdf457f2821810e3e6d
 Validation scope: app
 Run JVM tests: yes
 Deliver APK: yes
 
 Build and validate this exact immutable source commit. Do not alter the source checkout during the run.
 Validation:
-- Compile integrated Android app and active instrumentation sources; run the full configured JVM and instrumentation suites.
-- Build arm64-v8a and x86_64 debug APKs and verify package metadata and ABI outputs.
-- Verify the floating four-tab capsule is a root overlay outside DreamMemoryAppTheme/Scaffold, remains visible while the database is locked/unavailable, and all four destinations are clickable and expose selected semantics.
-- Verify database exception class, message, cause and stack trace remain visible both for normal startup failure and failed restore/recovery lock states.
-- Verify database-backed wallpaper Flow failures fall back to the default background without cancelling the root composition.
-- Verify immersive screens can hide the capsule only after repositories are ready; database failure must force it visible.
-- Verify Room generated implementation is present in the packaged app APK and release minification remains disabled.
-- Capture screenshots and UI hierarchy for startup and the four tab selections; upload APK, test reports, screenshots, logs and exact Source SHA.
+- Compile the integrated Android app and active instrumentation source set; run all configured JVM and instrumentation tests, including the newly activated database reopen, inbox persistence, asset integrity, SQLite validation, backup credential sanitization, backup asset validation and restore crash-recovery tests.
+- Build arm64-v8a and x86_64 debug APKs; verify package metadata and ABI outputs.
+- Verify the floating four-tab capsule is a root overlay outside DreamMemoryAppTheme and Scaffold, remains visible while the database is locked/unavailable, and all four destinations are clickable and expose selected semantics.
+- Verify exception class, message, cause and stack trace remain visible in startup and restore/recovery failure states.
+- Verify database-backed wallpaper Flow failures fall back to the default background without cancelling root composition.
+- Verify immersive/IME states can hide the capsule only when database repositories are healthy; database failure must force it visible.
+- Verify the integrated app APK contains generated DreamMemoryDatabase_Impl and release minification remains disabled.
+- Capture PNG screenshots and UI hierarchy XML for startup, all four tab selections and database-unavailable state; upload APK, test reports, screenshots, logs and exact Source SHA.
 - APK delivery enabled. Do not equate JVM test success or Activity launch with UI acceptance.
