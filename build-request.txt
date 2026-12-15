@@ -1,15 +1,15 @@
 DreamMemory full application integration validation and APK delivery
 
 Source ref: feature/life-annual-activity-heatmap
-Source SHA: 5c7108e77b8094c990a024ef3d54c785ab38c413
-Expected source SHA at trigger: 5c7108e77b8094c990a024ef3d54c785ab38c413
+Source SHA: ee2ea0b4672eb00f6e47ebe8bd0755d4add6b46c
+Expected source SHA at trigger: ee2ea0b4672eb00f6e47ebe8bd0755d4add6b46c
 Validation scope: app
 Instrumentation class: com.dreammemory.app.feature.inbox.HomeFavoriteShelfTest,com.dreammemory.app.feature.life.LifePhotoWallValidationTest,com.dreammemory.app.feature.life.TimerPomodoroValidationTest,com.dreammemory.app.feature.life.CycleTrackerValidationTest,com.dreammemory.app.feature.my.ThemeAssetLibraryValidationTest,com.dreammemory.app.feature.media.MediaLibraryOnlyValidationTest
 Run JVM tests: yes
 Deliver APK: yes
 
 Build and validate this exact immutable source commit.
-Retry note: Removed stale unit-test calls to the retired extractSharedHttpUrl helper. Current share handling preserves EXTRA_HTML_TEXT for inbox parsing; plain-text URL recognition is covered by TextLinkParserTest. Validate exact pinned source.
+Retry note: Fix JUnit void return contract in LifePhotoWallValidationTest and extend media editor category node wait. Add bounded offline article extraction persisted in inbox parse snapshots; verify parser sanitization and Room schema.
 Validation:
 - Run the complete :dm-app:testDebugUnitTest suite incrementally.
 - Build debug APKs for arm64-v8a and x86_64 and verify ABI outputs.
