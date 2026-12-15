@@ -1,8 +1,8 @@
-DreamMemory integrated app acceptance: ordered module back navigation and current product baseline
+DreamMemory integrated app acceptance: compact media editor and ordered back navigation
 
 Source ref: feature/life-annual-activity-heatmap
-Source SHA: 889e475a269fc1c668f69404ac124e8dafdd60e5
-Expected source SHA at trigger: 889e475a269fc1c668f69404ac124e8dafdd60e5
+Source SHA: 2a62b455b60162467894d9a2255af1fae9711e0b
+Expected source SHA at trigger: 2a62b455b60162467894d9a2255af1fae9711e0b
 Validation scope: app
 Instrumentation class:
 Run JVM tests: yes
