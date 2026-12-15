@@ -1,8 +1,8 @@
-DreamMemory root navigation and database recovery diagnostics — compile and emulator acceptance
+DreamMemory database startup and backup validation — compile and emulator acceptance
 
 Source ref: feature/life-annual-activity-heatmap
-Source SHA: 70f95d1d1ba974e6cba2e386ec26293e3fdb8f11
-Expected source SHA at trigger: 70f95d1d1ba974e6cba2e386ec26293e3fdb8f11
+Source SHA: e2efffbcbe3881b49292e278ea5cd9f7126d6a37
+Expected source SHA at trigger: e2efffbcbe3881b49292e278ea5cd9f7126d6a37
 Validation scope: app
 Run JVM tests: yes
 Deliver APK: yes
