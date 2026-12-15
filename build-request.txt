@@ -1,8 +1,8 @@
 DreamMemory complete application integration validation
 
 Source ref: feature/life-annual-activity-heatmap
-Source SHA: d2daa5d6b10a62092191242d6207285c44210bda
-Expected source SHA at trigger: d2daa5d6b10a62092191242d6207285c44210bda
+Source SHA: 0d7c3d8f58ce4d838d45f36bbe556b2fddaf0308
+Expected source SHA at trigger: 0d7c3d8f58ce4d838d45f36bbe556b2fddaf0308
 Validation scope: app-fast
 Instrumentation class:
 Run JVM tests: yes
