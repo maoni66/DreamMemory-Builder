@@ -1,8 +1,8 @@
-DreamMemory integrated app acceptance: validate current Life navigation and photo wall tests
+DreamMemory integrated app acceptance: verify latest nested navigation and current integrated app
 
 Source ref: feature/life-annual-activity-heatmap
-Source SHA: 706f31257d71288f0fd60a039e73bcb15f690ad4
-Expected source SHA at trigger: 706f31257d71288f0fd60a039e73bcb15f690ad4
+Source SHA: a8948f8908533f5ea40ca72fff15cc24ccc00370
+Expected source SHA at trigger: a8948f8908533f5ea40ca72fff15cc24ccc00370
 Validation scope: app
 Instrumentation class:
 Run JVM tests: yes
@@ -18,4 +18,5 @@ Validation:
 - Verify packaged theme.css and Paper HTML content renderer.
 - Exercise existing Inbox/Creative inspiration attachment lifecycle and Paper CRUD/navigation/export tests.
 - Exercise backup archive validation, attachment SHA-256/database integrity, credential redaction and restore crash recovery tests.
+- Verify Life notebook calendar back navigation returns to record list.
 - Do not mark device acceptance complete if emulator tests do not execute.
