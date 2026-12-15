@@ -1,16 +1,19 @@
-DreamMemory final integrated APK sprint: four-tab navigation and persistence smoke acceptance
+DreamMemory database exception diagnostics and always-visible four-tab navigation hotfix
 
 Source ref: feature/life-annual-activity-heatmap
-Source SHA: eaa4cc3640908665eee7f88c3cdd98c6fedd2608
-Expected source SHA at trigger: eaa4cc3640908665eee7f88c3cdd98c6fedd2608
+Source SHA: ffae801a0097899506f189c5aeb1c4bb76be3d51
+Expected source SHA at trigger: ffae801a0097899506f189c5aeb1c4bb76be3d51
 Validation scope: app
 Run JVM tests: yes
 Deliver APK: yes
 
-Build and validate this exact immutable source commit. Keep the source checkout pinned; do not alter it during the run.
+Build and validate this exact immutable source commit. Do not alter the source checkout during the run.
 Validation:
-- Run JVM unit tests and compile the complete integrated AndroidTest APK.
-- Build debug APKs for arm64-v8a and x86_64 and verify ABI outputs.
-- On the fixed API 35 Pixel 2 emulator, run the complete integrated instrumentation suite, including the four-tab, media, Inbox, Life, theme and app persistence acceptance paths.
-- Preserve the exact source archive, APK, JVM reports, instrumentation reports, emulator diagnostics and Source SHA.
-- Keep APK delivery enabled; do not treat CI compilation as device acceptance.
+- Compile integrated Android app and all instrumentation sources.
+- Build debug APKs for arm64-v8a and x86_64; verify package metadata and ABI outputs.
+- Run the complete instrumentation suite on the fixed API 35 Pixel 2 emulator.
+- Specifically verify the floating four-tab capsule is displayed, all four tabs are clickable and expose selected state, and the capsule remains visible in the database-unavailable startup state.
+- Verify the database exception card displays the synchronous fully-qualified exception class, message, cause and stack trace rather than a loading placeholder.
+- Verify generated Room database implementation is present in the packaged APK and that release minification remains disabled (R8 is not active for this build).
+- Capture screenshots and UI hierarchy for the startup screen and each of the four tab selections; upload the APK, test reports, screenshots, logs and exact Source SHA.
+- APK delivery enabled. Do not equate Activity launch or JVM test success with UI acceptance.
