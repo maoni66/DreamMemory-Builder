@@ -1,8 +1,8 @@
-DreamMemory read-only SQLite preflight and persistence regression validation
+DreamMemory corrected read-only SQLite preflight and persistence regression validation
 
 Source ref: feature/life-annual-activity-heatmap
-Source SHA: 377219367c27e6a1ea528866eefb65a7f44fe1e3
-Expected source SHA at trigger: 377219367c27e6a1ea528866eefb65a7f44fe1e3
+Source SHA: a1d74c72ad48eb6584099ff811fc699c4483805b
+Expected source SHA at trigger: a1d74c72ad48eb6584099ff811fc699c4483805b
 Validation scope: app
 Run JVM tests: yes
 Deliver APK: yes
