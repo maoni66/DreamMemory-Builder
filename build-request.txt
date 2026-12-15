@@ -1,8 +1,8 @@
 DreamMemory integrated app acceptance: theme CSS, Paper material previews, attachment relations, backup and app flows
 
 Source ref: feature/life-annual-activity-heatmap
-Source SHA: ea8934df76c181906dbd97ded56749040700aa3b
-Expected source SHA at trigger: ea8934df76c181906dbd97ded56749040700aa3b
+Source SHA: 93784109d32c2770f6974ef8165abbceaa4120aa
+Expected source SHA at trigger: 93784109d32c2770f6974ef8165abbceaa4120aa
 Validation scope: app
 Instrumentation class:
 Run JVM tests: yes
