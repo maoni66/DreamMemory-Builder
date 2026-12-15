@@ -856,7 +856,6 @@ jobs:
             mkdir -p dm-app/build/diagnostics/navigation
             for evidence in startup home life media create database-unavailable; do
               adb pull "/data/user/0/com.dreammemory.app/cache/dm-navigation-$evidence.png" "dm-app/build/diagnostics/navigation/$evidence.png" || true
-              adb pull "/data/user/0/com.dreammemory.app/cache/dm-navigation-$evidence.xml" "dm-app/build/diagnostics/navigation/$evidence.xml" || true
             done
             adb shell uiautomator dump /sdcard/dm-emulator-final-hierarchy.xml >/dev/null 2>&1 || true
             adb pull /sdcard/dm-emulator-final-hierarchy.xml dm-app/build/diagnostics/navigation/emulator-final-hierarchy.xml || true
