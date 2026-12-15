@@ -4,7 +4,6 @@ Source ref: feature/life-annual-activity-heatmap
 Source SHA: bcc2818d38fe0a261e4d011c8bd7af31ac7eb722
 Expected source SHA at trigger: bcc2818d38fe0a261e4d011c8bd7af31ac7eb722
 Validation scope: app
-Instrumentation class: com.dreammemory.app.MainActivityTest#bottomNavigationMatchesTheFourConfirmedTopLevelDestinations,com.dreammemory.app.MainActivityTest#selectingEachDestinationUpdatesTheVisiblePage,com.dreammemory.app.MainActivityTest#mediaLibraryIsReachableAndManualRecordPersistsAcrossTopLevelNavigation,com.dreammemory.app.MainActivityTest#homeInboxSavesAndDisplaysRawText,com.dreammemory.app.MainActivityTest#lifeStartsEmptyAndCanCreateFolderNotebookAndPersistentEntry,com.dreammemory.app.feature.my.ThemeAssetLibraryValidationTest#themeLibraryExposesSharedNoshCutoutAction,com.dreammemory.app.validation.DreamMemoryAppSmokeTest
 Run JVM tests: yes
 Deliver APK: yes
 
