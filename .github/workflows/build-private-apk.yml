@@ -365,7 +365,7 @@ jobs:
 
       # Legacy migration tests were removed with the clean schema baseline.
       # Keep APK delivery independent from slow/unreliable emulator startup.
-      - name: Build release APK
+      - name: Build internal Debug validation APK (not delivered)
         if: steps.request.outputs.needs_build == 'true' && steps.request.outputs.validation_scope != 'database' && steps.request.outputs.validation_scope != 'life-domain' && steps.request.outputs.validation_scope != 'life-feature' && steps.request.outputs.validation_scope != 'life-app' && steps.request.outputs.validation_scope != 'app-compile'
         timeout-minutes: 60
         shell: bash
@@ -963,8 +963,8 @@ jobs:
         run: |
           set -euo pipefail
           test -n "${ARTIFACT_PASSWORD:-}" || { echo "Missing repository secret DREAMMEMORY_ARTIFACT_PASSWORD"; exit 1; }
-          apk="$(find dm-app/build/outputs/apk/debug -maxdepth 1 -type f -name '*arm64-v8a*.apk' -print -quit)"
-          test -n "$apk" && test -s "$apk" || { echo "New :dm-app release APK not found"; exit 1; }
+          apk="$(find dm-app/build/outputs/apk/release -maxdepth 1 -type f -name '*arm64-v8a*.apk' -print -quit)"
+          test -n "$apk" && test -s "$apk" || { echo "New :dm-app Release APK not found"; exit 1; }
           mkdir -p "$RUNNER_TEMP/dreammemory-transfer"
           source_zip="$RUNNER_TEMP/DreamMemory-$SOURCE_SHA-source.zip"
           test -s "$source_zip" || { echo "Exact source ZIP is missing"; exit 1; }
