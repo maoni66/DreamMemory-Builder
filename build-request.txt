@@ -1,15 +1,15 @@
 DreamMemory full application integration validation and APK delivery
 
 Source ref: feature/life-annual-activity-heatmap
-Source SHA: 74f470499b081b6a1eabeaf4e5c5311309d77c0b
-Expected source SHA at trigger: 74f470499b081b6a1eabeaf4e5c5311309d77c0b
+Source SHA: 097405ccc00bd8b785acc467cf8496287abb53ce
+Expected source SHA at trigger: 097405ccc00bd8b785acc467cf8496287abb53ce
 Validation scope: app
 Instrumentation class: com.dreammemory.app.feature.inbox.HomeFavoriteShelfTest,com.dreammemory.app.feature.life.LifePhotoWallValidationTest,com.dreammemory.app.feature.life.TimerPomodoroValidationTest,com.dreammemory.app.feature.life.CycleTrackerValidationTest,com.dreammemory.app.feature.my.ThemeAssetLibraryValidationTest,com.dreammemory.app.feature.media.MediaLibraryOnlyValidationTest
 Run JVM tests: yes
 Deliver APK: yes
 
 Build and validate this exact immutable source commit.
-Retry note: replace unsupported assertCountEquals calls with the already-used fetchSemanticsNodes().isNotEmpty() checks. Verify checked-out HEAD equals Source SHA before any build step.
+Retry note: fix Compose tests by allowing only one setContent call per test and closing Room databases after Compose rule teardown; assert media subtype nodes by semantics presence rather than viewport visibility. Keep exact source SHA pinned.
 Validation:
 - Run the complete :dm-app:testDebugUnitTest suite incrementally.
 - Build debug APKs for arm64-v8a and x86_64 and verify ABI outputs.
