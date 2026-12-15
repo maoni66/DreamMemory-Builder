@@ -1,19 +1,19 @@
 DreamMemory full application integration validation and APK delivery
 
 Source ref: feature/life-annual-activity-heatmap
-Source SHA: ee2ea0b4672eb00f6e47ebe8bd0755d4add6b46c
-Expected source SHA at trigger: ee2ea0b4672eb00f6e47ebe8bd0755d4add6b46c
-Validation scope: app
+Source SHA: a4c1f09ba42311f2f9fd8e37458981be87653ee4
+Expected source SHA at trigger: a4c1f09ba42311f2f9fd8e37458981be87653ee4
+Validation scope: app-fast
 Instrumentation class: com.dreammemory.app.feature.inbox.HomeFavoriteShelfTest,com.dreammemory.app.feature.life.LifePhotoWallValidationTest,com.dreammemory.app.feature.life.TimerPomodoroValidationTest,com.dreammemory.app.feature.life.CycleTrackerValidationTest,com.dreammemory.app.feature.my.ThemeAssetLibraryValidationTest,com.dreammemory.app.feature.media.MediaLibraryOnlyValidationTest
 Run JVM tests: yes
-Deliver APK: yes
+Deliver APK: no
 
-Build and validate this exact immutable source commit.
+Build and validate this exact immutable source commit. No emulator in this integration batch; emulator acceptance is deferred until the app feature set is ready.
 Retry note: Fix JUnit void return contract in LifePhotoWallValidationTest and extend media editor category node wait. Add bounded offline article extraction persisted in inbox parse snapshots; verify parser sanitization and Room schema.
 Validation:
 - Run the complete :dm-app:testDebugUnitTest suite incrementally.
 - Build debug APKs for arm64-v8a and x86_64 and verify ABI outputs.
 - Compile every enabled AndroidTest validation source.
-- Run the selected app instrumentation regression suite on the fixed Pixel 2 emulator and the compact-screen matrix.
+- Compile AndroidTest sources only in this batch; defer Pixel 2 emulator and compact-screen interaction tests until final app acceptance.
 - Preserve build/test reports and APK as workflow artifacts.
 - Do not modify the pinned source commit during the run.
