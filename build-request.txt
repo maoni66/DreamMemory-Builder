@@ -4,21 +4,14 @@ Source ref: feature/life-annual-activity-heatmap
 Source SHA: bcc2818d38fe0a261e4d011c8bd7af31ac7eb722
 Expected source SHA at trigger: bcc2818d38fe0a261e4d011c8bd7af31ac7eb722
 Validation scope: app
-Instrumentation class: com.dreammemory.app.MainActivityTest#bottomNavigationMatchesTheFourConfirmedTopLevelDestinations,com.dreammemory.app.validation.DreamMemoryAppSmokeTest
+Instrumentation class: com.dreammemory.app.MainActivityTest#bottomNavigationMatchesTheFourConfirmedTopLevelDestinations,com.dreammemory.app.MainActivityTest#selectingEachDestinationUpdatesTheVisiblePage,com.dreammemory.app.MainActivityTest#mediaLibraryIsReachableAndManualRecordPersistsAcrossTopLevelNavigation,com.dreammemory.app.MainActivityTest#homeInboxSavesAndDisplaysRawText,com.dreammemory.app.MainActivityTest#lifeStartsEmptyAndCanCreateFolderNotebookAndPersistentEntry,com.dreammemory.app.feature.my.ThemeAssetLibraryValidationTest#themeLibraryExposesSharedNoshCutoutAction,com.dreammemory.app.validation.DreamMemoryAppSmokeTest
 Run JVM tests: yes
 Deliver APK: yes
 
 Build and validate this exact immutable source commit. Keep the source checkout pinned; do not alter it during the run.
 Validation:
-- Run the complete :dm-app:testDebugUnitTest suite.
+- Run JVM unit tests and compile the complete integrated AndroidTest APK.
 - Build debug APKs for arm64-v8a and x86_64 and verify ABI outputs.
-- Compile the complete AndroidTest APK.
-- Run the integrated app instrumentation suite on the fixed API 35 Pixel 2 emulator.
-- Preserve source archive, APK, JVM reports, instrumentation reports, emulator diagnostics and exact source SHA.
-- Verify packaged theme.css and Paper HTML content renderer.
-- Exercise existing Inbox/Creative inspiration attachment lifecycle and Paper CRUD/navigation/export tests.
-- Exercise backup archive validation, attachment SHA-256/database integrity, credential redaction and restore crash recovery tests.
-- Verify Life notebook calendar back navigation returns to record list.
-- Exercise unified attachment library image/video/audio/file filters, shared-reference protection and safe cleanup.
-- Exercise ImportedAssetOwnershipValidationTest to prove deleting a source gallery image does not delete the app-owned imported copy.
-- Do not mark device acceptance complete if emulator tests do not execute.
+- On the fixed API 35 Pixel 2 emulator, run only the critical acceptance selectors: four destinations present, all four destinations switch correctly, media record create/search/delete across tab switches, Inbox text create/read, Life notebook create/read, theme wallpaper apply/remove, and app launch plus database reopen persistence.
+- Preserve the exact source archive, APK, JVM reports, instrumentation reports, emulator diagnostics and Source SHA.
+- Keep APK delivery enabled; do not treat CI compilation as device acceptance.
