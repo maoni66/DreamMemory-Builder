@@ -1,8 +1,8 @@
 DreamMemory final integrated APK sprint: four-tab navigation and persistence smoke acceptance
 
 Source ref: feature/life-annual-activity-heatmap
-Source SHA: b798f75433b6254ba71d732e251c8370c941ff9d
-Expected source SHA at trigger: b798f75433b6254ba71d732e251c8370c941ff9d
+Source SHA: 99d15c6711afbebfb3c5f0ebcb564f8f4efa8da0
+Expected source SHA at trigger: 99d15c6711afbebfb3c5f0ebcb564f8f4efa8da0
 Validation scope: app
 Run JVM tests: yes
 Deliver APK: yes
