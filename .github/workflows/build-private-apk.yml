@@ -1022,7 +1022,7 @@ jobs:
           # Android Gradle names APKs after the module (dm-app-release-unsigned.apk), not necessarily app-release-unsigned.apk.
           apk_path="$(find "$RUNNER_TEMP/package" -type f -name '*.apk' -print -quit)"
           source_zip="$(find "$RUNNER_TEMP/package" -type f -name "DreamMemory-$SOURCE_SHA-source.zip" -print -quit)"
-          test -n "$apk_path" && test -s "$apk_path" || { echo "APK missing from encrypted package"; exit 1; }
+          test -n "$apk_path" && test -s "$apk_path" || { echo "Release APK missing from encrypted package"; exit 1; }
           test -n "$source_zip" && test -s "$source_zip" || { echo "Source ZIP missing from encrypted package"; exit 1; }
           apksigner="$ANDROID_HOME/build-tools/36.0.0/apksigner"
           if [ ! -x "$apksigner" ]; then
@@ -1058,7 +1058,7 @@ jobs:
           gh release create "$tag" "$apk" "$source_zip" \
             --repo maoni66/DreamMemory \
             --target "$SOURCE_SHA" \
-            --title "DreamMemory private test APK ${SOURCE_SHA:0:12}" \
+            --title "DreamMemory Release APK ${SOURCE_SHA:0:12}" \
             --notes "Release build from exact source commit $SOURCE_SHA. Release variant was assembled separately, signed with the dedicated production release keystore, and signature-verified on the isolated delivery runner. No source branch or main-branch writes were performed by this delivery job."
   
   verify-main-apk:
@@ -1078,7 +1078,7 @@ jobs:
       - name: Set up Android SDK tools
         uses: android-actions/setup-android@v4
 
-      - name: Decrypt package and verify APK without publishing
+      - name: Decrypt and verify production-signed Release APK without publishing
         env:
           ARTIFACT_PASSWORD: ${{ secrets.DREAMMEMORY_ARTIFACT_PASSWORD }}
           SOURCE_SHA: ${{ needs.build.outputs.source_sha }}
@@ -1157,14 +1157,14 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test -n "${DM_RELEASE_KEYSTORE_B64:-}" || { echo "Missing repository secret DREAMMEMORY_KEYSTORE_B64"; exit 1; }
+          test -n "${DM_RELEASE_KEYSTORE_B64:-}" || { echo "Missing production secret DM_RELEASE_KEYSTORE_B64"; exit 1; }
           test -n "${DM_RELEASE_KEYSTORE_B64:-}" && test -n "${DM_RELEASE_STORE_PASSWORD:-}" && test -n "${DM_RELEASE_KEY_ALIAS:-}" && test -n "${DM_RELEASE_KEY_PASSWORD:-}" || { echo "Missing production release signing secrets"; exit 1; }
           printf '%s' "$DM_RELEASE_KEYSTORE_B64" | base64 --decode > "$RUNNER_TEMP/dreammemory-release.keystore"
           chmod 600 "$RUNNER_TEMP/dreammemory-release.keystore"
           apksigner="$ANDROID_HOME/build-tools/36.0.0/apksigner"
           test -x "$apksigner" || { echo "apksigner not found"; exit 1; }
-          "$apksigner" sign --ks "$RUNNER_TEMP/dreammemory-release.keystore" --ks-key-alias "$DM_RELEASE_KEY_ALIAS" --ks-pass env:DM_RELEASE_STORE_PASSWORD --key-pass env:DM_RELEASE_KEY_PASSWORD "$RUNNER_TEMP/app-debug.apk"
-          "$apksigner" verify --verbose "$RUNNER_TEMP/app-debug.apk"
+          "$apksigner" sign --ks "$RUNNER_TEMP/dreammemory-release.keystore" --ks-key-alias "$DM_RELEASE_KEY_ALIAS" --ks-pass env:DM_RELEASE_STORE_PASSWORD --key-pass env:DM_RELEASE_KEY_PASSWORD "$RUNNER_TEMP/app-release-unsigned.apk"
+          "$apksigner" verify --verbose "$RUNNER_TEMP/app-release-unsigned.apk"
           rm -f "$RUNNER_TEMP/dreammemory-release.keystore"
 
       # The release token is exposed only to the final publishing step.
@@ -1186,5 +1186,5 @@ jobs:
           gh release create "$tag" "$RUNNER_TEMP/app-release-unsigned.apk" "$RUNNER_TEMP/DreamMemory-$SOURCE_SHA-source.zip" \
             --repo maoni66/DreamMemory \
             --target "$SOURCE_SHA" \
-            --title "DreamMemory build ${SOURCE_SHA:0:12} (run ${RUN_ID}.${RUN_ATTEMPT})" \
+            --title "DreamMemory Release build ${SOURCE_SHA:0:12} (run ${RUN_ID}.${RUN_ATTEMPT})" \
             --notes "Automated private APK build from source commit ${SOURCE_SHA}. JVM unit tests passed; APK was password-encrypted during transfer, decrypted on an isolated runner, signed, and signature-verified. Private release for DreamMemory."
