@@ -1,8 +1,8 @@
 DreamMemory integrated app acceptance: verify unified attachment library and current integrated app
 
 Source ref: feature/life-annual-activity-heatmap
-Source SHA: 7b5c349ee483c90c45118ae5ded5048542afd206
-Expected source SHA at trigger: 7b5c349ee483c90c45118ae5ded5048542afd206
+Source SHA: e432c676c9dea0c2088783dca21deb5ee15c42e7
+Expected source SHA at trigger: e432c676c9dea0c2088783dca21deb5ee15c42e7
 Validation scope: app
 Instrumentation class:
 Run JVM tests: yes
@@ -20,4 +20,5 @@ Validation:
 - Exercise backup archive validation, attachment SHA-256/database integrity, credential redaction and restore crash recovery tests.
 - Verify Life notebook calendar back navigation returns to record list.
 - Exercise unified attachment library image/video/audio/file filters, shared-reference protection and safe cleanup.
+- Exercise ImportedAssetOwnershipValidationTest to prove deleting a source gallery image does not delete the app-owned imported copy.
 - Do not mark device acceptance complete if emulator tests do not execute.
