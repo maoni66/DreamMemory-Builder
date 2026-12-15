@@ -1,14 +1,14 @@
-DreamMemory full application integration build for complete-product acceptance
+DreamMemory complete application integration validation
 
 Source ref: feature/life-annual-activity-heatmap
-Source SHA: 10684de4987fbc979e90ad31a782cfae01d62a83
-Expected source SHA at trigger: 10684de4987fbc979e90ad31a782cfae01d62a83
+Source SHA: 3f8177c411f50c4c685a26dc6ca81ec214a8cae1
+Expected source SHA at trigger: 3f8177c411f50c4c685a26dc6ca81ec214a8cae1
 Validation scope: app-fast
 Instrumentation class:
 Run JVM tests: yes
 Deliver APK: yes
 
-Build and validate this exact immutable source commit. No emulator in this integration batch; final emulator acceptance is performed after remaining product implementation is complete.
+Build and validate this exact immutable source commit. No emulator in this integration batch; final emulator acceptance is reserved for the completed feature set.
 Validation:
 - Run the complete :dm-app:testDebugUnitTest suite.
 - Build debug APKs for arm64-v8a and x86_64 and verify ABI outputs.
