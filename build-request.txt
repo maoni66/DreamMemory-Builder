@@ -1,10 +1,10 @@
 DreamMemory clean-install runtime acceptance after fixing Compose/Room test teardown
 
 Source ref: main
-Source SHA: 2268851ec07f588bf1044129193992b429e1412f
-Expected source SHA at trigger: 2268851ec07f588bf1044129193992b429e1412f
+Source SHA: bb39aca4f7d0e4856d47b82c8563d0894b743eec
+Expected source SHA at trigger: bb39aca4f7d0e4856d47b82c8563d0894b743eec
 Validation scope: app
 Run JVM tests: yes
 Deliver APK: yes
 
-Build this exact immutable source commit. Run JVM tests, compile app and instrumentation tests, build arm64-v8a and x86_64 debug APKs, then run the full active instrumentation suite on API 35 Pixel 2. Verify file-backed fresh-install Room schema creation, all DAO initialization, SQLite integrity_check and foreign_key_check, close/reopen persistence, corrupt database rejection without fallback creation, restored database integrity validation before publishing, Inbox persistence with canonical status, four-tab navigation, database-unavailable fallback, and backup/attachment tests. Verify distinct Android share targets: generic captures route to the global inbox, explicit URL-notebook target saves directly to a selected URL notebook, and Media-target shares create or match a Media work. All targets must use shared attachment ingestion, URI permission handling, deduplication, and safe persistence; test text/plain and supported attachment MIME types. Verify DreamMemoryDatabase_Impl exists in the integrated APK and release minification is disabled. Capture test reports, screenshots, logs, and SHA256. APK delivery enabled; do not equate compile success with UI acceptance.
+Build this exact immutable source commit. Run JVM tests, compile app and instrumentation tests, build arm64-v8a and x86_64 debug APKs, then run the full active instrumentation suite on API 35 Pixel 2. Verify file-backed fresh-install Room schema creation, all DAO initialization, SQLite integrity_check and foreign_key_check, close/reopen persistence, corrupt database rejection without fallback creation, restored database integrity validation before publishing, Inbox persistence with canonical status, four-tab navigation, database-unavailable fallback, and backup/attachment tests. Verify distinct Android share targets: generic captures route to the global inbox, explicit URL-notebook target saves directly to a selected URL notebook, and Media-target shares create or match a Media work. All targets must use shared attachment ingestion, URI permission handling, deduplication, and safe persistence. Verify DreamMemoryDatabase_Impl exists in the integrated APK and release minification is disabled. Capture test reports, screenshots, logs, and SHA256. APK delivery enabled; do not equate compile success with UI acceptance.
