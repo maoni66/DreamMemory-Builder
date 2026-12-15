@@ -1,10 +1,10 @@
-DreamMemory database startup and backup validation — compile and emulator acceptance
+DreamMemory database integrity and persistence regression validation
 
 Source ref: feature/life-annual-activity-heatmap
-Source SHA: e2efffbcbe3881b49292e278ea5cd9f7126d6a37
-Expected source SHA at trigger: e2efffbcbe3881b49292e278ea5cd9f7126d6a37
+Source SHA: 7ee3ccc23d0e8be058199905a2721b602a752ff0
+Expected source SHA at trigger: 7ee3ccc23d0e8be058199905a2721b602a752ff0
 Validation scope: app
 Run JVM tests: yes
 Deliver APK: yes
 
-Build this exact immutable source commit. Run JVM tests, compile app and instrumentation tests, build arm64-v8a and x86_64 debug APKs, then run the full active instrumentation suite on API 35 Pixel 2. Verify the root four-tab overlay remains visible with database unavailable, all four tabs select correctly, tab switching exits My/search overlays, exception diagnostics show class/message/cause/stack, root theme falls back safely, low-RAM blur behavior is respected, and backup/attachment/SQLite tests pass. Verify DreamMemoryDatabase_Impl exists in the integrated APK and release minification is disabled. Capture screenshots for startup/four tabs/database unavailable and emulator UI hierarchy XML; upload APK, logs, test reports, screenshots, and SHA256. APK delivery enabled; do not equate compile success with UI acceptance.
+Build this exact immutable source commit. Run JVM tests, compile app and instrumentation tests, build arm64-v8a and x86_64 debug APKs, then run the full active instrumentation suite on API 35 Pixel 2. Verify file-backed fresh-install Room schema creation, all DAO initialization, SQLite integrity_check and foreign_key_check, close/reopen persistence, corrupt database rejection without fallback creation, restored database integrity validation before publishing, Inbox persistence with canonical status, four-tab navigation, database-unavailable fallback, and backup/attachment tests. Verify DreamMemoryDatabase_Impl exists in the integrated APK and release minification is disabled. Capture test reports, screenshots, logs, and SHA256. APK delivery enabled; do not equate compile success with UI acceptance.
