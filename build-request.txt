@@ -1,8 +1,8 @@
-DreamMemory integrated validation: HTML Paper surfaces and Creative inspiration capture
+DreamMemory integrated validation: fix Creative horizontal scroll compile and verify Paper HTML surfaces
 
 Source ref: feature/life-annual-activity-heatmap
-Source SHA: dfd55abfe71db052b36ec296e378eced9f5165c0
-Expected source SHA at trigger: dfd55abfe71db052b36ec296e378eced9f5165c0
+Source SHA: af9a88d7b4661b4c387efc35b503d6c4f97cf690
+Expected source SHA at trigger: af9a88d7b4661b4c387efc35b503d6c4f97cf690
 Validation scope: app-fast
 Instrumentation class:
 Run JVM tests: yes
@@ -16,4 +16,5 @@ Validation:
 - Preserve build/test reports, APK and exact source archive as workflow artifacts.
 - Verify theme.css is packaged in APK assets.
 - Compile the Creative inspiration-reference lifecycle test and Paper screen UI validation.
+- Confirm CreativeProjectScreen horizontalScroll resolves.
 - Do not modify the pinned source commit during the run.
