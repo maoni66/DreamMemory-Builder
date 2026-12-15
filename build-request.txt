@@ -1,8 +1,8 @@
-DreamMemory SQLite callback fix and persistence regression validation
+DreamMemory canonical main build after four-module product baseline alignment
 
-Source ref: feature/life-annual-activity-heatmap
-Source SHA: c239a669b21e9607ceedb6eac99af307bb837f13
-Expected source SHA at trigger: c239a669b21e9607ceedb6eac99af307bb837f13
+Source ref: main
+Source SHA: 860da6222c01b198e33002113b55bc461870f161
+Expected source SHA at trigger: 860da6222c01b198e33002113b55bc461870f161
 Validation scope: app
 Run JVM tests: yes
 Deliver APK: yes
