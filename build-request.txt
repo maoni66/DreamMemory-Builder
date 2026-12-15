@@ -11,6 +11,6 @@ Build and validate this exact immutable source commit. Keep the source checkout 
 Validation:
 - Run JVM unit tests and compile the complete integrated AndroidTest APK.
 - Build debug APKs for arm64-v8a and x86_64 and verify ABI outputs.
-- On the fixed API 35 Pixel 2 emulator, run only the critical acceptance selectors: four destinations present, all four destinations switch correctly, media record create/search/delete across tab switches, Inbox text create/read, Life notebook create/read, theme wallpaper apply/remove, and app launch plus database reopen persistence.
+- On the fixed API 35 Pixel 2 emulator, run the complete integrated instrumentation suite, including the four-tab, media, Inbox, Life, theme and app persistence acceptance paths.
 - Preserve the exact source archive, APK, JVM reports, instrumentation reports, emulator diagnostics and Source SHA.
 - Keep APK delivery enabled; do not treat CI compilation as device acceptance.
