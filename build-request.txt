@@ -1,8 +1,8 @@
-DreamMemory integrated app acceptance: compact media editor and ordered back navigation
+DreamMemory integrated app acceptance: validate current Life navigation and photo wall tests
 
 Source ref: feature/life-annual-activity-heatmap
-Source SHA: 2a62b455b60162467894d9a2255af1fae9711e0b
-Expected source SHA at trigger: 2a62b455b60162467894d9a2255af1fae9711e0b
+Source SHA: 706f31257d71288f0fd60a039e73bcb15f690ad4
+Expected source SHA at trigger: 706f31257d71288f0fd60a039e73bcb15f690ad4
 Validation scope: app
 Instrumentation class:
 Run JVM tests: yes
