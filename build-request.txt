@@ -1,19 +1,17 @@
-DreamMemory full application integration validation and APK delivery
+DreamMemory full application integration build for complete-product acceptance
 
 Source ref: feature/life-annual-activity-heatmap
-Source SHA: a4c1f09ba42311f2f9fd8e37458981be87653ee4
-Expected source SHA at trigger: a4c1f09ba42311f2f9fd8e37458981be87653ee4
+Source SHA: 10684de4987fbc979e90ad31a782cfae01d62a83
+Expected source SHA at trigger: 10684de4987fbc979e90ad31a782cfae01d62a83
 Validation scope: app-fast
-Instrumentation class: com.dreammemory.app.feature.inbox.HomeFavoriteShelfTest,com.dreammemory.app.feature.life.LifePhotoWallValidationTest,com.dreammemory.app.feature.life.TimerPomodoroValidationTest,com.dreammemory.app.feature.life.CycleTrackerValidationTest,com.dreammemory.app.feature.my.ThemeAssetLibraryValidationTest,com.dreammemory.app.feature.media.MediaLibraryOnlyValidationTest
+Instrumentation class:
 Run JVM tests: yes
-Deliver APK: no
+Deliver APK: yes
 
-Build and validate this exact immutable source commit. No emulator in this integration batch; emulator acceptance is deferred until the app feature set is ready.
-Retry note: Fix JUnit void return contract in LifePhotoWallValidationTest and extend media editor category node wait. Add bounded offline article extraction persisted in inbox parse snapshots; verify parser sanitization and Room schema.
+Build and validate this exact immutable source commit. No emulator in this integration batch; final emulator acceptance is performed after remaining product implementation is complete.
 Validation:
-- Run the complete :dm-app:testDebugUnitTest suite incrementally.
+- Run the complete :dm-app:testDebugUnitTest suite.
 - Build debug APKs for arm64-v8a and x86_64 and verify ABI outputs.
 - Compile every enabled AndroidTest validation source.
-- Compile AndroidTest sources only in this batch; defer Pixel 2 emulator and compact-screen interaction tests until final app acceptance.
-- Preserve build/test reports and APK as workflow artifacts.
+- Preserve build/test reports, APK and exact source archive as workflow artifacts.
 - Do not modify the pinned source commit during the run.
