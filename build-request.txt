@@ -1,8 +1,8 @@
-DreamMemory database exception diagnostics and always-visible four-tab navigation hotfix
+DreamMemory database exception diagnostics and always-visible four-tab navigation hotfix (compile correction)
 
 Source ref: feature/life-annual-activity-heatmap
-Source SHA: ffae801a0097899506f189c5aeb1c4bb76be3d51
-Expected source SHA at trigger: ffae801a0097899506f189c5aeb1c4bb76be3d51
+Source SHA: f4bde10f431c34c61cd7a9f60b81b570ab363848
+Expected source SHA at trigger: f4bde10f431c34c61cd7a9f60b81b570ab363848
 Validation scope: app
 Run JVM tests: yes
 Deliver APK: yes
