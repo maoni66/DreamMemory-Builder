@@ -1,8 +1,8 @@
 DreamMemory database integrity and persistence regression validation
 
 Source ref: feature/life-annual-activity-heatmap
-Source SHA: 7ee3ccc23d0e8be058199905a2721b602a752ff0
-Expected source SHA at trigger: 7ee3ccc23d0e8be058199905a2721b602a752ff0
+Source SHA: aec07b146eb6f55071cc39e578aa9f54e8fcef77
+Expected source SHA at trigger: aec07b146eb6f55071cc39e578aa9f54e8fcef77
 Validation scope: app
 Run JVM tests: yes
 Deliver APK: yes
