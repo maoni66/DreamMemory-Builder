@@ -1,21 +1,10 @@
-DreamMemory root-level navigation, database recovery diagnostics and focused active acceptance suite
+DreamMemory root navigation and database recovery diagnostics — compile and emulator acceptance
 
 Source ref: feature/life-annual-activity-heatmap
-Source SHA: 2e3171a88dce8a13241a2f3123d6e56833714ea9
-Expected source SHA at trigger: 2e3171a88dce8a13241a2f3123d6e56833714ea9
+Source SHA: 70f95d1d1ba974e6cba2e386ec26293e3fdb8f11
+Expected source SHA at trigger: 70f95d1d1ba974e6cba2e386ec26293e3fdb8f11
 Validation scope: app
 Run JVM tests: yes
 Deliver APK: yes
 
-Build and validate this exact immutable source commit. Do not alter the source checkout during the run.
-Validation:
-- Compile integrated Android app and active instrumentation sources; run all configured JVM and active instrumentation tests, including database reopen, inbox persistence, asset integrity, SQLite validation, backup credential sanitization, restore-scope UI and navigation out of My/search overlays.
-- Build arm64-v8a and x86_64 debug APKs; verify package metadata and ABI outputs.
-- Verify the four-tab capsule is a root overlay outside DreamMemoryAppTheme and Scaffold, remains visible while database is locked/unavailable, and all four destinations are clickable and expose selected semantics.
-- Verify exception class, message, cause and stack trace remain visible in startup and restore/recovery failure states.
-- Verify database-backed wallpaper Flow failures fall back without cancelling root composition.
-- Verify root capsule follows saved theme preferences and respects blur/low-RAM fallback.
-- Verify immersive/IME states can hide the capsule only when repositories are healthy; database failure must force it visible.
-- Verify integrated APK contains generated DreamMemoryDatabase_Impl and release minification remains disabled.
-- Capture PNG screenshots for startup, all four tab selections and database-unavailable state; capture a final emulator UI hierarchy XML; upload APK, test reports, screenshots, logs and exact Source SHA.
-- APK delivery enabled. Do not equate JVM test success or Activity launch with UI acceptance.
+Build this exact immutable source commit. Run JVM tests, compile app and instrumentation tests, build arm64-v8a and x86_64 debug APKs, then run the full active instrumentation suite on API 35 Pixel 2. Verify the root four-tab overlay remains visible with database unavailable, all four tabs select correctly, tab switching exits My/search overlays, exception diagnostics show class/message/cause/stack, root theme falls back safely, low-RAM blur behavior is respected, and backup/attachment/SQLite tests pass. Verify DreamMemoryDatabase_Impl exists in the integrated APK and release minification is disabled. Capture screenshots for startup/four tabs/database unavailable and emulator UI hierarchy XML; upload APK, logs, test reports, screenshots, and SHA256. APK delivery enabled; do not equate compile success with UI acceptance.
