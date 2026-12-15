@@ -1,17 +1,18 @@
-DreamMemory complete application integration validation
+DreamMemory integrated app validation after shared HTML theme component update
 
 Source ref: feature/life-annual-activity-heatmap
-Source SHA: 64a8152bd7b99272540e6d0fe7e3b06a605eafa4
-Expected source SHA at trigger: 64a8152bd7b99272540e6d0fe7e3b06a605eafa4
+Source SHA: 2708daeffe4e2ba88b25b7ceeb23645b6b929169
+Expected source SHA at trigger: 2708daeffe4e2ba88b25b7ceeb23645b6b929169
 Validation scope: app-fast
 Instrumentation class:
 Run JVM tests: yes
 Deliver APK: yes
 
-Build and validate this exact immutable source commit. No emulator in this integration batch; final emulator acceptance is reserved for the completed feature set.
+Build and validate this exact immutable source commit. No emulator in this batch; final emulator acceptance is reserved for the integrated feature set.
 Validation:
 - Run the complete :dm-app:testDebugUnitTest suite.
 - Build debug APKs for arm64-v8a and x86_64 and verify ABI outputs.
 - Compile every enabled AndroidTest validation source.
 - Preserve build/test reports, APK and exact source archive as workflow artifacts.
+- Verify that theme.css is packaged in the APK assets.
 - Do not modify the pinned source commit during the run.
