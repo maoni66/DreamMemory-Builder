@@ -1009,7 +1009,6 @@ jobs:
           DM_RELEASE_KEY_ALIAS: ${{ secrets.DM_RELEASE_KEY_ALIAS }}
           DM_RELEASE_KEY_PASSWORD: ${{ secrets.DM_RELEASE_KEY_PASSWORD }}
           # Reuse the long-lived signing identity already configured for historical private builds.
-          DREAMMEMORY_KEYSTORE_B64: ${{ secrets.DREAMMEMORY_KEYSTORE_B64 }}
           SOURCE_SHA: ${{ needs.build.outputs.source_sha }}
         shell: bash
         run: |
