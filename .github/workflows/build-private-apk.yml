@@ -1166,11 +1166,16 @@ jobs:
           yes | sdkmanager --licenses > /dev/null || true
           sdkmanager "build-tools;36.0.0"
 
-      # Production signing is performed by the private source repository workflow.
-      # The private release token is limited to this handoff/publish step.
-      - name: Upload unsigned Release APK and dispatch private signing
+      # Sign and publish from the isolated Builder repository, where the long-lived
+      # signing identity already exists. No unsigned handoff or second workflow is needed.
+      - name: Sign, verify, and publish the production APK
         env:
           GH_TOKEN: ${{ secrets.PRIVATE_RELEASE_TOKEN }}
+          DM_RELEASE_KEYSTORE_B64: ${{ secrets.DM_RELEASE_KEYSTORE_B64 }}
+          DM_RELEASE_STORE_PASSWORD: ${{ secrets.DM_RELEASE_STORE_PASSWORD }}
+          DM_RELEASE_KEY_ALIAS: ${{ secrets.DM_RELEASE_KEY_ALIAS }}
+          DM_RELEASE_KEY_PASSWORD: ${{ secrets.DM_RELEASE_KEY_PASSWORD }}
+          DREAMMEMORY_KEYSTORE_B64: ${{ secrets.DREAMMEMORY_KEYSTORE_B64 }}
           SOURCE_SHA: ${{ needs.build.outputs.source_sha }}
           RUN_ID: ${{ github.run_id }}
           RUN_ATTEMPT: ${{ github.run_attempt }}
@@ -1178,17 +1183,40 @@ jobs:
         run: |
           set -euo pipefail
           test -n "${GH_TOKEN:-}" || { echo "Missing repository secret PRIVATE_RELEASE_TOKEN"; exit 1; }
-          test -s "$RUNNER_TEMP/app-release-unsigned.apk" || { echo "Unsigned Release APK not found"; exit 1; }
-          tag="pending-sign-${SOURCE_SHA:0:12}-${RUN_ID}-${RUN_ATTEMPT}"
-          gh release create "$tag" \
-            "$RUNNER_TEMP/app-release-unsigned.apk#dreammemory-release-unsigned.apk" \
-            "$RUNNER_TEMP/DreamMemory-$SOURCE_SHA-source.zip" \
-            --repo maoni66/DreamMemory --target "$SOURCE_SHA" --prerelease \
-            --title "DreamMemory signing handoff ${SOURCE_SHA:0:12}" \
-            --notes "Temporary private handoff. Not a user-installable release until the private source workflow signs and verifies the Release APK."
-          gh api repos/maoni66/DreamMemory/dispatches \
-            -f event_type=dreammemory_release_sign \
-            -f "client_payload[source_sha]=$SOURCE_SHA" \
-            -f "client_payload[release_tag]=$tag" \
-            -f "client_payload[builder_run_id]=$RUN_ID" \
-            -f "client_payload[builder_run_attempt]=$RUN_ATTEMPT"
+          apk="$RUNNER_TEMP/app-release-unsigned.apk"
+          test -s "$apk" || { echo "Release APK not found"; exit 1; }
+          if [[ -n "${DM_RELEASE_KEYSTORE_B64:-}" && -n "${DM_RELEASE_STORE_PASSWORD:-}" && -n "${DM_RELEASE_KEY_ALIAS:-}" && -n "${DM_RELEASE_KEY_PASSWORD:-}" ]]; then
+            KEYSTORE_B64="$DM_RELEASE_KEYSTORE_B64"
+            STORE_PASSWORD="$DM_RELEASE_STORE_PASSWORD"
+            KEY_ALIAS="$DM_RELEASE_KEY_ALIAS"
+            KEY_PASSWORD="$DM_RELEASE_KEY_PASSWORD"
+            SIGNING_IDENTITY="dedicated-release"
+          elif [[ -n "${DREAMMEMORY_KEYSTORE_B64:-}" ]]; then
+            KEYSTORE_B64="$DREAMMEMORY_KEYSTORE_B64"
+            STORE_PASSWORD="android"
+            KEY_ALIAS="androiddebugkey"
+            KEY_PASSWORD="android"
+            SIGNING_IDENTITY="legacy-stable-key"
+          else
+            echo "No existing signing key found in Builder secrets; refusing to rotate the app identity."
+            exit 1
+          fi
+          keystore="$RUNNER_TEMP/dreammemory-release.keystore"
+          printf '%s' "$KEYSTORE_B64" | base64 --decode > "$keystore"
+          chmod 600 "$keystore"
+          keytool -list -keystore "$keystore" -storepass "$STORE_PASSWORD" -alias "$KEY_ALIAS" >/dev/null
+          apksigner="$ANDROID_HOME/build-tools/36.0.0/apksigner"
+          test -x "$apksigner"
+          "$apksigner" sign --ks "$keystore" --ks-key-alias "$KEY_ALIAS" --ks-pass "pass:$STORE_PASSWORD" --key-pass "pass:$KEY_PASSWORD" "$apk"
+          "$apksigner" verify --verbose --print-certs "$apk"
+          rm -f "$keystore"
+          signed="$RUNNER_TEMP/DreamMemory-$SOURCE_SHA-arm64-v8a.apk"
+          mv "$apk" "$signed"
+          sha256sum "$signed" > "$RUNNER_TEMP/SHA256SUMS.txt"
+          tag="dreammemory-release-${SOURCE_SHA:0:12}"
+          if gh release view "$tag" --repo maoni66/DreamMemory >/dev/null 2>&1; then
+            gh release upload "$tag" "$signed" "$RUNNER_TEMP/SHA256SUMS.txt" "$RUNNER_TEMP/DreamMemory-$SOURCE_SHA-source.zip" --repo maoni66/DreamMemory --clobber
+          else
+            gh release create "$tag" "$signed" "$RUNNER_TEMP/SHA256SUMS.txt" "$RUNNER_TEMP/DreamMemory-$SOURCE_SHA-source.zip" --repo maoni66/DreamMemory --target "$SOURCE_SHA" --title "DreamMemory production APK ${SOURCE_SHA:0:12}" --notes "Signed and verified APK built from exact source SHA $SOURCE_SHA using stable identity: $SIGNING_IDENTITY. SHA-256 included."
+          fi
+          echo "Published signed APK for $SOURCE_SHA using $SIGNING_IDENTITY"
