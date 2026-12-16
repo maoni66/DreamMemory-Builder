@@ -21,7 +21,7 @@ jobs:
     steps:
       - name: Generate one permanent production keystore and store it as Actions secrets
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.DM_SIGNING_ADMIN_TOKEN }}
           GH_REPOSITORY: ${{ github.repository }}
         shell: bash
         run: |
