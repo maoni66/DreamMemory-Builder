@@ -1,0 +1,100 @@
+name: Initialize DreamMemory release signing identity
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/bootstrap-release-signing.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+
+concurrency:
+  group: dreammemory-release-signing-bootstrap
+  cancel-in-progress: false
+
+jobs:
+  initialize:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Generate one permanent production keystore and store it as Actions secrets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPOSITORY: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          api="https://api.github.com/repos/$GH_REPOSITORY/actions/secrets"
+          headers=(-H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" -H "X-GitHub-Api-Version: 2022-11-28")
+          existing="$(curl -fsS "${headers[@]}" "$api")"
+          for name in DM_RELEASE_KEYSTORE_B64 DM_RELEASE_STORE_PASSWORD DM_RELEASE_KEY_ALIAS DM_RELEASE_KEY_PASSWORD DM_RELEASE_CERT_SHA256; do
+            if jq -e --arg n "$name" '.secrets[]? | select(.name == $n)' <<<"$existing" >/dev/null; then
+              echo "Refusing to rotate existing signing secret: $name"
+              exit 1
+            fi
+          done
+
+          work="$RUNNER_TEMP/dm-signing"
+          mkdir -m 700 -p "$work"
+          store_password="$(openssl rand -hex 32)"
+          key_password="$(openssl rand -hex 32)"
+          alias="dreammemory-release"
+          keystore="$work/dreammemory-release.jks"
+          keytool -genkeypair -noprompt -keystore "$keystore" -storetype JKS \
+            -storepass "$store_password" -keypass "$key_password" \
+            -alias "$alias" -keyalg RSA -keysize 4096 -validity 10000 \
+            -dname "CN=DreamMemory Release, OU=Android, O=DreamMemory"
+          chmod 600 "$keystore"
+          keystore_b64="$(base64 -w0 "$keystore")"
+          cert_sha="$(keytool -exportcert -rfc -keystore "$keystore" -storepass "$store_password" -alias "$alias" | openssl x509 -noout -fingerprint -sha256 | sed 's/.*=//;s/://g')"
+
+          python -m pip install --quiet pynacl
+          public_key="$(curl -fsS "${headers[@]}" "$api/public-key")"
+          key_id="$(jq -r '.key_id' <<<"$public_key")"
+          public_key_b64="$(jq -r '.key' <<<"$public_key")"
+          export GH_TOKEN GH_REPOSITORY key_id public_key_b64
+          export DM_RELEASE_KEYSTORE_B64="$keystore_b64"
+          export DM_RELEASE_STORE_PASSWORD="$store_password"
+          export DM_RELEASE_KEY_ALIAS="$alias"
+          export DM_RELEASE_KEY_PASSWORD="$key_password"
+          export DM_RELEASE_CERT_SHA256="$cert_sha"
+
+          python - <<'PY'
+          import base64, json, os, urllib.request
+          from nacl.public import PublicKey, SealedBox
+          repo = os.environ["GH_REPOSITORY"]
+          token = os.environ["GH_TOKEN"]
+          key_id = os.environ["key_id"]
+          pub = PublicKey(base64.b64decode(os.environ["public_key_b64"]))
+          names = [
+              "DM_RELEASE_KEYSTORE_B64",
+              "DM_RELEASE_STORE_PASSWORD",
+              "DM_RELEASE_KEY_ALIAS",
+              "DM_RELEASE_KEY_PASSWORD",
+              "DM_RELEASE_CERT_SHA256",
+          ]
+          for name in names:
+              value = os.environ[name].encode()
+              encrypted = base64.b64encode(SealedBox(pub).encrypt(value)).decode()
+              body = json.dumps({"encrypted_value": encrypted, "key_id": key_id}).encode()
+              req = urllib.request.Request(
+                  f"https://api.github.com/repos/{repo}/actions/secrets/{name}",
+                  data=body,
+                  method="PUT",
+                  headers={
+                      "Authorization": f"Bearer {token}",
+                      "Accept": "application/vnd.github+json",
+                      "X-GitHub-Api-Version": "2022-11-28",
+                      "Content-Type": "application/json",
+                  },
+              )
+              with urllib.request.urlopen(req) as response:
+                  if response.status not in (201, 204):
+                      raise RuntimeError(f"GitHub secret write failed for {name}: HTTP {response.status}")
+              print(f"Stored Actions secret: {name}")
+          PY
+          rm -rf "$work"
+          echo "Production signing certificate SHA-256: $cert_sha"
+          echo "The private keystore and passwords were stored only as encrypted GitHub Actions secrets."
