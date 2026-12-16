@@ -1,8 +1,8 @@
 DreamMemory clean-install runtime acceptance after fixing Compose/Room test teardown
 
 Source ref: main
-Source SHA: 42c2362c3d096c73e6d89e7c53e5706104fe968d
-Expected source SHA at trigger: 42c2362c3d096c73e6d89e7c53e5706104fe968d
+Source SHA: ca0d2157f8be16c7f57c77e9f275ef719c0a631b
+Expected source SHA at trigger: ca0d2157f8be16c7f57c77e9f275ef719c0a631b
 Validation scope: app
 Run JVM tests: yes
 Deliver APK: yes
