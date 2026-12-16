@@ -1039,9 +1039,9 @@ jobs:
           chmod 600 "$RUNNER_TEMP/dreammemory-release.keystore"
           "$apksigner" sign --ks "$RUNNER_TEMP/dreammemory-release.keystore" --ks-key-alias "$DM_RELEASE_KEY_ALIAS" --ks-pass "pass:$DM_RELEASE_STORE_PASSWORD" --key-pass "pass:$DM_RELEASE_KEY_PASSWORD" "$apk_path"
           verify_output="$("$apksigner" verify --verbose --print-certs "$apk_path" 2>&1)"
-          printf '%s\\n' "$verify_output"
+          printf '%s\n' "$verify_output"
           expected_cert_sha="$(printf '%s' "$DM_RELEASE_CERT_SHA256" | tr -d ':[:space:]' | tr '[:lower:]' '[:upper:]')"
-          actual_cert_sha="$(printf '%s\\n' "$verify_output" | awk -F': ' '/certificate SHA-256 digest:/ {gsub(/[^0-9A-Fa-f]/, "", $2); print toupper($2); exit}')"
+          actual_cert_sha="$(printf '%s\n' "$verify_output" | awk -F': ' '/certificate SHA-256 digest:/ {gsub(/[^0-9A-Fa-f]/, "", $2); print toupper($2); exit}')"
           test -n "$actual_cert_sha" || { echo "Could not read APK signing certificate SHA-256"; exit 1; }
           if [[ "$actual_cert_sha" != "$expected_cert_sha" ]]; then
             echo "Release signing certificate fingerprint mismatch; refusing publication."
