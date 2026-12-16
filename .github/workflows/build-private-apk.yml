@@ -1185,22 +1185,15 @@ jobs:
           test -n "${GH_TOKEN:-}" || { echo "Missing repository secret PRIVATE_RELEASE_TOKEN"; exit 1; }
           apk="$RUNNER_TEMP/app-release-unsigned.apk"
           test -s "$apk" || { echo "Release APK not found"; exit 1; }
-          if [[ -n "${DM_RELEASE_KEYSTORE_B64:-}" && -n "${DM_RELEASE_STORE_PASSWORD:-}" && -n "${DM_RELEASE_KEY_ALIAS:-}" && -n "${DM_RELEASE_KEY_PASSWORD:-}" ]]; then
-            KEYSTORE_B64="$DM_RELEASE_KEYSTORE_B64"
-            STORE_PASSWORD="$DM_RELEASE_STORE_PASSWORD"
-            KEY_ALIAS="$DM_RELEASE_KEY_ALIAS"
-            KEY_PASSWORD="$DM_RELEASE_KEY_PASSWORD"
-            SIGNING_IDENTITY="dedicated-release"
-          elif [[ -n "${DREAMMEMORY_KEYSTORE_B64:-}" ]]; then
-            KEYSTORE_B64="$DREAMMEMORY_KEYSTORE_B64"
-            STORE_PASSWORD="android"
-            KEY_ALIAS="androiddebugkey"
-            KEY_PASSWORD="android"
-            SIGNING_IDENTITY="legacy-stable-key"
-          else
-            echo "No existing signing key found in Builder secrets; refusing to rotate the app identity."
-            exit 1
-          fi
+          test -n "${DM_RELEASE_KEYSTORE_B64:-}" || { echo "Missing dedicated production keystore secret"; exit 1; }
+          test -n "${DM_RELEASE_STORE_PASSWORD:-}" || { echo "Missing dedicated production keystore password"; exit 1; }
+          test -n "${DM_RELEASE_KEY_ALIAS:-}" || { echo "Missing dedicated production key alias"; exit 1; }
+          test -n "${DM_RELEASE_KEY_PASSWORD:-}" || { echo "Missing dedicated production key password"; exit 1; }
+          KEYSTORE_B64="$DM_RELEASE_KEYSTORE_B64"
+          STORE_PASSWORD="$DM_RELEASE_STORE_PASSWORD"
+          KEY_ALIAS="$DM_RELEASE_KEY_ALIAS"
+          KEY_PASSWORD="$DM_RELEASE_KEY_PASSWORD"
+          SIGNING_IDENTITY="dedicated-release"
           keystore="$RUNNER_TEMP/dreammemory-release.keystore"
           printf '%s' "$KEYSTORE_B64" | base64 --decode > "$keystore"
           chmod 600 "$keystore"
