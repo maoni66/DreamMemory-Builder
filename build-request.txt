@@ -4,7 +4,7 @@ Source ref: main
 Source SHA: 6143281b2c154985cfd7235d546d62817aea95d3
 Expected source SHA at trigger: 6143281b2c154985cfd7235d546d62817aea95d3
 Validation scope: app
-Build request revision: fresh-data-baseline-navigation-render-2026-12-17
+Build request revision: fresh-data-baseline-navigation-render-2026-12-17-r2
 Run JVM tests: yes
 Deliver APK: yes
 
