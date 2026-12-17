@@ -412,7 +412,7 @@ jobs:
         run: |
           set -euo pipefail
           arm64_apk="$(find dm-app/build/outputs/apk/release -maxdepth 1 -type f -name '*arm64-v8a*.apk' -print -quit)"
-          x86_apk="$(find dm-app/build/outputs/apk/debug -maxdepth 1 -type f -name '*x86_64*.apk' -print -quit)"
+          x86_apk="$(find dm-app/build/outputs/apk/release -maxdepth 1 -type f -name '*x86_64*.apk' -print -quit)"
           test -s "$arm64_apk" || { echo "Missing arm64-v8a APK"; exit 1; }
           test -s "$x86_apk" || { echo "Missing x86_64 emulator APK"; exit 1; }
           echo "=== Device-specific APK sizes ==="
@@ -429,8 +429,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          apk="$(find dm-app/build/outputs/apk/debug -maxdepth 1 -type f -name '*arm64-v8a*.apk' -print -quit)"
-          test -s "$apk" || { echo "Integrated arm64 APK is missing"; exit 1; }
+          apk="$(find dm-app/build/outputs/apk/release -maxdepth 1 -type f -name '*arm64-v8a*.apk' -print -quit)"
+          test -s "$apk" || { echo "Minified Release arm64 APK is missing"; exit 1; }
           dexdump="$(find "$ANDROID_HOME/build-tools" -type f -name dexdump -print -quit)"
           test -x "$dexdump" || { echo "dexdump is unavailable"; exit 1; }
           mkdir -p "$RUNNER_TEMP/dm-integrated-apk-dex"
@@ -809,9 +809,9 @@ jobs:
           timeout --signal=TERM --kill-after=20s 5m gradle :dm-app:installRelease --stacktrace --console=plain
           # Install the exact APK explicitly as a guard against Gradle's install task
           # reporting success without the target package being present on this AVD.
-          target_apk="$(find dm-app/build/outputs/apk/debug -maxdepth 1 -type f -name '*x86_64*.apk' -print -quit)"
+          target_apk="$(find dm-app/build/outputs/apk/release -maxdepth 1 -type f -name '*x86_64*.apk' -print -quit)"
           test -n "$target_apk" && test -s "$target_apk" || {
-            echo "Debug APK missing before emulator launch."
+            echo "Release APK missing before emulator launch."
             snapshot_emulator
             exit 1
           }
