@@ -1,10 +1,10 @@
 DreamMemory clean-install runtime acceptance with real destination rendering assertions
 
 Source ref: main
-Source SHA: ef6ab5f138e58180b5c9c77d46c43587dfca31a8
-Expected source SHA at trigger: ef6ab5f138e58180b5c9c77d46c43587dfca31a8
+Source SHA: 1349d96d7f19ea6085881dc3ee358bd6179d4347
+Expected source SHA at trigger: 1349d96d7f19ea6085881dc3ee358bd6179d4347
 Validation scope: app
-Build request revision: fix-eager-room-open-before-repository-publication-2026-12-17-r1
+Build request revision: unified-attachment-library-2026-12-17-r1
 Run JVM tests: yes
 Deliver APK: yes
 
