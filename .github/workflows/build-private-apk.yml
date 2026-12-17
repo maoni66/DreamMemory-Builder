@@ -267,7 +267,7 @@ jobs:
         shell: bash
         run: |
           set -o pipefail
-          rerun_args=(--rerun-tasks)
+          rerun_args=()
           if [[ "${{ steps.request.outputs.validation_scope }}" == "app-fast" ]]; then rerun_args=(); fi
           gradle :dm-app:compileDebugAndroidTestKotlin "${rerun_args[@]}" --no-configuration-cache --stacktrace --console=plain 2>&1 | tee "$RUNNER_TEMP/app-android-test-compile-validation.log"
 
@@ -339,7 +339,7 @@ jobs:
           fi
           echo "Runner memory before Kotlin/KSP processing:"
           free -h
-          rerun_args=(--rerun-tasks)
+          rerun_args=()
           if [[ "${{ steps.request.outputs.validation_scope }}" == "app-fast" ]]; then rerun_args=(); fi
           gradle :dm-app:testDebugUnitTest "${test_args[@]}" "${rerun_args[@]}" --no-configuration-cache --info --stacktrace --console=plain &
           gradle_pid=$!
@@ -370,7 +370,7 @@ jobs:
         timeout-minutes: 60
         shell: bash
         run: |
-          rerun_args=(--rerun-tasks)
+          rerun_args=()
           if [[ "${{ steps.request.outputs.validation_scope }}" == "app-fast" ]]; then rerun_args=(); fi
           gradle :dm-app:assembleDebug "${rerun_args[@]}" --no-configuration-cache --stacktrace --console=plain &
           gradle_pid=$!
@@ -400,7 +400,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          gradle :dm-app:assembleRelease --rerun-tasks --no-configuration-cache --stacktrace --console=plain
+          gradle :dm-app:assembleRelease --no-configuration-cache --stacktrace --console=plain
           arm64_apk="$(find dm-app/build/outputs/apk/release -maxdepth 1 -type f -name '*arm64-v8a*.apk' -print -quit)"
           test -s "$arm64_apk" || { echo "Release arm64 APK missing"; exit 1; }
           echo "Release APK ready for isolated production-key signing:"
@@ -513,7 +513,7 @@ jobs:
         if: steps.request.outputs.needs_build == 'true' && (steps.request.outputs.validation_scope == 'quick' || steps.request.outputs.validation_scope == 'app' || steps.request.outputs.validation_scope == 'emulator' || steps.request.outputs.validation_scope == 'full')
         timeout-minutes: 30
         shell: bash
-        run: gradle :dm-app:assembleDebugAndroidTest --rerun-tasks --no-configuration-cache --stacktrace --console=plain
+        run: gradle :dm-app:assembleDebugAndroidTest --no-configuration-cache --stacktrace --console=plain
 
       - name: Enable KVM for Android emulator
         if: steps.request.outputs.needs_build == 'true' && (steps.request.outputs.validation_scope == 'life-app' || steps.request.outputs.validation_scope == 'app' || steps.request.outputs.validation_scope == 'emulator' || steps.request.outputs.validation_scope == 'full')
