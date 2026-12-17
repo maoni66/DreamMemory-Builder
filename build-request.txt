@@ -1,10 +1,10 @@
 DreamMemory clean-install runtime acceptance with real destination rendering assertions
 
 Source ref: main
-Source SHA: e6db7e7d11c9fe262fc51700f1a44214ea7c65e6
-Expected source SHA at trigger: e6db7e7d11c9fe262fc51700f1a44214ea7c65e6
+Source SHA: 94e496beeb34e0d99163f35dafa55a1a7a8b7780
+Expected source SHA at trigger: 94e496beeb34e0d99163f35dafa55a1a7a8b7780
 Validation scope: app
-Build request revision: life-home-dashboard-navigation-2026-12-17-r2
+Build request revision: canonical-module-page-identities-2026-12-17-r1
 Run JVM tests: yes
 Deliver APK: yes
 
