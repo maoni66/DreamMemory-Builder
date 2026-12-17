@@ -4,6 +4,7 @@ Source ref: main
 Source SHA: 585d7dc207c1452154123ee0ff43a87cc08197f9
 Expected source SHA at trigger: 585d7dc207c1452154123ee0ff43a87cc08197f9
 Validation scope: app
+Build request revision: production-certificate-pin-2026-12-17
 Run JVM tests: yes
 Deliver APK: yes
 
