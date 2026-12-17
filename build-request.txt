@@ -1,10 +1,10 @@
 DreamMemory clean-install runtime acceptance with real destination rendering assertions
 
 Source ref: main
-Source SHA: 6143281b2c154985cfd7235d546d62817aea95d3
-Expected source SHA at trigger: 6143281b2c154985cfd7235d546d62817aea95d3
+Source SHA: a11ff2e217f04bbde5f64a1b114b3aac652cba8a
+Expected source SHA at trigger: a11ff2e217f04bbde5f64a1b114b3aac652cba8a
 Validation scope: app
-Build request revision: fresh-data-baseline-navigation-render-2026-12-17-r2
+Build request revision: life-inner-render-assertions-2026-12-17-r1
 Run JVM tests: yes
 Deliver APK: yes
 
