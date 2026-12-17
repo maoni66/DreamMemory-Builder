@@ -1,8 +1,8 @@
 DreamMemory clean foundation Release with four-tab UI and real Room persistence acceptance
 
 Source ref: rebuild/clean-room
-Source SHA: 43c43d2eed7b477ab691a46b622d10a21732c9a4
-Expected source SHA at trigger: 43c43d2eed7b477ab691a46b622d10a21732c9a4
+Source SHA: 0185b1eca2bcfe3d6cfb1b7aff5b358e1cf34a48
+Expected source SHA at trigger: 0185b1eca2bcfe3d6cfb1b7aff5b358e1cf34a48
 Validation scope: app
 Instrumentation class: com.dreammemory.app.CleanFoundationUiTest,com.dreammemory.app.CleanRoomPersistenceTest
 Run JVM tests: no
