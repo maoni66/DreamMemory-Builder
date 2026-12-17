@@ -365,8 +365,8 @@ jobs:
 
       # Legacy migration tests were removed with the clean schema baseline.
       # Keep APK delivery independent from slow/unreliable emulator startup.
-      - name: Build internal Debug validation APK (not delivered)
-        if: steps.request.outputs.needs_build == 'true' && steps.request.outputs.validation_scope != 'database' && steps.request.outputs.validation_scope != 'life-domain' && steps.request.outputs.validation_scope != 'life-feature' && steps.request.outputs.validation_scope != 'life-app' && steps.request.outputs.validation_scope != 'app-compile'
+      - name: Build internal Debug validation APK (disabled; validate minified Release)
+        if: false
         timeout-minutes: 60
         shell: bash
         run: |
@@ -806,7 +806,7 @@ jobs:
 
           # Initialize the target app's credential-protected data directory before
           # instrumentation setup touches files/databases through ApplicationProvider.
-          timeout --signal=TERM --kill-after=20s 5m gradle :dm-app:installDebug --stacktrace --console=plain
+          timeout --signal=TERM --kill-after=20s 5m gradle :dm-app:installRelease --stacktrace --console=plain
           # Install the exact APK explicitly as a guard against Gradle's install task
           # reporting success without the target package being present on this AVD.
           target_apk="$(find dm-app/build/outputs/apk/debug -maxdepth 1 -type f -name '*x86_64*.apk' -print -quit)"
@@ -852,7 +852,7 @@ jobs:
           else
             echo "Running the complete instrumentation suite."
           fi
-          if timeout --signal=TERM --kill-after=30s 12m gradle :dm-app:connectedDebugAndroidTest "${test_args[@]}" --rerun-tasks --no-configuration-cache --stacktrace --console=plain; then
+          if timeout --signal=TERM --kill-after=30s 12m gradle :dm-app:connectedReleaseAndroidTest "${test_args[@]}" --rerun-tasks --no-configuration-cache --stacktrace --console=plain; then
             mkdir -p dm-app/build/diagnostics
             adb pull /sdcard/dm-media-library-mainactivity.png dm-app/build/diagnostics/media-library-mainactivity.png || true
             adb pull /sdcard/dm-media-library-detail.png dm-app/build/diagnostics/media-library-detail.png || true
@@ -873,39 +873,11 @@ jobs:
             adb pull /sdcard/dm-emulator-final-hierarchy.xml dm-app/build/diagnostics/navigation/emulator-final-hierarchy.xml || true
             snapshot_emulator > dm-app/build/diagnostics/emulator-state-success.txt 2>&1 || true
 
-            # Install and cold-launch the minified Release variant on the same fixed emulator.
-            # This is an internal smoke signature only; the delivered APK is separately signed
-            # with the pinned production identity by the isolated publisher.
-            release_apk="$(find dm-app/build/outputs/apk/release -maxdepth 1 -type f -name '*x86_64*.apk' -print -quit)"
-            test -n "$release_apk" && test -s "$release_apk" || {
-              echo "Minified Release x86_64 APK missing for runtime smoke test."
+                        adb logcat -d -v threadtime | grep -F "Clean Room ready; records=" || {
+              echo "Instrumented minified Release did not complete a real Room count query."
+              snapshot_emulator
               exit 1
             }
-            apksigner_bin="$(find "$ANDROID_HOME/build-tools" -type f -name apksigner -print -quit)"
-            test -x "$apksigner_bin"
-            "$apksigner_bin" sign --ks "$HOME/.android/debug.keystore" --ks-pass pass:android \
-              --ks-key-alias androiddebugkey --key-pass pass:android "$release_apk"
-            adb uninstall com.dreammemory.app >/dev/null 2>&1 || true
-            adb install "$release_apk"
-            adb logcat -c
-            adb shell am start -W -n com.dreammemory.app/.MainActivity
-            sleep 5
-            release_pid="$(adb shell pidof com.dreammemory.app | tr -d '\r')"
-            [[ -n "$release_pid" ]] || {
-              echo "Minified Release app process did not remain alive after cold launch."
-              adb logcat -d -v threadtime | tail -n 500
-              exit 1
-            }
-            if adb logcat -d -v threadtime | grep -E 'FATAL EXCEPTION|Process: com[.]dreammemory[.]app' ; then
-              echo "Minified Release cold launch reported a fatal exception."
-              exit 1
-            fi
-            adb logcat -d -v threadtime | grep -F "Clean Room ready; records=" || {
-              echo "Minified Release cold launch did not complete a real Room read."
-              exit 1
-            }
-            adb exec-out screencap -p > dm-app/build/diagnostics/release-cold-launch.png
-            echo "Minified Release installed, cold-launched, and completed a Room count query."
 
             if [[ "${VALIDATION_SCOPE:-app}" == "emulator" || "${VALIDATION_SCOPE:-app}" == "full" ]]; then
               sh "$RUNNER_TEMP/short-screen-matrix.sh"
