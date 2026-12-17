@@ -1,13 +1,13 @@
-DreamMemory clean-install runtime acceptance with real destination rendering assertions
+DreamMemory clean foundation Release with four-tab UI and real Room persistence acceptance
 
-Source ref: main
-Source SHA: 1349d96d7f19ea6085881dc3ee358bd6179d4347
-Expected source SHA at trigger: 1349d96d7f19ea6085881dc3ee358bd6179d4347
+Source ref: rebuild/clean-room
+Source SHA: b2d6f4f59a3f4fa66b79e1009173f4ffcd682113
+Expected source SHA at trigger: b2d6f4f59a3f4fa66b79e1009173f4ffcd682113
 Validation scope: app
-Build request revision: unified-attachment-library-2026-12-17-r1
-Run JVM tests: yes
+Instrumentation class: com.dreammemory.app.CleanFoundationUiTest,com.dreammemory.app.CleanRoomPersistenceTest
+Run JVM tests: no
 Deliver APK: yes
 
-Build this exact immutable source commit. Run JVM tests, compile app and instrumentation tests, build arm64-v8a and x86_64 validation APKs, plus a production Release APK for delivery, then run the full active instrumentation suite on API 35 Pixel 2. Verify file-backed fresh-install Room schema creation, all DAO initialization, SQLite integrity_check and foreign_key_check, close/reopen persistence, corrupt database rejection without fallback creation, restored database integrity validation before publishing, Inbox persistence with canonical status, clickable four-tab navigation, database-unavailable fallback, backup asset SHA-256/path/owner validation, asset storage audit, shared attachment reference lifecycle, and BackupArchiveRoundTripValidationTest (export ZIP, SHA-256 corruption rejection, delete-and-restore database plus attachment bytes, SQLite integrity_check). Verify distinct Android share targets: generic captures route to the global inbox, explicit URL-notebook target saves directly to a selected URL notebook, and Media-target shares create or match a Media work. All targets must use shared attachment ingestion, URI permission handling, deduplication, and safe persistence. Verify DreamMemoryDatabase_Impl exists in the integrated APK and release minification is disabled. Capture test reports, screenshots, logs, and SHA256. Deliver only the production Release APK. The isolated Builder publisher must sign it only with the dedicated DM_RELEASE_* production identity, verify the APK certificate SHA-256 against DM_RELEASE_CERT_SHA256, and refuse publication if any required secret or fingerprint check is missing or mismatched. Never fall back to DREAMMEMORY_KEYSTORE_B64 or a Debug identity; never generate or rotate signing keys automatically. Never publish or deliver a Debug APK; Debug variants may only be used internally for Android instrumentation validation. do not equate compile success with UI acceptance.
+Build only this immutable clean-foundation source commit. Compile the isolated minimal Compose application and generated Room implementation. Build internal Debug APK only as an instrumentation target; never deliver it. Build the minified production Release APK for arm64-v8a and x86_64. Run the selected clean UI and Room tests on the fixed API 35 Pixel 2 emulator: render all four tabs, save and display a real Life record, verify file-backed Room data survives database close/reopen, and verify SQLite integrity_check and foreign_key_check. Install the minified Release x86_64 APK on the same emulator, cold-launch it, verify the process remains alive, and verify the application completed a real Room count query. Verify AppDatabase_Impl survives R8 and release minification is enabled. Deliver only the arm64-v8a Release APK, signed by the dedicated DM_RELEASE_* identity and verified against DM_RELEASE_CERT_SHA256. Do not publish or deliver Debug artifacts. Do not build from main or any other source SHA.
 
-Artifact policy: deliver only the production-signed Release APK; never upload, sign, publish, or label a Debug APK as a deliverable. Debug APKs are internal-only test targets.
+This is a clean baseline: main application source sets point only to dm-app/src/cleanMain and instrumentation tests point only to dm-app/src/cleanTest. Legacy feature screens, repositories, startup code, receivers and the previous multi-table Room database are excluded from the APK. No destructive database fallback is permitted.
