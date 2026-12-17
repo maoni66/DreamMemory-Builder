@@ -1171,7 +1171,7 @@ jobs:
           DM_RELEASE_STORE_PASSWORD: ${{ secrets.DM_RELEASE_STORE_PASSWORD }}
           DM_RELEASE_KEY_ALIAS: ${{ secrets.DM_RELEASE_KEY_ALIAS }}
           DM_RELEASE_KEY_PASSWORD: ${{ secrets.DM_RELEASE_KEY_PASSWORD }}
-          DREAMMEMORY_KEYSTORE_B64: ${{ secrets.DREAMMEMORY_KEYSTORE_B64 }}
+          DM_RELEASE_CERT_SHA256: ${{ secrets.DM_RELEASE_CERT_SHA256 }}
           SOURCE_SHA: ${{ needs.build.outputs.source_sha }}
           RUN_ID: ${{ github.run_id }}
           RUN_ATTEMPT: ${{ github.run_attempt }}
@@ -1196,8 +1196,20 @@ jobs:
           keytool -list -keystore "$keystore" -storepass "$STORE_PASSWORD" -alias "$KEY_ALIAS" >/dev/null
           apksigner="$ANDROID_HOME/build-tools/36.0.0/apksigner"
           test -x "$apksigner"
+          test -n "${DM_RELEASE_CERT_SHA256:-}" || { echo "Missing pinned production certificate SHA-256"; exit 1; }
           "$apksigner" sign --ks "$keystore" --ks-key-alias "$KEY_ALIAS" --ks-pass "pass:$STORE_PASSWORD" --key-pass "pass:$KEY_PASSWORD" "$apk"
-          "$apksigner" verify --verbose --print-certs "$apk"
+          verify_output="$("$apksigner" verify --verbose --print-certs "$apk" 2>&1)"
+          printf '%s\\n' "$verify_output"
+          expected_cert_sha="$(printf '%s' "$DM_RELEASE_CERT_SHA256" | tr -d ':[:space:]' | tr '[:lower:]' '[:upper:]')"
+          actual_cert_sha="$(printf '%s\\n' "$verify_output" | awk -F': ' '/certificate SHA-256 digest:/ {gsub(/[^0-9A-Fa-f]/, "", $2); print toupper($2); exit}')"
+          test -n "$actual_cert_sha" || { echo "Could not read APK signing certificate SHA-256"; exit 1; }
+          if [[ "$actual_cert_sha" != "$expected_cert_sha" ]]; then
+            echo "Release signing certificate fingerprint mismatch; refusing publication."
+            echo "Expected: $expected_cert_sha"
+            echo "Actual:   $actual_cert_sha"
+            exit 1
+          fi
+          echo "Release APK signature verified against the pinned DreamMemory production certificate."
           rm -f "$keystore"
           signed="$RUNNER_TEMP/DreamMemory-$SOURCE_SHA-arm64-v8a.apk"
           mv "$apk" "$signed"
