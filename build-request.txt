@@ -1,13 +1,11 @@
-DreamMemory clean foundation Release with explicit Release instrumentation variant and preflight validation
+DreamMemory clean foundation Release: shared inbox and attachment persistence baseline
 
 Source ref: rebuild/clean-room
-Source SHA: ce10be9f376458518168ae94cf02aa94e8ef1900
-Expected source SHA at trigger: ce10be9f376458518168ae94cf02aa94e8ef1900
+Source SHA: 9f5ed673d2b1e306140664193d89e34618632eba
+Expected source SHA at trigger: 9f5ed673d2b1e306140664193d89e34618632eba
 Validation scope: app
 Instrumentation class: com.dreammemory.app.CleanFoundationUiTest
 Run JVM tests: yes
 Deliver APK: yes
 
-Build only this immutable clean-foundation source commit. Do not build Debug APKs. Build the minified Release APK for arm64-v8a and x86_64. Build and run the Release instrumentation variant only; the Android Gradle Plugin must expose assembleReleaseAndroidTest, installRelease and connectedReleaseAndroidTest before any emulator is started. Preflight all required tasks before emulator boot and fail immediately with available-task diagnostics if any are missing. Run Room close/reopen persistence and SQLite integrity/foreign-key checks in local Robolectric JVM tests without starting an emulator. Use the fixed API 35 Pixel 2 emulator only for the UI test: render all four tabs and save/display a real Life record. Install the minified Release x86_64 APK on the same emulator, cold-launch it, verify the process remains alive, and verify the application completed a real Room count query. Verify AppDatabase_Impl survives R8 and release minification is enabled. Deliver only the arm64-v8a Release APK, signed by the dedicated DM_RELEASE_* identity and verified against DM_RELEASE_CERT_SHA256. Do not publish or deliver Debug or other non-Release artifacts. Do not build from main or any other source SHA.
-
-This is a clean baseline: main application source sets point only to dm-app/src/cleanMain and instrumentation tests point only to dm-app/src/cleanTest. Legacy feature screens, repositories, startup code, receivers and the previous multi-table Room database are excluded from the APK. No destructive database fallback is permitted.
+Build only this immutable Source commit. Do not build Debug APKs. Build minified Release APKs for arm64-v8a and x86_64. Run the local Robolectric JVM persistence suite for record and inbox persistence, shared attachment references, last-reference orphan detection, SQLite integrity_check and foreign_key_check. Use the fixed API 35 Pixel 2 emulator only for the existing UI test and Release x86_64 install/cold-launch/process/Room readiness checks. Preflight assembleReleaseAndroidTest, installRelease and connectedReleaseAndroidTest before emulator startup. Verify AppDatabase_Impl survives R8 and Release minification remains enabled. Deliver only the arm64-v8a Release APK, signed with the dedicated DM_RELEASE_* identity and verified against DM_RELEASE_CERT_SHA256. Do not publish or deliver Debug or other non-Release artifacts. Do not build from main or another Source SHA.
