@@ -1,11 +1,11 @@
-DreamMemory clean foundation Release: shared inbox and attachment persistence baseline
+DreamMemory clean foundation Release: shared inbox and content-addressed attachment storage
 
 Source ref: rebuild/clean-room
-Source SHA: 9f5ed673d2b1e306140664193d89e34618632eba
-Expected source SHA at trigger: 9f5ed673d2b1e306140664193d89e34618632eba
+Source SHA: 82da94d3e5808486967fc5e314f5df60e8eb3fab
+Expected source SHA at trigger: 82da94d3e5808486967fc5e314f5df60e8eb3fab
 Validation scope: app
 Instrumentation class: com.dreammemory.app.CleanFoundationUiTest
 Run JVM tests: yes
 Deliver APK: yes
 
-Build only this immutable Source commit. Do not build Debug APKs. Build minified Release APKs for arm64-v8a and x86_64. Run the local Robolectric JVM persistence suite for record and inbox persistence, shared attachment references, last-reference orphan detection, SQLite integrity_check and foreign_key_check. Use the fixed API 35 Pixel 2 emulator only for the existing UI test and Release x86_64 install/cold-launch/process/Room readiness checks. Preflight assembleReleaseAndroidTest, installRelease and connectedReleaseAndroidTest before emulator startup. Verify AppDatabase_Impl survives R8 and Release minification remains enabled. Deliver only the arm64-v8a Release APK, signed with the dedicated DM_RELEASE_* identity and verified against DM_RELEASE_CERT_SHA256. Do not publish or deliver Debug or other non-Release artifacts. Do not build from main or another Source SHA.
+Build only this immutable Source commit. Do not build Debug APKs. Build minified Release APKs for arm64-v8a and x86_64. Run JVM tests for Room persistence, inbox records, shared attachment reference lifecycle, SHA-256 content deduplication, bounded import, safe path resolution, SQLite integrity_check and foreign_key_check. Emulator validation is limited to the existing UI navigation/record flow and Release x86_64 install/cold-launch/Room readiness. Preflight required Release instrumentation tasks before emulator startup. Verify AppDatabase_Impl survives R8 and Release minification remains enabled. Deliver only the arm64-v8a Release APK signed with the pinned DM_RELEASE_* identity and verified against DM_RELEASE_CERT_SHA256. Do not publish or deliver Debug or other non-Release artifacts. Do not build from main or another Source SHA.
