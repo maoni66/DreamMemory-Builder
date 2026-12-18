@@ -1,11 +1,11 @@
-DreamMemory clean foundation Release: integrated shared attachment repository
+DreamMemory Release validation: Android share intake and attachment repository
 
 Source ref: rebuild/clean-room
-Source SHA: 0a2aa4326104500174bad75b1a2af281acc312e3
-Expected source SHA at trigger: 0a2aa4326104500174bad75b1a2af281acc312e3
+Source SHA: a07956f3cf156bb65587755582e02f526508392e
+Expected source SHA at trigger: a07956f3cf156bb65587755582e02f526508392e
 Validation scope: app
 Instrumentation class: com.dreammemory.app.CleanFoundationUiTest
 Run JVM tests: yes
 Deliver APK: yes
 
-Build only this immutable Source commit. Never build Debug APKs. Build minified Release APKs for arm64-v8a and x86_64. Run JVM tests covering Room persistence, inbox data, attachment SHA-256 deduplication, repository metadata/reference transactions, two-owner shared-file retention until final detach, bounded input, path traversal rejection, SQLite integrity_check and foreign_key_check. Emulator validation only for existing UI navigation/record flow and Release x86_64 install/cold-launch/Room readiness. Preflight required Release instrumentation tasks before emulator startup. Verify AppDatabase_Impl survives R8 and Release minification remains enabled. Deliver only the arm64-v8a Release APK signed with pinned DM_RELEASE_* identity and verified against DM_RELEASE_CERT_SHA256. Do not publish or deliver Debug or other non-Release artifacts. Do not build from main or another Source SHA.
+Build only this immutable Source commit. Do not build Debug APKs. Build minified Release APKs for arm64-v8a and x86_64. Run JVM/Robolectric tests for Room persistence, JUnit void coroutine test methods, attachment content-addressed deduplication, serialized shared-reference lifecycle, final physical deletion, bounded import, path traversal rejection, and Android ACTION_SEND text/link persistence into the pending inbox. Emulator validation only for existing Compose navigation/record flow and Release x86_64 install/cold-launch/Room readiness. Preflight required Release instrumentation tasks before emulator startup. Verify Room generated implementation survives R8 and Release minification remains enabled. Deliver only arm64-v8a Release APK signed with pinned DM_RELEASE_* identity and verified against DM_RELEASE_CERT_SHA256. Do not publish or deliver Debug or other non-Release artifacts.
