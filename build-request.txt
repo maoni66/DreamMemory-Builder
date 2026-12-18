@@ -1,11 +1,11 @@
 DreamMemory Release validation: compile and complete app regression
 
 Source ref: rebuild/clean-room
-Source SHA: 4e8ddcace7f3fdb1bac3d765e836a2cf55168269
-Expected source SHA at trigger: 4e8ddcace7f3fdb1bac3d765e836a2cf55168269
+Source SHA: 92b579da025e1e2dc76ba2b5962934fa1c758a83
+Expected source SHA at trigger: 92b579da025e1e2dc76ba2b5962934fa1c758a83
 Validation scope: app
 Instrumentation class:
 Run JVM tests: yes
 Deliver APK: yes
 
-Build only this immutable Source commit. Never build Debug APKs. Build minified Release APKs for arm64-v8a and x86_64. Run JVM unit tests and the COMPLETE Android instrumentation suite (Instrumentation class intentionally blank): Room persistence/reopen, database integrity and foreign-key checks, attachment file store and SHA-256 deduplication, attachment reference sharing/detach/orphan cleanup, safe URL parsing and cache persistence, Android share-intent intake, Inbox archive-to-Life transaction, Life records/calendar/todos, Media catalog/progress/history/status, Creative album/page operations, and four-tab UI flows. Use one API 35 Pixel 2 emulator only for instrumentation and Release x86_64 install/cold-launch/Room readiness. Ensure androidx.tracing.Trace is packaged in app and instrumentation runtime; retain androidx.tracing classes in minified Release using the app ProGuard rules; Room generated implementation survives R8. Deliver only arm64-v8a Release APK signed with pinned DM_RELEASE_* identity and verify DM_RELEASE_CERT_SHA256. No Debug artifacts.
+Build only this immutable Source commit. Never build Debug APKs. Build minified Release APKs for arm64-v8a and x86_64. Run JVM unit tests and the COMPLETE Android instrumentation suite (Instrumentation class intentionally blank): Room persistence/reopen, database integrity and foreign-key checks, attachment file store and SHA-256 deduplication, attachment reference sharing/detach/orphan cleanup, safe URL parsing and cache persistence, Android share-intent intake, Inbox archive-to-Life transaction, Life records/calendar/todos, Media catalog/progress/history/status, Creative album/page operations, and four-tab UI flows. Use one API 35 Pixel 2 emulator only for instrumentation and Release x86_64 install/cold-launch/Room readiness. Ensure androidx.tracing.Trace is packaged in app and instrumentation runtime; retain androidx.tracing classes in minified Release using the app ProGuard rules; retain kotlinx.coroutines runtime classes required by instrumentation in the minified Release; Room generated implementation survives R8. Deliver only arm64-v8a Release APK signed with pinned DM_RELEASE_* identity and verify DM_RELEASE_CERT_SHA256. No Debug artifacts.
