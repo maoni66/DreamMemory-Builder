@@ -1,11 +1,11 @@
-DreamMemory clean foundation Release: shared inbox and content-addressed attachment storage
+DreamMemory clean foundation Release: integrated shared attachment repository
 
 Source ref: rebuild/clean-room
-Source SHA: 82da94d3e5808486967fc5e314f5df60e8eb3fab
-Expected source SHA at trigger: 82da94d3e5808486967fc5e314f5df60e8eb3fab
+Source SHA: 0a2aa4326104500174bad75b1a2af281acc312e3
+Expected source SHA at trigger: 0a2aa4326104500174bad75b1a2af281acc312e3
 Validation scope: app
 Instrumentation class: com.dreammemory.app.CleanFoundationUiTest
 Run JVM tests: yes
 Deliver APK: yes
 
-Build only this immutable Source commit. Do not build Debug APKs. Build minified Release APKs for arm64-v8a and x86_64. Run JVM tests for Room persistence, inbox records, shared attachment reference lifecycle, SHA-256 content deduplication, bounded import, safe path resolution, SQLite integrity_check and foreign_key_check. Emulator validation is limited to the existing UI navigation/record flow and Release x86_64 install/cold-launch/Room readiness. Preflight required Release instrumentation tasks before emulator startup. Verify AppDatabase_Impl survives R8 and Release minification remains enabled. Deliver only the arm64-v8a Release APK signed with the pinned DM_RELEASE_* identity and verified against DM_RELEASE_CERT_SHA256. Do not publish or deliver Debug or other non-Release artifacts. Do not build from main or another Source SHA.
+Build only this immutable Source commit. Never build Debug APKs. Build minified Release APKs for arm64-v8a and x86_64. Run JVM tests covering Room persistence, inbox data, attachment SHA-256 deduplication, repository metadata/reference transactions, two-owner shared-file retention until final detach, bounded input, path traversal rejection, SQLite integrity_check and foreign_key_check. Emulator validation only for existing UI navigation/record flow and Release x86_64 install/cold-launch/Room readiness. Preflight required Release instrumentation tasks before emulator startup. Verify AppDatabase_Impl survives R8 and Release minification remains enabled. Deliver only the arm64-v8a Release APK signed with pinned DM_RELEASE_* identity and verified against DM_RELEASE_CERT_SHA256. Do not publish or deliver Debug or other non-Release artifacts. Do not build from main or another Source SHA.
