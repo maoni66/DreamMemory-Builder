@@ -1,13 +1,13 @@
-DreamMemory clean foundation Release with four-tab UI and real Room persistence acceptance
+DreamMemory clean foundation Release with explicit Release instrumentation variant and preflight validation
 
 Source ref: rebuild/clean-room
-Source SHA: 0185b1eca2bcfe3d6cfb1b7aff5b358e1cf34a48
-Expected source SHA at trigger: 0185b1eca2bcfe3d6cfb1b7aff5b358e1cf34a48
+Source SHA: 450b0f453c1d9bdb021533347e3a82efbe8aceb4
+Expected source SHA at trigger: 450b0f453c1d9bdb021533347e3a82efbe8aceb4
 Validation scope: app
 Instrumentation class: com.dreammemory.app.CleanFoundationUiTest,com.dreammemory.app.CleanRoomPersistenceTest
 Run JVM tests: no
 Deliver APK: yes
 
-Build only this immutable clean-foundation source commit. Compile the isolated minimal Compose application and generated Room implementation. Do not build Debug APKs. Run the acceptance suite against the minified Release variant only. Build the minified production Release APK for arm64-v8a and x86_64. Run the selected clean UI and Room tests on the fixed API 35 Pixel 2 emulator: render all four tabs, save and display a real Life record, verify file-backed Room data survives database close/reopen, and verify SQLite integrity_check and foreign_key_check. Install the minified Release x86_64 APK on the same emulator, cold-launch it, verify the process remains alive, and verify the application completed a real Room count query. Verify AppDatabase_Impl survives R8 and release minification is enabled. Deliver only the arm64-v8a Release APK, signed by the dedicated DM_RELEASE_* identity and verified against DM_RELEASE_CERT_SHA256. Do not publish or deliver Debug or other non-Release artifacts. Do not build from main or any other source SHA.
+Build only this immutable clean-foundation source commit. Do not build Debug APKs. Build the minified Release APK for arm64-v8a and x86_64. Build and run the Release instrumentation variant only; the Android Gradle Plugin must expose assembleReleaseAndroidTest, installRelease and connectedReleaseAndroidTest before any emulator is started. Preflight all required tasks before emulator boot and fail immediately with available-task diagnostics if any are missing. Run the selected clean UI and Room tests on the fixed API 35 Pixel 2 emulator: render all four tabs, save and display a real Life record, verify file-backed Room data survives database close/reopen, and verify SQLite integrity_check and foreign_key_check. Install the minified Release x86_64 APK on the same emulator, cold-launch it, verify the process remains alive, and verify the application completed a real Room count query. Verify AppDatabase_Impl survives R8 and release minification is enabled. Deliver only the arm64-v8a Release APK, signed by the dedicated DM_RELEASE_* identity and verified against DM_RELEASE_CERT_SHA256. Do not publish or deliver Debug or other non-Release artifacts. Do not build from main or any other source SHA.
 
 This is a clean baseline: main application source sets point only to dm-app/src/cleanMain and instrumentation tests point only to dm-app/src/cleanTest. Legacy feature screens, repositories, startup code, receivers and the previous multi-table Room database are excluded from the APK. No destructive database fallback is permitted.
