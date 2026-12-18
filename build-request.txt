@@ -1,11 +1,11 @@
-DreamMemory Release validation: Android share intake and attachment repository
+DreamMemory Release validation: complete pending inbox and attachment lifecycle
 
 Source ref: rebuild/clean-room
-Source SHA: a07956f3cf156bb65587755582e02f526508392e
-Expected source SHA at trigger: a07956f3cf156bb65587755582e02f526508392e
+Source SHA: 248310b219543a6d380bda4768615f0668de7e82
+Expected source SHA at trigger: 248310b219543a6d380bda4768615f0668de7e82
 Validation scope: app
 Instrumentation class: com.dreammemory.app.CleanFoundationUiTest
 Run JVM tests: yes
 Deliver APK: yes
 
-Build only this immutable Source commit. Do not build Debug APKs. Build minified Release APKs for arm64-v8a and x86_64. Run JVM/Robolectric tests for Room persistence, JUnit void coroutine test methods, attachment content-addressed deduplication, serialized shared-reference lifecycle, final physical deletion, bounded import, path traversal rejection, and Android ACTION_SEND text/link persistence into the pending inbox. Emulator validation only for existing Compose navigation/record flow and Release x86_64 install/cold-launch/Room readiness. Preflight required Release instrumentation tasks before emulator startup. Verify Room generated implementation survives R8 and Release minification remains enabled. Deliver only arm64-v8a Release APK signed with pinned DM_RELEASE_* identity and verified against DM_RELEASE_CERT_SHA256. Do not publish or deliver Debug or other non-Release artifacts.
+Build only this immutable Source commit. Never build Debug APKs. Build minified Release APKs for arm64-v8a and x86_64. JVM tests must run only pure file-store tests (SHA-256 content deduplication, bounded import, filename sanitization and path traversal). Room persistence, attachment repository shared-reference lifecycle, Android ACTION_SEND/ACTION_SEND_MULTIPLE/PROCESS_TEXT intake, and UI inbox/back navigation are Android instrumentation tests under src/cleanTest and must run on the already-required single API 35 Pixel 2 emulator; do not use Robolectric or download android-all at test runtime. Validate Room integrity_check, foreign_key_check, close/reopen persistence, shared attachment retention until final detach, text/link inbox persistence and selected-text intake. Emulator validation also covers existing four-tab navigation/record save and minified Release install/cold launch/Room readiness. Preflight required Release instrumentation tasks before emulator startup. Verify Room generated implementation survives R8 and Release minification remains enabled. Deliver only arm64-v8a Release APK signed with pinned DM_RELEASE_* identity and verified against DM_RELEASE_CERT_SHA256. Do not publish or deliver Debug or other non-Release artifacts.
