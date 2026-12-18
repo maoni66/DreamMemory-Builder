@@ -509,11 +509,31 @@ jobs:
         with:
           gradle-version: "9.4.1"
 
-      - name: Compile new DreamMemory app instrumentation tests
+      - name: Compile minified Release instrumentation tests
         if: steps.request.outputs.needs_build == 'true' && (steps.request.outputs.validation_scope == 'quick' || steps.request.outputs.validation_scope == 'app' || steps.request.outputs.validation_scope == 'emulator' || steps.request.outputs.validation_scope == 'full')
         timeout-minutes: 30
         shell: bash
-        run: gradle :dm-app:assembleDebugAndroidTest --no-configuration-cache --stacktrace --console=plain
+        run: |
+          set -euo pipefail
+          gradle :dm-app:assembleReleaseAndroidTest --no-configuration-cache --stacktrace --console=plain
+
+      - name: Preflight required Release emulator tasks before boot
+        if: steps.request.outputs.needs_build == 'true' && (steps.request.outputs.validation_scope == 'app' || steps.request.outputs.validation_scope == 'emulator' || steps.request.outputs.validation_scope == 'full')
+        timeout-minutes: 5
+        shell: bash
+        run: |
+          set -euo pipefail
+          task_list="$RUNNER_TEMP/dm-release-gradle-tasks.txt"
+          gradle :dm-app:tasks --all --no-configuration-cache --console=plain > "$task_list"
+          for required_task in assembleReleaseAndroidTest installRelease connectedReleaseAndroidTest; do
+            if ! grep -Eq "^[[:space:]]*${required_task}([[:space:]]|$)" "$task_list"; then
+              echo "Required Release validation task is missing: :dm-app:${required_task}"
+              echo "Available related tasks:"
+              grep -E 'Release(AndroidTest)?|connected.*AndroidTest|installRelease' "$task_list" || true
+              exit 1
+            fi
+          done
+          echo "Release instrumentation task graph preflight passed before emulator startup."
 
       - name: Enable KVM for Android emulator
         if: steps.request.outputs.needs_build == 'true' && (steps.request.outputs.validation_scope == 'life-app' || steps.request.outputs.validation_scope == 'app' || steps.request.outputs.validation_scope == 'emulator' || steps.request.outputs.validation_scope == 'full')
