@@ -341,7 +341,7 @@ jobs:
           free -h
           rerun_args=()
           if [[ "${{ steps.request.outputs.validation_scope }}" == "app-fast" ]]; then rerun_args=(); fi
-          gradle :dm-app:testDebugUnitTest "${test_args[@]}" "${rerun_args[@]}" --no-configuration-cache --info --stacktrace --console=plain &
+          gradle :dm-app:testReleaseUnitTest "${test_args[@]}" "${rerun_args[@]}" --no-configuration-cache --info --stacktrace --console=plain &
           gradle_pid=$!
           monitor_count=0
           while kill -0 "$gradle_pid" 2>/dev/null; do
