@@ -1,11 +1,11 @@
-DreamMemory Release validation: verify retained HTML WebView shell, Room state, native inbox and photo attachments
+DreamMemory incremental Release Kotlin compile check: native Life record bridge integration
 
 Source ref: rebuild/clean-room
-Source SHA: 873e7fa479f037f38b9800c1b2a8519a649a4ecd
-Expected source SHA at trigger: 873e7fa479f037f38b9800c1b2a8519a649a4ecd
-Validation scope: app
+Source SHA: b4831bdaa381511aac4037988d94bd5148a053f9
+Expected source SHA at trigger: b4831bdaa381511aac4037988d94bd5148a053f9
+Validation scope: app-compile
 Instrumentation class:
-Run JVM tests: yes
-Deliver APK: yes
+Run JVM tests: no
+Deliver APK: no
 
-Build only this immutable Source commit. Never build Debug APKs. Build minified Release APKs for arm64-v8a and x86_64. Run JVM unit tests and the COMPLETE Android instrumentation suite. Verify Room.databaseBuilder can resolve androidx.room.Room from the minified Release target APK, and exercise persistence/reopen, database integrity and foreign-key checks, attachment file store and SHA-256 deduplication, file retention after record/page deletion without reference-count cleanup, safe URL parsing and cache persistence, Android share-intent intake, Inbox archive-to-Life transaction, Life records/todos, Media catalog/progress/history/status, Creative album/page operations, four-tab HTML WebView load and Room state persistence, Android ACTION_SEND shared-text intake into native Inbox. Use one API 35 Pixel 2 emulator only for instrumentation and Release x86_64 install/cold-launch/Room readiness. Verify Room runtime and generated implementation survive R8, along with required tracing and coroutine runtime classes. Deliver only arm64-v8a Release APK signed with pinned DM_RELEASE_* identity and verify DM_RELEASE_CERT_SHA256. No Debug artifacts.
+Compile only the integrated minified Release Kotlin app and Release instrumentation sources using Gradle incremental compilation and caches. Do not assemble an APK, start an emulator, or run instrumentation tests in this lightweight validation pass. Never build Debug APKs.
