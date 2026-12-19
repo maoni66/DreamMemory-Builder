@@ -878,15 +878,18 @@ jobs:
             # Reinstall the exact immutable APK before the post-test launch/evidence capture.
             adb install -r "$target_apk"
             adb shell pm path com.dreammemory.app
+            adb shell am force-stop com.dreammemory.app
             adb logcat -c
             adb shell am start -W -n com.dreammemory.app/.DreamMemoryWebActivity
-            for attempt in $(seq 1 40); do
-              if adb logcat -d -s DreamMemory:I | grep -Fq "WebView HTML ready; tabs=4"; then
+            for attempt in $(seq 1 60); do
+              launch_log="$(adb logcat -d -v brief -s DreamMemory:I ActivityTaskManager:I)"
+              if grep -Fq "WebView HTML ready; tabs=4" <<<"$launch_log" && grep -Fq "Displayed com.dreammemory.app/.DreamMemoryWebActivity" <<<"$launch_log"; then
                 break
               fi
               sleep 0.5
             done
             app_log="$(adb logcat -d -v brief -s DreamMemory:I)"
+            launch_log="$(adb logcat -d -v brief -s ActivityTaskManager:I)"
             if ! grep -Fq "Room database opened" <<<"$app_log"; then
               echo "Room database did not open during the WebView cold launch."
               snapshot_emulator
@@ -894,6 +897,11 @@ jobs:
             fi
             if ! grep -Fq "WebView HTML ready; tabs=4" <<<"$app_log"; then
               echo "The four-tab HTML interface did not finish initialization after the cold launch."
+              snapshot_emulator
+              exit 1
+            fi
+            if ! grep -Fq "Displayed com.dreammemory.app/.DreamMemoryWebActivity" <<<"$launch_log"; then
+              echo "Android did not finish displaying the WebView activity after cold launch."
               snapshot_emulator
               exit 1
             fi

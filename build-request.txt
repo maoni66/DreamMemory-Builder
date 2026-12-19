@@ -1,8 +1,8 @@
 DreamMemory incremental Release Kotlin compile check: native Life records and photo attachment relations
 
 Source ref: rebuild/clean-room
-Source SHA: 3c0ba21b893d8e1a72d5d7c88aef9ef7f8d66ce1
-Expected source SHA at trigger: 3c0ba21b893d8e1a72d5d7c88aef9ef7f8d66ce1
+Source SHA: 9f2640a0c12ca0b184781e3dfffbb7f16f6b945d
+Expected source SHA at trigger: 9f2640a0c12ca0b184781e3dfffbb7f16f6b945d
 Validation scope: app-compile
 Instrumentation class:
 Run JVM tests: no
