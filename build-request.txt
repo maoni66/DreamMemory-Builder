@@ -1,9 +1,9 @@
 # DreamMemory immutable source validation request
-Request: V5 HTML and media data-model integration compile validation
+Request: V5 HTML framework and media/inbox integration batch
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: feature/v5-webview-html-foundation
-Source SHA: 4bcca64e24e003427aeaa99cef3f21e9e5f27262
-Expected artifact: none (compile validation only)
+Source SHA: 069bf418858d524298c3ea2e27de14cce7342abb
+Expected artifact: none (lightweight compile validation only)
 Build variant: Release
 Validation scope: app-compile
 Instrumentation test class:
@@ -12,9 +12,8 @@ Deliver APK: no
 
 Validation notes:
 - Compile the exact immutable Source SHA above.
-- Compile :dm-app:compileReleaseKotlin and :dm-app:compileReleaseAndroidTestKotlin only.
-- The app's testBuildType is explicitly Release; do not build Debug APKs or Debug test variants.
-- Do not start an emulator or run instrumentation tests in this compile-only pass.
-- Do not create, sign, upload, or publish APKs in this pass.
-- If compilation fails, preserve full logs and identify the first actionable compiler or Gradle error.
-- Do not modify the DreamMemory source repository while this Source SHA is being validated.
+- Run only incremental :dm-app:compileReleaseKotlin and :dm-app:compileReleaseAndroidTestKotlin checks.
+- Do not assemble a full APK, run UI/instrumentation tests, start an emulator, or publish artifacts.
+- Keep the compile report and first actionable error if a task fails.
+- The DreamMemory source repository must not be modified while this Source SHA is being validated.
+- HTML script syntax and structural checks are performed separately before Android integration.
