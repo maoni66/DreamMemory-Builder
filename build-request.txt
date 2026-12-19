@@ -1,8 +1,8 @@
 # DreamMemory immutable source validation request
-Request: Media inbox archive idempotency and DAO regression compile check
+Request: Fix active source shared URL extractor import compile check
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: rebuild/clean-room
-Source SHA: 6919941092b3d562a5b40421ee6a3c05ec63c5c5
+Source SHA: 747813a74fcb5dc3eaf93af86fb8267b9dfe894d
 Expected artifact: none (Release Kotlin compile validation only)
 Build variant: Release
 Validation scope: app-compile
