@@ -324,7 +324,7 @@ jobs:
           retention-days: 14
 
       - name: Isolate Android duplicate-class check
-        if: steps.request.outputs.needs_build == 'true' && steps.request.outputs.validation_scope != 'database' && steps.request.outputs.validation_scope != 'life-domain' && steps.request.outputs.validation_scope != 'life-feature' && steps.request.outputs.validation_scope != 'life-app' && steps.request.outputs.validation_scope != 'life-app-assemble' && steps.request.outputs.validation_scope != 'app-compile'
+        if: steps.request.outputs.needs_build == 'true' && steps.request.outputs.validation_scope != 'database' && steps.request.outputs.validation_scope != 'life-domain' && steps.request.outputs.validation_scope != 'life-feature' && steps.request.outputs.validation_scope != 'life-app' && steps.request.outputs.validation_scope != 'life-app-assemble' && steps.request.outputs.validation_scope != 'app-compile' && steps.request.outputs.validation_scope != 'html-assets'
         timeout-minutes: 12
         shell: bash
         run: |
@@ -336,7 +336,7 @@ jobs:
           fi
 
       - name: Run JVM unit tests
-        if: steps.request.outputs.needs_build == 'true' && steps.request.outputs.validation_scope != 'database' && steps.request.outputs.validation_scope != 'life-domain' && steps.request.outputs.validation_scope != 'life-feature' && steps.request.outputs.validation_scope != 'life-app' && steps.request.outputs.validation_scope != 'app-compile' && steps.request.outputs.run_jvm_tests == 'yes'
+        if: steps.request.outputs.needs_build == 'true' && steps.request.outputs.validation_scope != 'database' && steps.request.outputs.validation_scope != 'life-domain' && steps.request.outputs.validation_scope != 'life-feature' && steps.request.outputs.validation_scope != 'life-app' && steps.request.outputs.validation_scope != 'app-compile' && steps.request.outputs.validation_scope != 'html-assets' && steps.request.outputs.run_jvm_tests == 'yes'
         # Cold Room/KSP generation needs a larger memory and time budget; development builds may select exact JVM test classes.
         timeout-minutes: 45
         env:
@@ -411,7 +411,7 @@ jobs:
           wait "$gradle_pid"
 
       - name: Build release APK for delivery (never publish Debug variant)
-        if: steps.request.outputs.needs_build == 'true' && steps.request.outputs.validation_scope != 'database' && steps.request.outputs.validation_scope != 'life-domain' && steps.request.outputs.validation_scope != 'life-feature' && steps.request.outputs.validation_scope != 'life-app' && steps.request.outputs.validation_scope != 'app-compile'
+        if: steps.request.outputs.needs_build == 'true' && steps.request.outputs.validation_scope != 'database' && steps.request.outputs.validation_scope != 'life-domain' && steps.request.outputs.validation_scope != 'life-feature' && steps.request.outputs.validation_scope != 'life-app' && steps.request.outputs.validation_scope != 'app-compile' && steps.request.outputs.validation_scope != 'html-assets'
         timeout-minutes: 60
         shell: bash
         run: |
@@ -423,7 +423,7 @@ jobs:
           stat -c '%n %s bytes' "$arm64_apk"
 
       - name: Verify ABI split outputs and report install package sizes
-        if: steps.request.outputs.needs_build == 'true' && steps.request.outputs.validation_scope != 'database' && steps.request.outputs.validation_scope != 'life-domain' && steps.request.outputs.validation_scope != 'life-feature' && steps.request.outputs.validation_scope != 'life-app' && steps.request.outputs.validation_scope != 'app-compile'
+        if: steps.request.outputs.needs_build == 'true' && steps.request.outputs.validation_scope != 'database' && steps.request.outputs.validation_scope != 'life-domain' && steps.request.outputs.validation_scope != 'life-feature' && steps.request.outputs.validation_scope != 'life-app' && steps.request.outputs.validation_scope != 'app-compile' && steps.request.outputs.validation_scope != 'html-assets'
         shell: bash
         run: |
           set -euo pipefail
@@ -441,7 +441,7 @@ jobs:
           [[ "$x86_abis" == "x86_64 " || "$x86_abis" == "x86_64" ]] || { echo "x86_64 APK contains unexpected ABI libraries"; exit 1; }
 
       - name: Verify generated Room implementation in integrated app APK and release minification setting
-        if: steps.request.outputs.needs_build == 'true' && steps.request.outputs.validation_scope != 'database' && steps.request.outputs.validation_scope != 'life-domain' && steps.request.outputs.validation_scope != 'life-feature' && steps.request.outputs.validation_scope != 'life-app' && steps.request.outputs.validation_scope != 'life-app-assemble' && steps.request.outputs.validation_scope != 'app-compile'
+        if: steps.request.outputs.needs_build == 'true' && steps.request.outputs.validation_scope != 'database' && steps.request.outputs.validation_scope != 'life-domain' && steps.request.outputs.validation_scope != 'life-feature' && steps.request.outputs.validation_scope != 'life-app' && steps.request.outputs.validation_scope != 'life-app-assemble' && steps.request.outputs.validation_scope != 'app-compile' && steps.request.outputs.validation_scope != 'html-assets'
         shell: bash
         run: |
           set -euo pipefail
