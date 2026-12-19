@@ -2,7 +2,7 @@
 Request: V5 HTML framework and media/inbox integration batch
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: feature/v5-webview-html-foundation
-Source SHA: 069bf418858d524298c3ea2e27de14cce7342abb
+Source SHA: 8717d839f719cd0019b5f8ffb7664982cb85efa5
 Expected artifact: none (lightweight compile validation only)
 Build variant: Release
 Validation scope: app-compile
