@@ -1,8 +1,8 @@
-DreamMemory media persistence, bookmarks and Reader interoperability compile validation
+DreamMemory webpage parsing, clipping and media reconciliation compile validation
 
 Source ref: rebuild/clean-room
-Source SHA: a34ec692e6465240c02c23825f67bb92ef513716
-Expected source SHA at trigger: a34ec692e6465240c02c23825f67bb92ef513716
+Source SHA: 3a5f42ccb7b28c6c0c3a2afcd96f5813def12398
+Expected source SHA at trigger: 3a5f42ccb7b28c6c0c3a2afcd96f5813def12398
 Validation scope: app-compile
 Instrumentation class:
 Run JVM tests: no
