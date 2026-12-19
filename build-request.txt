@@ -1,8 +1,8 @@
 DreamMemory Release validation: verify retained HTML WebView shell, Room state, native inbox and photo attachments
 
 Source ref: rebuild/clean-room
-Source SHA: e0dd572b6a37a73b912dd4952677a369fea671e0
-Expected source SHA at trigger: e0dd572b6a37a73b912dd4952677a369fea671e0
+Source SHA: bf41ef93908bfd1b1850300bf0fc0eca22dd674e
+Expected source SHA at trigger: bf41ef93908bfd1b1850300bf0fc0eca22dd674e
 Validation scope: app
 Instrumentation class:
 Run JVM tests: yes
