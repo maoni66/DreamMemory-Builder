@@ -1,14 +1,12 @@
-DreamMemory Release validation: visible HTML WebView, native Life CRUD, Room persistence and attachment retention
+DreamMemory Release validation: visible HTML WebView, native Life CRUD, Room persistence and inbox import
 
 Source ref: rebuild/clean-room
 Source SHA: 4400121fbd3aa75254cbce753ba734179b9241c0
 Expected source SHA at trigger: 4400121fbd3aa75254cbce753ba734179b9241c0
-Validation scope: app-compile
+Validation scope: app
 Instrumentation class:
-Run JVM tests: no
-Deliver APK: no
-
-Compile only the integrated minified Release Kotlin app sources and Release instrumentation sources incrementally. Do not assemble APKs, run emulator or instrumentation runtime tests, or produce Debug artifacts. This pass validates Kotlin integration for the Android share/deep-link changes; HTML-only layout changes are checked separately.
+Run JVM tests: yes
+Deliver APK: yes
 
 Build only this immutable Source commit. Never build Debug APKs. Build minified Release APKs for arm64-v8a and x86_64. Run JVM unit tests and the complete Android instrumentation suite. Verify Room.databaseBuilder can resolve androidx.room.Room from the minified Release target APK, and exercise persistence/reopen, database integrity and foreign-key checks, attachment file store and SHA-256 deduplication, file retention after record/page deletion without reference-count cleanup, safe URL parsing and cache persistence, Android share-intent intake, Inbox archive-to-Life transaction, HTML-to-Room Life record create/update/delete, Media repository catalog/progress/history/status, Creative album/page operations, four-tab HTML WebView load and visible viewport layout, Room state persistence, and Android ACTION_SEND shared-text intake into the native Inbox.
 
