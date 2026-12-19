@@ -1,8 +1,8 @@
 # DreamMemory immutable source validation request
-Request: Validate inbox multi-attachment entry and native persistence
+Request: Validate inbox attachment detail, preview, open, detach and picker lifecycle
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: rebuild/clean-room
-Source SHA: 7fd5770724d99fa99bd80c1171f8555912602c88
+Source SHA: 5bd41db22c466e5366f1eaae53d4fee1f881a9d2
 Expected artifact: none
 Build variant: Release
 Validation scope: app-compile
