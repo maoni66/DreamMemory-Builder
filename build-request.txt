@@ -1,19 +1,18 @@
 # DreamMemory immutable source validation request
-Request: V5 HTML framework and media/inbox integration batch
+Request: V5 HTML asset and JavaScript validation batch
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: feature/v5-webview-html-foundation
 Source SHA: 8717d839f719cd0019b5f8ffb7664982cb85efa5
-Expected artifact: none (lightweight compile validation only)
+Expected artifact: none (HTML asset merge validation only)
 Build variant: Release
-Validation scope: app-compile
-Instrumentation test class:
+Validation scope: html-assets
+Instrumentation class:
 Run JVM tests: no
 Deliver APK: no
 
 Validation notes:
 - Compile the exact immutable Source SHA above.
-- Run only incremental :dm-app:compileReleaseKotlin and :dm-app:compileReleaseAndroidTestKotlin checks.
-- Do not assemble a full APK, run UI/instrumentation tests, start an emulator, or publish artifacts.
-- Keep the compile report and first actionable error if a task fails.
-- The DreamMemory source repository must not be modified while this Source SHA is being validated.
-- HTML script syntax and structural checks are performed separately before Android integration.
+- Run only :dm-app:mergeReleaseAssets with Gradle build cache and configuration cache.
+- Do not compile instrumentation sources, assemble an APK, run UI/instrumentation tests, start an emulator, or publish artifacts.
+- HTML script syntax and structural checks are performed separately before Android asset integration.
+- Do not modify the DreamMemory source repository while this Source SHA is being validated.
