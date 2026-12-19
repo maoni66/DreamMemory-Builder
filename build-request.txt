@@ -1,8 +1,8 @@
 DreamMemory Release validation: visible HTML WebView, native Life CRUD, Room persistence and inbox import
 
 Source ref: rebuild/clean-room
-Source SHA: 8b1832728d4020de88cb92e44b397a79870be622
-Expected source SHA at trigger: 8b1832728d4020de88cb92e44b397a79870be622
+Source SHA: b5cda1629b329210d968a24ccef754c449fe0dc8
+Expected source SHA at trigger: b5cda1629b329210d968a24ccef754c449fe0dc8
 Validation scope: app-compile
 Instrumentation class:
 Run JVM tests: no
