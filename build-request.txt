@@ -1,8 +1,8 @@
-DreamMemory Release validation: verify retained Room runtime and complete app regression
+DreamMemory Release validation: verify retained Room runtime and complete app regression after Compose test API fix
 
 Source ref: rebuild/clean-room
-Source SHA: 4674e6a68d81a7365a511d9c0c3c5af641ff21ea
-Expected source SHA at trigger: 4674e6a68d81a7365a511d9c0c3c5af641ff21ea
+Source SHA: 98cebd9280f2f76d34814526be610a74081f912b
+Expected source SHA at trigger: 98cebd9280f2f76d34814526be610a74081f912b
 Validation scope: app
 Instrumentation class:
 Run JVM tests: yes
