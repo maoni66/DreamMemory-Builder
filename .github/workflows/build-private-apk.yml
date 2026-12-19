@@ -55,8 +55,8 @@ jobs:
           validation_scope="$(awk -F': ' '/^Validation scope:/ {print $2; exit}' builder/build-request.txt)"
           validation_scope="${validation_scope:-full}"
           case "$validation_scope" in
-            database|apk|quick|life-domain|life-feature|life-app|life-app-assemble|app-compile|app-fast|app|emulator|full) ;;
-            *) echo "Validation scope must be database, apk, quick, life-domain, life-feature, life-app, app-compile, app-fast, app, emulator, or full."; exit 1 ;;
+            database|apk|quick|life-domain|life-feature|life-app|life-app-assemble|html-assets|app-compile|app-fast|app|emulator|full) ;;
+            *) echo "Validation scope must be database, apk, quick, life-domain, life-feature, life-app, app-compile, app-fast, html-assets, app, emulator, or full."; exit 1 ;;
           esac
           echo "validation_scope=$validation_scope" >> "$GITHUB_OUTPUT"
           instrumentation_class="$(awk -F': ' '/^Instrumentation class:/ {print $2; exit}' builder/build-request.txt)"
@@ -252,6 +252,24 @@ jobs:
             life-validation-app/build/outputs/apk/debug/**
             life-validation-app/build/reports/**
             life-validation-app/build/diagnostics/**
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Incrementally merge integrated Release HTML and static assets
+        if: steps.request.outputs.needs_build == 'true' && steps.request.outputs.validation_scope == 'html-assets'
+        shell: bash
+        run: |
+          set -o pipefail
+          gradle :dm-app:mergeReleaseAssets --build-cache --configuration-cache --stacktrace --console=plain 2>&1 | tee "$RUNNER_TEMP/html-assets-validation.log"
+
+      - name: Upload HTML asset validation report
+        if: always() && steps.request.outputs.validation_scope == 'html-assets'
+        uses: actions/upload-artifact@v6
+        with:
+          name: html-assets-validation-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/html-assets-validation.log
+            dm-app/build/reports/**
           if-no-files-found: warn
           retention-days: 14
 
