@@ -1,17 +1,17 @@
 # DreamMemory immutable source validation request
-Request: Fix active source shared URL extractor import compile check
+Request: Validate native media archive HTML integration
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: rebuild/clean-room
-Source SHA: 747813a74fcb5dc3eaf93af86fb8267b9dfe894d
-Expected artifact: none (Release Kotlin compile validation only)
+Source SHA: 6905471d53dd1b89899a6321acb076f49ee5fc1f
+Expected artifact: none (Release HTML asset merge validation only)
 Build variant: Release
-Validation scope: app-compile
+Validation scope: html-assets
 Instrumentation class:
 Run JVM tests: no
 Deliver APK: no
 
 Validation notes:
-- Compile the exact immutable Source SHA above.
-- Run :dm-app:compileReleaseKotlin and :dm-app:compileReleaseAndroidTestKotlin.
-- Do not assemble an APK, publish artifacts, or start an emulator for this compile-only batch.
+- Compile and merge the exact immutable Source SHA above.
+- Run :dm-app:mergeReleaseAssets only.
+- Do not assemble an APK, publish artifacts, or start an emulator for this HTML-only batch.
 - Do not modify the DreamMemory source repository while this Source SHA is being validated.
