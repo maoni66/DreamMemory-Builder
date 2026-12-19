@@ -844,14 +844,14 @@ jobs:
           dexdump_bin="$(find "$ANDROID_HOME/build-tools" -type f -name dexdump -print -quit)"
           mkdir -p "$RUNNER_TEMP/dm-apk-dex"
           unzip -q "$target_apk" 'classes*.dex' -d "$RUNNER_TEMP/dm-apk-dex"
-          echo "=== APK DEX MainActivity class ==="
+          echo "=== APK DEX DreamMemoryWebActivity class ==="
           for dex_file in "$RUNNER_TEMP"/dm-apk-dex/classes*.dex; do
             [ -f "$dex_file" ] || continue
-            "$dexdump_bin" "$dex_file" | grep -F 'MainActivity' || true
+            "$dexdump_bin" "$dex_file" | grep -F 'DreamMemoryWebActivity' || true
           done
           echo "=== Installed package activity declarations ==="
-          adb shell dumpsys package com.dreammemory.app | grep -F 'MainActivity' || true
-          if ! timeout --signal=TERM --kill-after=5s 45s adb shell am start -W -n com.dreammemory.app/com.dreammemory.app.MainActivity; then
+          adb shell dumpsys package com.dreammemory.app | grep -F 'DreamMemoryWebActivity' || true
+          if ! timeout --signal=TERM --kill-after=5s 45s adb shell am start -W -n com.dreammemory.app/com.dreammemory.app.DreamMemoryWebActivity; then
             mkdir -p dm-app/build/diagnostics
             adb logcat -d -t 3000 > dm-app/build/diagnostics/emulator-launch-failure.log || true
             adb exec-out screencap -p > dm-app/build/diagnostics/emulator-launch-failure.png || true
@@ -880,7 +880,7 @@ jobs:
             # Reinstall the exact immutable APK before the post-test launch/evidence capture.
             adb install -r "$target_apk"
             adb shell pm path com.dreammemory.app
-            adb shell am start -W -n com.dreammemory.app/.MainActivity
+            adb shell am start -W -n com.dreammemory.app/.DreamMemoryWebActivity
             sleep 3
             adb shell screencap -p /sdcard/dm-emulator-final.png || true
             adb pull /sdcard/dm-emulator-final.png dm-app/build/diagnostics/emulator-final.png || true
