@@ -1,17 +1,18 @@
 # DreamMemory immutable source validation request
-Request: Validate native media archive HTML integration
+Request: Validate inbox multi-attachment entry and native persistence
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: rebuild/clean-room
-Source SHA: 6905471d53dd1b89899a6321acb076f49ee5fc1f
-Expected artifact: none (Release HTML asset merge validation only)
+Source SHA: 7fd5770724d99fa99bd80c1171f8555912602c88
+Expected artifact: none
 Build variant: Release
-Validation scope: html-assets
+Validation scope: app-compile
 Instrumentation class:
+JVM test classes:
 Run JVM tests: no
 Deliver APK: no
 
 Validation notes:
-- Compile and merge the exact immutable Source SHA above.
-- Run :dm-app:mergeReleaseAssets only.
-- Do not assemble an APK, publish artifacts, or start an emulator for this HTML-only batch.
-- Do not modify the DreamMemory source repository while this Source SHA is being validated.
+- Compile the exact immutable Source SHA above.
+- Compile integrated Release Kotlin and instrumentation Kotlin sources.
+- Do not assemble APK, run JVM tests, publish artifacts, or start emulator for this incremental compile batch.
+- Do not modify DreamMemory source while this SHA is being validated.
