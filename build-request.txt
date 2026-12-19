@@ -1,11 +1,11 @@
-DreamMemory Release validation: correct test runtime linkage and keep share result accessors
+DreamMemory Release validation: verify retained HTML WebView shell, Room state, native inbox and photo attachments
 
 Source ref: rebuild/clean-room
-Source SHA: cc41cb368b4f6c1006db18cef6575c77b699d2e2
-Expected source SHA at trigger: cc41cb368b4f6c1006db18cef6575c77b699d2e2
+Source SHA: 58ae02b4e948d7ac72108f15e2fc2e514f4c0519
+Expected source SHA at trigger: 58ae02b4e948d7ac72108f15e2fc2e514f4c0519
 Validation scope: app
 Instrumentation class:
 Run JVM tests: yes
 Deliver APK: yes
 
-Build only this immutable Source commit. Never build Debug APKs. Build minified Release APKs for arm64-v8a and x86_64. Run JVM unit tests and the COMPLETE Android instrumentation suite. Verify Room.databaseBuilder can resolve androidx.room.Room from the minified Release target APK, and exercise persistence/reopen, database integrity and foreign-key checks, attachment file store and SHA-256 deduplication, shared attachment preservation after diary-record deletion, safe URL parsing and cache persistence, Android share-intent intake, Inbox archive-to-Life transaction, Life records/calendar/todos, Media catalog/progress/history/status, Creative album/page operations, and four-tab UI flows. Use one API 35 Pixel 2 emulator only for instrumentation and Release x86_64 install/cold-launch/Room readiness. Verify Room runtime and generated implementation survive R8, along with required tracing and coroutine runtime classes. Deliver only arm64-v8a Release APK signed with pinned DM_RELEASE_* identity and verify DM_RELEASE_CERT_SHA256. No Debug artifacts.
+Build only this immutable Source commit. Never build Debug APKs. Build minified Release APKs for arm64-v8a and x86_64. Run JVM unit tests and the COMPLETE Android instrumentation suite. Verify Room.databaseBuilder can resolve androidx.room.Room from the minified Release target APK, and exercise persistence/reopen, database integrity and foreign-key checks, attachment file store and SHA-256 deduplication, shared attachment preservation after diary-record deletion, safe URL parsing and cache persistence, Android share-intent intake, Inbox archive-to-Life transaction, Life records/calendar/todos, Media catalog/progress/history/status, Creative album/page operations, four-tab Compose regression, HTML WebView four-tab load and Room state persistence, HTML Life photo import into the private attachment store, native Android share-intent inbox sync and archive/delete flows. Use one API 35 Pixel 2 emulator only for instrumentation and Release x86_64 install/cold-launch/Room readiness. Verify Room runtime and generated implementation survive R8, along with required tracing and coroutine runtime classes. Deliver only arm64-v8a Release APK signed with pinned DM_RELEASE_* identity and verify DM_RELEASE_CERT_SHA256. No Debug artifacts.
