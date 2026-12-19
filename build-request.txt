@@ -1,8 +1,8 @@
-DreamMemory webpage parsing, clipping and media reconciliation compile validation
+DreamMemory webpage clipping compile fix and safe display validation
 
 Source ref: rebuild/clean-room
-Source SHA: 3a5f42ccb7b28c6c0c3a2afcd96f5813def12398
-Expected source SHA at trigger: 3a5f42ccb7b28c6c0c3a2afcd96f5813def12398
+Source SHA: 6ad9e6ee71cc2c222606c97caf21a5a17a1b2176
+Expected source SHA at trigger: 6ad9e6ee71cc2c222606c97caf21a5a17a1b2176
 Validation scope: app-compile
 Instrumentation class:
 Run JVM tests: no
