@@ -1,8 +1,8 @@
-DreamMemory Release validation: fix R8 test runtime linkage and preserve diary attachments on delete
+DreamMemory Release validation: correct test runtime linkage and keep share result accessors
 
 Source ref: rebuild/clean-room
-Source SHA: 4c033f822a56b8206ee6473ba0a8176efebd552d
-Expected source SHA at trigger: 4c033f822a56b8206ee6473ba0a8176efebd552d
+Source SHA: cc41cb368b4f6c1006db18cef6575c77b699d2e2
+Expected source SHA at trigger: cc41cb368b4f6c1006db18cef6575c77b699d2e2
 Validation scope: app
 Instrumentation class:
 Run JVM tests: yes
