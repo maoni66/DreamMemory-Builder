@@ -1,5 +1,5 @@
 # DreamMemory immutable source validation request
-Request: V5 HTML asset and JavaScript validation batch
+Request: V5 HTML asset and JavaScript validation batch (corrected lightweight scope)
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: feature/v5-webview-html-foundation
 Source SHA: 8717d839f719cd0019b5f8ffb7664982cb85efa5
