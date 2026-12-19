@@ -1,13 +1,20 @@
-DreamMemory unified attachment library filters and compact-screen layout validation
-
-Source ref: main
-Source SHA: bf1f75a98e849f459dd31ec9f3a0ed3283b0ab80
-Expected source SHA at trigger: bf1f75a98e849f459dd31ec9f3a0ed3283b0ab80
+# DreamMemory immutable source validation request
+Request: V5 HTML and media data-model integration compile validation
+Source repository: https://github.com/maoni66/DreamMemory
+Source ref: feature/v5-webview-html-foundation
+Source SHA: 4bcca64e24e003427aeaa99cef3f21e9e5f27262
+Expected artifact: none (compile validation only)
+Build variant: Release
 Validation scope: app-compile
-Instrumentation class:
+Instrumentation test class:
 Run JVM tests: no
 Deliver APK: no
 
-Build only this immutable Source commit. Never build Debug APKs. Build minified Release APKs for arm64-v8a and x86_64. Run JVM unit tests and the complete Android instrumentation suite. Verify Room.databaseBuilder can resolve androidx.room.Room from the minified Release target APK, and exercise persistence/reopen, database integrity and foreign-key checks, attachment file store and SHA-256 deduplication, file retention after record/page deletion without reference-count cleanup, safe URL parsing and cache persistence, Android share-intent intake, Inbox archive-to-Life transaction, HTML-to-Room Life record create/update/delete, Media repository catalog/progress/history/status, Creative album/page operations, four-tab HTML WebView load and visible viewport layout, Room state persistence, and Android ACTION_SEND shared-text intake into the native Inbox.
-
-Use one API 35 Pixel 2 emulator only for instrumentation and Release x86_64 install/cold-launch/Room readiness. The cold-launch check must force-stop the app, clear logcat, wait for both Room database opened and WebView HTML ready callbacks, and wait for ActivityTaskManager to report DreamMemoryWebActivity displayed before capturing the screenshot. Verify Room runtime and generated implementation survive R8, along with required tracing and coroutine runtime classes. Deliver only arm64-v8a Release APK signed with pinned DM_RELEASE_* identity and verify DM_RELEASE_CERT_SHA256. No Debug artifacts.
+Validation notes:
+- Compile the exact immutable Source SHA above.
+- Compile :dm-app:compileReleaseKotlin and :dm-app:compileReleaseAndroidTestKotlin only.
+- The app's testBuildType is explicitly Release; do not build Debug APKs or Debug test variants.
+- Do not start an emulator or run instrumentation tests in this compile-only pass.
+- Do not create, sign, upload, or publish APKs in this pass.
+- If compilation fails, preserve full logs and identify the first actionable compiler or Gradle error.
+- Do not modify the DreamMemory source repository while this Source SHA is being validated.
