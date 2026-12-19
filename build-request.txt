@@ -1,8 +1,8 @@
 # DreamMemory immutable source validation request
-Request: Validate inbox attachment detail, preview, open, detach and picker lifecycle
+Request: Validate inbox camera capture and voice recording lifecycle
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: rebuild/clean-room
-Source SHA: 5bd41db22c466e5366f1eaae53d4fee1f881a9d2
+Source SHA: d65da6c95f2ac0bd8fe858473d9623ab263f29d7
 Expected artifact: none
 Build variant: Release
 Validation scope: app-compile
@@ -13,6 +13,6 @@ Deliver APK: no
 
 Validation notes:
 - Compile the exact immutable Source SHA above.
-- Compile integrated Release Kotlin and instrumentation Kotlin sources.
+- Compile integrated Release app Kotlin and instrumentation Kotlin sources.
 - Do not assemble APK, run JVM tests, publish artifacts, or start emulator for this incremental compile batch.
 - Do not modify DreamMemory source while this SHA is being validated.
