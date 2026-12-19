@@ -1,8 +1,8 @@
-DreamMemory webpage clipping compile fix and safe display validation
+DreamMemory unified attachment library filters and compact-screen layout validation
 
-Source ref: rebuild/clean-room
-Source SHA: 6ad9e6ee71cc2c222606c97caf21a5a17a1b2176
-Expected source SHA at trigger: 6ad9e6ee71cc2c222606c97caf21a5a17a1b2176
+Source ref: main
+Source SHA: bf1f75a98e849f459dd31ec9f3a0ed3283b0ab80
+Expected source SHA at trigger: bf1f75a98e849f459dd31ec9f3a0ed3283b0ab80
 Validation scope: app-compile
 Instrumentation class:
 Run JVM tests: no
