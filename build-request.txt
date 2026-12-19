@@ -1,8 +1,8 @@
 DreamMemory Release validation: verify retained Room runtime and complete app regression
 
 Source ref: rebuild/clean-room
-Source SHA: 4317f9edadee91849268afe50da701cc48ed3e7f
-Expected source SHA at trigger: 4317f9edadee91849268afe50da701cc48ed3e7f
+Source SHA: 4674e6a68d81a7365a511d9c0c3c5af641ff21ea
+Expected source SHA at trigger: 4674e6a68d81a7365a511d9c0c3c5af641ff21ea
 Validation scope: app
 Instrumentation class:
 Run JVM tests: yes
