@@ -1,8 +1,8 @@
 # DreamMemory immutable source validation request
-Request: Validate Life diary activity heatmap
+Request: Validate Life weekly diary review
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: main
-Source SHA: 32a3b50f5bd1f5dc850359359cc71bd2b61ce93f
+Source SHA: 9ed84b0aebec53cc49d4dcf7fc4ccb198266d067
 Expected artifact: none
 Build variant: Release
 Validation scope: html-assets
@@ -13,6 +13,6 @@ Deliver APK: no
 
 Validation notes:
 - Validate the exact immutable source SHA above.
-- Run the incremental Release HTML asset merge against the exact immutable source SHA.
+- Run incremental Release HTML asset merge only.
 - Do not compile Kotlin, assemble APK, run UI/instrumentation tests, or start an emulator.
-- Confirm the 12-week heatmap is derived from local Life diary dates, can expand/collapse, and tapping a day filters the existing diary view.
+- Confirm Life stats page renders the 7-day review from existing diary data and day selection returns to filtered diary records.
