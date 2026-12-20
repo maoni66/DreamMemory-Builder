@@ -1,11 +1,11 @@
 # DreamMemory immutable source validation request
-Request: HTML asset validation for Life timeline bridge readiness fix
+Request: Incremental Release Kotlin compile for Life timeline tags bridge
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: main
-Source SHA: bb7e7831276530fb8b39379574e0469c10e93ace
+Source SHA: f451b2ac2e60bcd144fa92e74e9b04c36e2a19cc
 Expected artifact: none
 Build variant: Release
-Validation scope: html-assets
+Validation scope: app-compile
 Instrumentation class:
 JVM test classes:
 Run JVM tests: no
@@ -13,5 +13,5 @@ Deliver APK: no
 
 Validation notes:
 - Verify the exact immutable source SHA above; do not substitute branch HEAD during the run.
-- Run the HTML/static asset merge validation only.
+- Run the integrated Release app Kotlin compilation only.
 - Do not assemble or publish an APK, run UI/instrumentation tests, or start an emulator in this batch.
