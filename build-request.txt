@@ -1,8 +1,8 @@
 # DreamMemory immutable source validation request
-Request: Life notebook editing and pinning bridge compile check
+Request: Life notebook pin response compile fix
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: main
-Source SHA: fdef268c91b1bf84c967c8f18bae9ddba56e653c
+Source SHA: 19ed2f92cdd419950607f62bb7c1860f74c5faa1
 Expected artifact: none
 Build variant: Release
 Validation scope: app-compile
