@@ -1,11 +1,11 @@
 # DreamMemory immutable source validation request
-Request: Incrementally compile Life schedule recurrence and reminder Room bridge
+Request: Merge the Room-backed Life recipe UI assets
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: main
-Source SHA: b9b9792237c8c28fc9af5893a5f11a3305a1107b
+Source SHA: faa14dea48f198458b6e8c0a7e90f3d80b9229d9
 Expected artifact: none
 Build variant: Release
-Validation scope: app-compile
+Validation scope: html-assets
 Instrumentation class:
 JVM test classes:
 Run JVM tests: no
@@ -13,6 +13,6 @@ Deliver APK: no
 
 Validation notes:
 - Validate the exact immutable Source SHA above.
-- Run :dm-app:compileReleaseKotlin only.
-- Confirm schedule recurrence/reminder payload fields compile through ScheduleRepository and native bridge.
+- Run :dm-app:mergeReleaseAssets only.
+- Confirm the Life recipe screen bridge integration is packaged into the WebView asset.
 - Do not run instrumentation tests or assemble a full APK.
