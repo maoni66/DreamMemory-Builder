@@ -1,8 +1,8 @@
 # DreamMemory immutable source validation request
-Request: Compile first integrated HTML WebView host and native offline state bridge
+Request: Compile trusted local WebView asset origin integration
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: main
-Source SHA: f7deb65c3c43aef3099df2f96c7e1f848f2cc1b6
+Source SHA: 266264d79fe50ec4a9d4ce47e715912554f9a082
 Expected artifact: none
 Build variant: Release
 Validation scope: app-compile
@@ -13,6 +13,7 @@ Deliver APK: no
 
 Validation notes:
 - Verify the exact immutable source SHA above; do not substitute branch HEAD during the run.
+- Confirm WebViewAssetLoader serves bundled assets at the appassets origin and file access is disabled.
 - Compile the integrated minified Release app Kotlin sources.
 - Verify the launcher WebView Activity and native offline-state bridge.
 - No APK assembly/publishing, JVM or instrumentation tests, or emulator execution in this batch.
