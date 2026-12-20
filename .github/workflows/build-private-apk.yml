@@ -115,6 +115,22 @@ jobs:
           token: ${{ secrets.SOURCE_REPO_TOKEN }}
           persist-credentials: false
 
+      - name: Limit delivery build to arm64-v8a only
+        if: steps.request.outputs.needs_build == 'true' && steps.request.outputs.validation_scope == 'apk'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("dm-app/build.gradle.kts")
+          text = p.read_text()
+          old = 'include("arm64-v8a", "x86_64")'
+          if old not in text:
+              raise SystemExit("Expected ABI split declaration not found")
+          p.write_text(text.replace(old, 'include("arm64-v8a")', 1))
+          print("Delivery-only build override: arm64-v8a")
+          PY
+
       - name: Capture committed Room schema snapshots
         shell: bash
         run: |
@@ -421,17 +437,12 @@ jobs:
         run: |
           set -euo pipefail
           arm64_apk="$(find dm-app/build/outputs/apk/release -maxdepth 1 -type f -name '*arm64-v8a*.apk' -print -quit)"
-          x86_apk="$(find dm-app/build/outputs/apk/release -maxdepth 1 -type f -name '*x86_64*.apk' -print -quit)"
           test -s "$arm64_apk" || { echo "Missing arm64-v8a APK"; exit 1; }
-          test -s "$x86_apk" || { echo "Missing x86_64 emulator APK"; exit 1; }
-          echo "=== Device-specific APK sizes ==="
-          stat -c '%n %s bytes' "$arm64_apk" "$x86_apk"
-          arm64_abis="$(unzip -Z1 "$arm64_apk" | awk -F/ '$1=="lib" {print $2}' | sort -u | tr '\n' ' ')"
-          x86_abis="$(unzip -Z1 "$x86_apk" | awk -F/ '$1=="lib" {print $2}' | sort -u | tr '\n' ' ')"
+          echo "=== arm64-v8a delivery APK ==="
+          stat -c '%n %s bytes' "$arm64_apk"
+          arm64_abis="$(unzip -Z1 "$arm64_apk" | awk -F/ '$1=="lib" {print $2}' | sort -u | tr '\\n' ' ')"
           echo "arm64 APK native ABIs: $arm64_abis"
-          echo "x86_64 APK native ABIs: $x86_abis"
           [[ "$arm64_abis" == "arm64-v8a " || "$arm64_abis" == "arm64-v8a" ]] || { echo "arm64 APK contains unexpected ABI libraries"; exit 1; }
-          [[ "$x86_abis" == "x86_64 " || "$x86_abis" == "x86_64" ]] || { echo "x86_64 APK contains unexpected ABI libraries"; exit 1; }
 
       - name: Verify generated Room implementation in integrated app APK and release minification setting
         if: steps.request.outputs.needs_build == 'true' && steps.request.outputs.validation_scope != 'database' && steps.request.outputs.validation_scope != 'life-domain' && steps.request.outputs.validation_scope != 'life-feature' && steps.request.outputs.validation_scope != 'life-app' && steps.request.outputs.validation_scope != 'life-app-assemble' && steps.request.outputs.validation_scope != 'app-compile' && steps.request.outputs.validation_scope != 'html-assets'
