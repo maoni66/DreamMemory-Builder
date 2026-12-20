@@ -16,3 +16,4 @@ Validation notes:
 - Run :dm-app:compileReleaseKotlin only.
 - Do not run instrumentation tests or assemble a full APK.
 - Confirm ScheduleRepository, reminder scheduler and WebView bridge compile.
+- This is the Kotlin phase following the successful HTML asset merge for the same source SHA.
