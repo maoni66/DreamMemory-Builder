@@ -280,17 +280,6 @@ jobs:
           set -o pipefail
           gradle :dm-app:compileReleaseKotlin --build-cache --configuration-cache --stacktrace --console=plain 2>&1 | tee "$RUNNER_TEMP/app-compile-validation.log"
 
-      - name: Incrementally compile integrated Release instrumentation sources
-        if: steps.request.outputs.needs_build == 'true' && (steps.request.outputs.validation_scope == 'app-compile' || steps.request.outputs.validation_scope == 'app-fast')
-        shell: bash
-        run: |
-          set -o pipefail
-          if gradle tasks --all --console=plain | grep -qE '^compileReleaseAndroidTestKotlin([[:space:]]|$)'; then
-            gradle :dm-app:compileReleaseAndroidTestKotlin --build-cache --configuration-cache --stacktrace --console=plain 2>&1 | tee "$RUNNER_TEMP/app-android-test-compile-validation.log"
-          else
-            echo "No Release AndroidTest Kotlin compile task is registered; instrumentation source compilation is not applicable to this source set." | tee "$RUNNER_TEMP/app-android-test-compile-validation.log"
-          fi
-
       - name: Upload integrated app compile report
         if: always() && steps.request.outputs.validation_scope == 'app-compile'
         uses: actions/upload-artifact@v6
@@ -530,7 +519,7 @@ jobs:
           gradle-version: "9.4.1"
 
       - name: Compile minified Release instrumentation tests
-        if: steps.request.outputs.needs_build == 'true' && (steps.request.outputs.validation_scope == 'quick' || steps.request.outputs.validation_scope == 'app' || steps.request.outputs.validation_scope == 'emulator' || steps.request.outputs.validation_scope == 'full')
+        if: steps.request.outputs.needs_build == 'true' && (steps.request.outputs.validation_scope == 'app-compile' || steps.request.outputs.validation_scope == 'quick' || steps.request.outputs.validation_scope == 'app' || steps.request.outputs.validation_scope == 'emulator' || steps.request.outputs.validation_scope == 'full')
         timeout-minutes: 30
         shell: bash
         run: |
