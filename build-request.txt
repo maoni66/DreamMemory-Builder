@@ -1,8 +1,8 @@
 # DreamMemory immutable source validation request
-Request: Compile photo wall source-aware life cutout classification
+Request: Verify dedicated Media course category and current integrated Release sources
 Source repository: https://github.com/maoni66/DreamMemory
-Source ref: feature/asset-library-visual-preview
-Source SHA: b64ee772cb0f95c672eb1357a2c8e4c781c4b3fd
+Source ref: main
+Source SHA: f895632d5f68aa0032be6013f3a4802fa179b5e4
 Expected artifact: none
 Build variant: Release
 Validation scope: app-compile
@@ -12,9 +12,8 @@ Run JVM tests: no
 Deliver APK: no
 
 Validation notes:
-- Compile exact immutable source SHA above.
-- Compile photo wall title, separate timeline return, and filters. Verify cutouts derived from images referenced by Life records are classified as Life photos, while other cutout theme assets remain in the sticker filter. Uses the existing derived-source asset relationship; no schema changes.
-- Compile integrated minified Release app Kotlin sources.
-- Assemble the Release AndroidTest APK to compile the active src/androidTest/validation source set; the app Gradle config explicitly selects Release as the instrumentation target; includes all current integrated Life, Media, Creative, attachment, and active validation sources.
-- No production app APK assembly/publishing, no emulator execution, no instrumentation execution, no JVM test execution, and no artifact publishing in this batch.
+- Compile exact immutable source SHA above; do not substitute branch HEAD during the run.
+- Compile integrated minified Release app Kotlin sources and active Release instrumentation source set.
+- This source includes the dedicated Media course category in library filters, DAO query, shelf section, and editor; other_group must no longer include course.
+- No JVM test execution, production APK assembly/publishing, emulator execution, instrumentation execution, or APK artifact publishing in this batch.
 - Do not modify DreamMemory source while this SHA is being validated.
