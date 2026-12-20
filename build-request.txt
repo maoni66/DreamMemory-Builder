@@ -1,12 +1,12 @@
 # DreamMemory immutable source validation request
-Request: Recheck Release compile after backup bridge fix
+Request: Compile new full backup restore instrumentation coverage
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: rebuild/clean-room
-Source SHA: dd5cfae554312a878f516bf070954f100714dc3d
+Source SHA: 06c49bace2ff810a9548e30e31f90248c64cf843
 Expected artifact: none
 Build variant: Release
 Validation scope: app-compile
-Instrumentation class:
+Instrumentation class: com.dreammemory.app.data.BackupArchiveRepositoryTest
 JVM test classes:
 Run JVM tests: no
 Deliver APK: no
