@@ -1,8 +1,8 @@
 # DreamMemory immutable source validation request
-Request: Life stock expiry reminder HTML asset merge validation
+Request: Life stock name and location search HTML asset merge validation
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: main
-Source SHA: 847d0c78038e9b3726b089ef237942584cc754c8
+Source SHA: d96febb1826f83583d37920ce926885efd9596c9
 Expected artifact: none
 Build variant: Release
 Validation scope: html-assets
@@ -15,4 +15,4 @@ Validation notes:
 - Validate the exact immutable source SHA above.
 - Incrementally merge integrated Release HTML and static assets only.
 - Do not compile Kotlin, assemble APK, run UI/instrumentation tests, or start an emulator.
-- Scope: local-date-based stock expiry labels in the existing Life stock cards. No new page or main navigation entry.
+- Scope: filter existing Life stock cards by item name and storage location. Preserve the current page, entry point, and visual design.
