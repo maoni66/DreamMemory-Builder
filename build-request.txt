@@ -1,8 +1,8 @@
 # DreamMemory immutable source validation request
-Request: Validate Life photo wall data query and UI integration
+Request: Validate Life photo wall query and database acceptance test
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: feature/asset-library-visual-preview
-Source SHA: 1bcb36f55c71f59205590178ff38eb3c1bf0a54f
+Source SHA: 1d7cd42c7630d98b47138b40beb835f7f10a4f3d
 Expected artifact: none
 Build variant: Release
 Validation scope: app-compile
@@ -13,7 +13,7 @@ Deliver APK: no
 
 Validation notes:
 - Compile exact immutable source SHA above.
-- Validate Life photo wall Room projection, repository flow, three-column image grid, and navigation back to the source record.
+- Validate Life photo wall Room projection, repository flow, three-column image grid, navigation back to the source record, and compile a Room in-memory validation case for published entries, shared image references, and draft exclusion.
 - Compile integrated minified Release app Kotlin sources.
 - Assemble the Release AndroidTest APK to compile the active src/androidTest/validation source set; the app Gradle config explicitly selects Release as the instrumentation target; includes all current integrated Life, Media, Creative, attachment, and active validation sources.
 - No production app APK assembly/publishing, no emulator execution, no instrumentation execution, no JVM test execution, and no artifact publishing in this batch.
