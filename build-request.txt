@@ -1,8 +1,8 @@
 # DreamMemory immutable source validation request
-Request: Verify dedicated Media course category and current integrated Release sources
+Request: Verify Life timeline and notebook mode navigation closure
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: main
-Source SHA: f895632d5f68aa0032be6013f3a4802fa179b5e4
+Source SHA: cf962c7e3fc54089b90c6cc929c92d69966257bb
 Expected artifact: none
 Build variant: Release
 Validation scope: app-compile
@@ -13,7 +13,7 @@ Deliver APK: no
 
 Validation notes:
 - Compile exact immutable source SHA above; do not substitute branch HEAD during the run.
-- Compile integrated minified Release app Kotlin sources and active Release instrumentation source set.
-- This source includes the dedicated Media course category in library filters, DAO query, shelf section, and editor; other_group must no longer include course.
-- No JVM test execution, production APK assembly/publishing, emulator execution, instrumentation execution, or APK artifact publishing in this batch.
+- Compile only integrated minified Release app Kotlin sources; instrumentation/UI compilation is intentionally separate.
+- This source adds a theme-driven, always-visible two-way Life mode switch (时间线 / 记本) and removes the buried 我的记本 action.
+- No JVM or instrumentation compilation/execution, production APK assembly/publishing, emulator execution, or APK artifact publishing in this batch.
 - Do not modify DreamMemory source while this SHA is being validated.
