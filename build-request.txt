@@ -1,5 +1,5 @@
 # DreamMemory immutable source validation request
-Request: Validate attachment retention behavior and aligned repository tests
+Request: Validate attachment retention behavior and aligned repository tests - retry
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: feature/asset-library-visual-preview
 Source SHA: 819080a897276e36816834ca0fac5b410395e056
