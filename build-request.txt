@@ -1,8 +1,8 @@
 # DreamMemory immutable source validation request
-Request: Validate Life weekly diary review
+Request: Validate Life editable record templates
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: main
-Source SHA: 9ed84b0aebec53cc49d4dcf7fc4ccb198266d067
+Source SHA: 52effc2a342708c3d37760c7f51286b847106c59
 Expected artifact: none
 Build variant: Release
 Validation scope: html-assets
@@ -12,7 +12,6 @@ Run JVM tests: no
 Deliver APK: no
 
 Validation notes:
-- Validate the exact immutable source SHA above.
+- Validate the exact immutable Source SHA above.
 - Run incremental Release HTML asset merge only.
-- Do not compile Kotlin, assemble APK, run UI/instrumentation tests, or start an emulator.
-- Confirm Life stats page renders the 7-day review from existing diary data and day selection returns to filtered diary records.
+- Check the new editable custom record-template manager and offline persistence payload.
