@@ -1,5 +1,5 @@
 # DreamMemory immutable source validation request
-Request: Validate current feature branch attachment lifecycle changes
+Request: Revalidate current feature branch attachment lifecycle changes after Builder task detection fix
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: feature/asset-library-visual-preview
 Source SHA: 049c1ebb38cdf0ec6b5e64c782fbd0dc486300a3
@@ -13,6 +13,7 @@ Deliver APK: no
 
 Validation notes:
 - Compile exact immutable source SHA above.
-- Compile Release app Kotlin and integrated Release instrumentation Kotlin sources.
+- Compile integrated minified Release app Kotlin sources.
+- Compile Release instrumentation Kotlin sources only when the source set registers that Gradle task.
 - No APK assembly, no emulator, no JVM test execution, and no artifact publishing in this batch.
 - Do not modify DreamMemory source while this SHA is being validated.
