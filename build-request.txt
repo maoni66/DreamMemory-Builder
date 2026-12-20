@@ -1,8 +1,8 @@
 # DreamMemory immutable source validation request
-Request: Life pomodoro deadline persistence and HTML asset merge validation
+Request: Life pomodoro start-time persistence and HTML asset merge validation
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: main
-Source SHA: c3d857785b54043a70ae3db1a129e44db969be39
+Source SHA: a89842753040efbd4296e5a93dc2567bf2cbd592
 Expected artifact: none
 Build variant: Release
 Validation scope: html-assets
@@ -15,4 +15,4 @@ Validation notes:
 - Validate the exact immutable source SHA above.
 - Incrementally merge integrated Release HTML and static assets only.
 - Do not compile Kotlin, assemble APK, run UI/instrumentation tests, or start an emulator.
-- Scope is the existing Life pomodoro timer deadline persistence across pause, lock/suspend and WebView/process recreation; no new page or main navigation entry.
+- Scope is the existing Life pomodoro timer: persist startTime and remaining duration; resume accurately after pause, lock/suspend and WebView/process recreation. No new page or main navigation entry.
