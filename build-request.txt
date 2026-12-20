@@ -1,11 +1,11 @@
 # DreamMemory immutable source validation request
-Request: Validate schedule notification permission flow
+Request: Compile schedule notification permission bridge
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: main
 Source SHA: c9352d9ebddf12410b6e8e070e7aa674f7b97b11
 Expected artifact: none
 Build variant: Release
-Validation scope: html-assets
+Validation scope: app-compile
 Instrumentation class:
 JVM test classes:
 Run JVM tests: no
@@ -13,5 +13,5 @@ Deliver APK: no
 
 Validation notes:
 - Validate the exact immutable Source SHA above.
-- Merge and validate the integrated Release HTML/static assets only.
+- Run the integrated minified Release Kotlin incremental compile (:dm-app:compileReleaseKotlin).
 - Do not assemble an APK or run UI/instrumentation tests.
