@@ -1,19 +1,18 @@
 # DreamMemory immutable source validation request
-Request: Verify Life timeline and notebook mode navigation closure
+Request: Validate corrected DreamMemory HTML asset integration
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: main
-Source SHA: af3dbdf1fa3a7bc4bc9a81fe88aac5a33563525e
+Source SHA: 0581986a2f060215b7f45e7e55ec2c6d730a9b5a
 Expected artifact: none
 Build variant: Release
-Validation scope: app-compile
+Validation scope: html-assets
 Instrumentation class:
 JVM test classes:
 Run JVM tests: no
 Deliver APK: no
 
 Validation notes:
-- Compile exact immutable source SHA above; do not substitute branch HEAD during the run.
-- Compile only integrated minified Release app Kotlin sources; instrumentation/UI compilation is intentionally separate.
-- This source adds a theme-driven, always-visible two-way Life mode switch (时间线 / 记本) and removes the buried 我的记本 action.
-- No JVM or instrumentation compilation/execution, production APK assembly/publishing, emulator execution, or APK artifact publishing in this batch.
-- Do not modify DreamMemory source while this SHA is being validated.
+- Verify the exact immutable source SHA above; do not substitute branch HEAD during the run.
+- Incrementally merge integrated Release HTML and static assets only.
+- No Kotlin compilation, JVM or instrumentation tests, APK assembly/publishing, or emulator execution in this batch.
+- HTML source was syntax-checked with node --check before commit.
