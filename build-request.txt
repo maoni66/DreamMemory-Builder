@@ -1,8 +1,8 @@
 # DreamMemory immutable source validation request
-Request: Compile Inbox attachment detail and Android system-share integration
+Request: Baseline incremental Release Kotlin compile on current main
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: main
-Source SHA: e654c3bcecdeb7c67925c35287f618cdffe45386
+Source SHA: 7f1cbe794bdc078f99376dcbf00b60ea5fa045db
 Expected artifact: none
 Build variant: Release
 Validation scope: app-compile
@@ -13,6 +13,5 @@ Deliver APK: no
 
 Validation notes:
 - Verify the exact immutable source SHA above; do not substitute branch HEAD during the run.
-- Compile the minified Release app after adding Room-backed attachment detail listing, reference-only removal, FileProvider open action, and Android SEND/SEND_MULTIPLE capture on the launcher WebView Activity.
-- Confirm Room reference removal leaves the underlying asset file and assets row untouched.
-- No APK assembly/publishing, JVM or instrumentation tests, or emulator execution in this batch.
+- Run the integrated minified Release Kotlin compilation only as the lightweight baseline check.
+- Do not assemble or publish an APK, run JVM or instrumentation tests, or start an emulator in this batch.
