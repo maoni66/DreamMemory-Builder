@@ -1,8 +1,8 @@
 # DreamMemory immutable source validation request
-Request: Compile the Room-backed Life recipe integration
+Request: Compile the Room-backed Life anniversary integration
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: main
-Source SHA: faa14dea48f198458b6e8c0a7e90f3d80b9229d9
+Source SHA: 149cb14dbf7a8b867a03da24cc3bf2ae66d19a7f
 Expected artifact: none
 Build variant: Release
 Validation scope: app-compile
@@ -14,5 +14,5 @@ Deliver APK: no
 Validation notes:
 - Validate the exact immutable Source SHA above.
 - Run :dm-app:compileReleaseKotlin only.
-- Confirm RecipeRepository bridge imports, constructor wiring, and recipe save/list/delete actions compile.
+- Confirm AnniversaryRepository bridge imports, constructor wiring, and anniversary list/save/delete actions compile alongside recipe integration.
 - Do not run instrumentation tests or assemble a full APK.
