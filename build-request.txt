@@ -1,11 +1,11 @@
 # DreamMemory immutable source validation request
-Request: Incremental Release Kotlin compile for offline WebView, JSON bridge, Room read/write, and shared theme tokens
+Request: Incremental Release asset merge for offline WebView HTML and packaged theme textures
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: main
 Source SHA: 5ead095362781ef3557df79586a8802a9198f348
 Expected artifact: none
 Build variant: Release
-Validation scope: app-compile
+Validation scope: html-assets
 Instrumentation class:
 JVM test classes:
 Run JVM tests: no
@@ -13,5 +13,5 @@ Deliver APK: no
 
 Validation notes:
 - Verify the exact immutable source SHA above; do not substitute branch HEAD during the run.
-- Run integrated minified Release Kotlin compilation only as a lightweight check.
-- Do not assemble or publish an APK, run JVM or instrumentation tests, or start an emulator in this batch.
+- Run the integrated Release asset merge only to verify packaged HTML and local theme textures.
+- Do not compile Kotlin, assemble or publish an APK, run tests, or start an emulator in this batch.
