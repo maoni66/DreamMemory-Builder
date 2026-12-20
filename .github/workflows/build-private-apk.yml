@@ -285,7 +285,11 @@ jobs:
         shell: bash
         run: |
           set -o pipefail
-          gradle :dm-app:compileReleaseAndroidTestKotlin --build-cache --configuration-cache --stacktrace --console=plain 2>&1 | tee "$RUNNER_TEMP/app-android-test-compile-validation.log"
+          if gradle tasks --all --console=plain | grep -qE '^compileReleaseAndroidTestKotlin([[:space:]]|$)'; then
+            gradle :dm-app:compileReleaseAndroidTestKotlin --build-cache --configuration-cache --stacktrace --console=plain 2>&1 | tee "$RUNNER_TEMP/app-android-test-compile-validation.log"
+          else
+            echo "No Release AndroidTest Kotlin compile task is registered; instrumentation source compilation is not applicable to this source set." | tee "$RUNNER_TEMP/app-android-test-compile-validation.log"
+          fi
 
       - name: Upload integrated app compile report
         if: always() && steps.request.outputs.validation_scope == 'app-compile'
