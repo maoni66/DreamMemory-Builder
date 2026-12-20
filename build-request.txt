@@ -1,8 +1,8 @@
 # DreamMemory immutable source validation request
-Request: Compile trusted local WebView asset origin integration
+Request: Compile Room-backed Inbox WebView CRUD integration
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: main
-Source SHA: 266264d79fe50ec4a9d4ce47e715912554f9a082
+Source SHA: bb11006a469a845c8e9e63e8dc5674a6f60ee3f9
 Expected artifact: none
 Build variant: Release
 Validation scope: app-compile
@@ -14,6 +14,6 @@ Deliver APK: no
 Validation notes:
 - Verify the exact immutable source SHA above; do not substitute branch HEAD during the run.
 - Confirm WebViewAssetLoader serves bundled assets at the appassets origin and file access is disabled.
-- Compile the integrated minified Release app Kotlin sources.
-- Verify the launcher WebView Activity and native offline-state bridge.
+- Compile the integrated minified Release app Kotlin sources after Room Inbox bridge changes.
+- Verify the launcher WebView Activity, Room-backed Inbox capture/edit/delete, and live Room snapshot bridge.
 - No APK assembly/publishing, JVM or instrumentation tests, or emulator execution in this batch.
