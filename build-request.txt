@@ -1,8 +1,8 @@
 # DreamMemory immutable source validation request
-Request: Incremental Release Kotlin compile for Life timeline tags bridge
+Request: Incremental Release Kotlin compile for Life timeline create and tag persistence
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: main
-Source SHA: f451b2ac2e60bcd144fa92e74e9b04c36e2a19cc
+Source SHA: 642489658db2c8b96962e23eb2a4b7ffc3f90e04
 Expected artifact: none
 Build variant: Release
 Validation scope: app-compile
