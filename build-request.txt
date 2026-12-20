@@ -1,8 +1,8 @@
 # DreamMemory immutable source validation request
-Request: HTML asset merge validation for dynamic Life calendar and photo wall
+Request: HTML asset merge validation for Life calendar, photo wall and save feedback
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: main
-Source SHA: f0e9c3f700d6c4280f3094665ae8e640a11e96ca
+Source SHA: 1e031667a5660fb41b12a48540bc60922431709c
 Expected artifact: none
 Build variant: Release
 Validation scope: html-assets
