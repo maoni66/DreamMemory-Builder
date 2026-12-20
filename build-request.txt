@@ -1,8 +1,8 @@
 # DreamMemory immutable source validation request
-Request: Compile integrated Release sources after adding global attachment library UI and Room query
+Request: Compile Release Kotlin after adding cross-module search and global attachment management
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: rebuild/clean-room
-Source SHA: 33deb85b51940e3535e92a5b16fdc8566eda7ec1
+Source SHA: 0b985650caeed7d048be477ea72c9ef55fd91c5b
 Expected artifact: none
 Build variant: Release
 Validation scope: app-compile
@@ -12,7 +12,7 @@ Run JVM tests: no
 Deliver APK: no
 
 Validation notes:
-- Compile the exact immutable Source SHA above.
-- Compile integrated Release app Kotlin and instrumentation Kotlin sources.
-- Do not assemble APK, run JVM tests, publish artifacts, or start emulator for this incremental compile batch.
+- Compile exact immutable source SHA above.
+- Compile Release app Kotlin and integrated Release instrumentation Kotlin sources.
+- No APK assembly, no emulator, no JVM test execution, and no artifact publishing in this batch.
 - Do not modify DreamMemory source while this SHA is being validated.
