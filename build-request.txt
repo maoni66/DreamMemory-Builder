@@ -1,8 +1,8 @@
 # DreamMemory immutable source validation request
-Request: Validate inbox camera capture and voice recording lifecycle
+Request: Validate full backup and restore integration
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: rebuild/clean-room
-Source SHA: d65da6c95f2ac0bd8fe858473d9623ab263f29d7
+Source SHA: b5f41ca188d3c5caa675f074adce3e0ca0509a84
 Expected artifact: none
 Build variant: Release
 Validation scope: app-compile
