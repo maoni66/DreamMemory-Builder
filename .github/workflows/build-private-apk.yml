@@ -447,7 +447,7 @@ jobs:
           found=0
           for dex in "$RUNNER_TEMP"/dm-integrated-apk-dex/classes*.dex; do
             [ -f "$dex" ] || continue
-            if "$dexdump" -d "$dex" | grep -Fq 'Lcom/dreammemory/app/data/AppDatabase_Impl;'; then
+            if "$dexdump" -d "$dex" | grep -Fq 'Lcom/dreammemory/app/data/local/DreamMemoryDatabase_Impl;'; then
               found=1
               break
             fi
@@ -457,7 +457,7 @@ jobs:
             echo "Release R8 minification is not explicitly enabled"
             exit 1
           }
-          echo "Verified integrated APK contains AppDatabase_Impl and Release R8 minification is enabled."
+          echo "Verified integrated APK contains DreamMemoryDatabase_Impl and Release R8 minification is enabled."
 
       - name: Set up Gradle 9.6.0 for Room 2.8.5 validation spike
         if: steps.request.outputs.needs_build == 'true' && (steps.request.outputs.validation_scope == 'full' || steps.request.outputs.validation_scope == 'database')
