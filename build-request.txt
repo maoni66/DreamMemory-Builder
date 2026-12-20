@@ -1,11 +1,11 @@
 # DreamMemory immutable source validation request
-Request: Incrementally compile Life schedule Room integration and cancelled-series handling
+Request: Validate Life schedule recurrence and reminder UI and Room bridge
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: main
-Source SHA: 0e154aa9aca6ce5aa0dc528e6b324f5c05662c8f
+Source SHA: b9b9792237c8c28fc9af5893a5f11a3305a1107b
 Expected artifact: none
 Build variant: Release
-Validation scope: app-compile
+Validation scope: html-assets
 Instrumentation class:
 JVM test classes:
 Run JVM tests: no
@@ -13,7 +13,6 @@ Deliver APK: no
 
 Validation notes:
 - Validate the exact immutable Source SHA above.
-- Run :dm-app:compileReleaseKotlin only.
+- Run :dm-app:mergeReleaseAssets only.
+- Confirm schedule recurrence/reminder form controls and card summaries are packaged.
 - Do not run instrumentation tests or assemble a full APK.
-- Confirm ScheduleRepository, reminder scheduler and WebView bridge compile.
-- This Kotlin-only validation follows the successful HTML asset merge; only the cancelled-series filter changed after that asset validation.
