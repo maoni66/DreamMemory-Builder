@@ -1,8 +1,8 @@
 # DreamMemory immutable source validation request
-Request: Life pomodoro start-time persistence and HTML asset merge validation
+Request: Life stock item inline editing and offline HTML asset merge validation
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: main
-Source SHA: a89842753040efbd4296e5a93dc2567bf2cbd592
+Source SHA: 383e5657221597658b2b90face35a6031a2d873a
 Expected artifact: none
 Build variant: Release
 Validation scope: html-assets
@@ -15,4 +15,4 @@ Validation notes:
 - Validate the exact immutable source SHA above.
 - Incrementally merge integrated Release HTML and static assets only.
 - Do not compile Kotlin, assemble APK, run UI/instrumentation tests, or start an emulator.
-- Scope is the existing Life pomodoro timer: persist startTime and remaining duration; resume accurately after pause, lock/suspend and WebView/process recreation. No new page or main navigation entry.
+- Scope: existing Life stock list inline editing for name, quantity, unit, photo, location and expiry date. No new page or main navigation entry.
