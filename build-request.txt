@@ -1,8 +1,8 @@
 # DreamMemory immutable source validation request
-Request: Validate multiple independent Life cycle trackers
+Request: Validate Life schedule planner
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: main
-Source SHA: 44aefade8e30f629b11e161fe24fdc5cbaabf2e5
+Source SHA: ed28f9fe8ed6ccfc9c8a49587d4120dc47759917
 Expected artifact: none
 Build variant: Release
 Validation scope: html-assets
@@ -15,5 +15,4 @@ Validation notes:
 - Validate the exact immutable source SHA above.
 - Run the incremental Release HTML asset merge against the exact immutable source SHA.
 - Do not compile Kotlin, assemble APK, run UI/instrumentation tests, or start an emulator.
-- Confirm multiple cycle trackers have separate start dates, cycle lengths, duration, flow and mood; switching and saving one must not overwrite another.
-- Confirm legacy single-cycle state migrates into one tracker.
+- Confirm the Life schedule entry and CRUD, completion toggle, date/time ordering and offline state persistence are included.
