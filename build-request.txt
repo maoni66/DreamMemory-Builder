@@ -1,11 +1,11 @@
 # DreamMemory immutable source validation request
-Request: Life timeline record and tag editing persistence
+Request: Life todo inline edit and HTML asset merge validation
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: main
-Source SHA: babf05a1baeadc0db0d9e5c26f84da3295ee4a1c
+Source SHA: 32035b9f22c8fdab34b6f61ca25c29279d53361c
 Expected artifact: none
 Build variant: Release
-Validation scope: app-compile
+Validation scope: html-assets
 Instrumentation class:
 JVM test classes:
 Run JVM tests: no
@@ -13,7 +13,6 @@ Deliver APK: no
 
 Validation notes:
 - Validate the exact immutable source SHA above.
-- Incrementally compile integrated minified Release app Kotlin sources.
-- Do not assemble APK, run UI/instrumentation tests, or start an emulator.
-- HTML change is limited to the existing Life record edit form; no new controls or layout placement.
-- Kotlin bridge persists the existing editor's selected tags together with record text/date in Room.
+- Incrementally merge integrated Release HTML and static assets only.
+- Do not compile Kotlin, assemble APK, run UI/instrumentation tests, or start an emulator.
+- Scope is the existing Life todo list's inline edit/save/cancel interaction; no new page or main navigation entry.
