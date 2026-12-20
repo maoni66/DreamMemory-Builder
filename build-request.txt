@@ -1,17 +1,17 @@
 # DreamMemory immutable source validation request
-Request: Release Kotlin compile for persistent Life photo attachments and unfiled records
+Request: HTML asset merge validation for dynamic Life calendar and photo wall
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: main
-Source SHA: 9de2c3136009fb90b3cb2fd603739bc28144ced6
+Source SHA: f0e9c3f700d6c4280f3094665ae8e640a11e96ca
 Expected artifact: none
 Build variant: Release
-Validation scope: app-compile
+Validation scope: html-assets
 Instrumentation class:
 JVM test classes:
 Run JVM tests: no
 Deliver APK: no
 
 Validation notes:
-- Validate this exact immutable source SHA.
-- Compile integrated Release Kotlin sources only.
-- Do not assemble APK or run UI/instrumentation tests.
+- Validate the exact immutable source SHA above.
+- Run HTML/static asset merge validation only.
+- Do not assemble APK, run UI/instrumentation tests, or start an emulator.
