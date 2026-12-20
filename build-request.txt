@@ -1,11 +1,11 @@
 # DreamMemory immutable source validation request
-Request: Incremental Release Kotlin compile for Room-backed Life timeline bridge
+Request: HTML asset validation for Life timeline bridge readiness fix
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: main
-Source SHA: 9a1d6edfa4e86f8b4a818e62819e6611953a4cfc
+Source SHA: bb7e7831276530fb8b39379574e0469c10e93ace
 Expected artifact: none
 Build variant: Release
-Validation scope: app-compile
+Validation scope: html-assets
 Instrumentation class:
 JVM test classes:
 Run JVM tests: no
@@ -13,5 +13,5 @@ Deliver APK: no
 
 Validation notes:
 - Verify the exact immutable source SHA above; do not substitute branch HEAD during the run.
-- Run the Release app Kotlin compilation only to validate the new Life Room bridge.
-- Do not run UI/instrumentation tests, assemble or publish an APK, or start an emulator in this batch.
+- Run the HTML/static asset merge validation only.
+- Do not assemble or publish an APK, run UI/instrumentation tests, or start an emulator in this batch.
