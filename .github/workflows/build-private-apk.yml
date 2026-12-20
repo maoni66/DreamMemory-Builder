@@ -453,7 +453,7 @@ jobs:
             fi
           done
           test "$found" -eq 1 || { echo "Generated DreamMemoryDatabase_Impl is absent from the integrated app APK"; exit 1; }
-          release_minify="$(sed -n '/release[[:space:]]*{/,/^[[:space:]]*}/s/.*isMinifyEnabled[[:space:]]*=[[:space:]]*\\(true\\|false\\).*/\\1/p' dm-app/build.gradle.kts | head -n 1)"
+          release_minify="$(awk '/^[[:space:]]*release[[:space:]]*\\{/ { in_release=1; next } in_release && /^[[:space:]]*}/ { in_release=0 } in_release && /isMinifyEnabled[[:space:]]*=/ { if ($0 ~ /=[[:space:]]*true([[:space:]]|$)/) print "true"; else if ($0 ~ /=[[:space:]]*false([[:space:]]|$)/) print "false"; exit }' dm-app/build.gradle.kts)"
           if [[ -z "$release_minify" ]]; then
             echo "Could not determine the explicit Release minification setting"
             exit 1
