@@ -1,8 +1,8 @@
 # DreamMemory immutable source validation request
-Request: Life notebook Room bridge compile check
+Request: Life notebook entry edit bridge compile check
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: main
-Source SHA: e5cb0628a408d535393e540a211695dd07131498
+Source SHA: 2f9689cdc5cd6f734937ca7e22bb676f0dac80a0
 Expected artifact: none
 Build variant: Release
 Validation scope: app-compile
