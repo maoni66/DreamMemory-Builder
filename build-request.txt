@@ -1,8 +1,8 @@
 # DreamMemory immutable source validation request
-Request: Compile Room-backed Inbox WebView CRUD integration
+Request: Compile Room-backed Inbox attachment picker integration
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: main
-Source SHA: bb11006a469a845c8e9e63e8dc5674a6f60ee3f9
+Source SHA: 4f207adbbb231f16c96b2ac5ea40aa9a4b399fee
 Expected artifact: none
 Build variant: Release
 Validation scope: app-compile
@@ -13,7 +13,7 @@ Deliver APK: no
 
 Validation notes:
 - Verify the exact immutable source SHA above; do not substitute branch HEAD during the run.
-- Confirm WebViewAssetLoader serves bundled assets at the appassets origin and file access is disabled.
-- Compile the integrated minified Release app Kotlin sources after Room Inbox bridge changes.
-- Verify the launcher WebView Activity, Room-backed Inbox capture/edit/delete, and live Room snapshot bridge.
+- Compile the minified Release app after adding the native multi-attachment picker bridge to the launcher WebView.
+- Verify selected content URIs are copied into app-private asset storage and linked to a Room Inbox item using the existing AssetRepository and InboxRepository transaction.
+- Verify the Home Inbox HTML exposes an attachment entry and Room snapshots show stored attachment names.
 - No APK assembly/publishing, JVM or instrumentation tests, or emulator execution in this batch.
