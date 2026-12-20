@@ -1,8 +1,8 @@
 # DreamMemory immutable source validation request
-Request: Validate Life schedule planner
+Request: Validate Life diary activity heatmap
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: main
-Source SHA: ed28f9fe8ed6ccfc9c8a49587d4120dc47759917
+Source SHA: 32a3b50f5bd1f5dc850359359cc71bd2b61ce93f
 Expected artifact: none
 Build variant: Release
 Validation scope: html-assets
@@ -15,4 +15,4 @@ Validation notes:
 - Validate the exact immutable source SHA above.
 - Run the incremental Release HTML asset merge against the exact immutable source SHA.
 - Do not compile Kotlin, assemble APK, run UI/instrumentation tests, or start an emulator.
-- Confirm the Life schedule entry and CRUD, completion toggle, date/time ordering and offline state persistence are included.
+- Confirm the 12-week heatmap is derived from local Life diary dates, can expand/collapse, and tapping a day filters the existing diary view.
