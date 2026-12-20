@@ -2,7 +2,7 @@
 Request: Validate attachment retention changes and active AndroidTest compilation
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: feature/asset-library-visual-preview
-Source SHA: e26d3402d059d1f8930eeee0946ca740f3b07430
+Source SHA: cc2ae7307bd5f0404d542ab44d4835437b76a414
 Expected artifact: none
 Build variant: Release
 Validation scope: app-compile
@@ -14,6 +14,6 @@ Deliver APK: no
 Validation notes:
 - Compile exact immutable source SHA above.
 - Compile integrated minified Release app Kotlin sources.
-- Assemble the Release AndroidTest APK to compile the active src/androidTest/validation source set.
-- No production Release APK assembly, no emulator execution, no JVM test execution, and no artifact publishing in this batch.
+- Assemble the Release AndroidTest APK to compile the active src/androidTest/validation source set; the app Gradle config explicitly selects Release as the instrumentation target.
+- No production app APK publishing, no emulator execution, no JVM test execution, and no artifact publishing in this batch.
 - Do not modify DreamMemory source while this SHA is being validated.
