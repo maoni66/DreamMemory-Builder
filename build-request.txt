@@ -2,7 +2,7 @@
 Request: Build, production-sign, and deliver arm64-only Release APK for device installation
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: main
-Source SHA: cc20cfa4c9bbe5304a58ed7331415286972fe434
+Source SHA: b9bc639d03bd9ef9bfbbe34a17ba648a4ccb9206
 Expected artifact: encrypted APK validation package
 Build variant: Release
 Validation scope: apk
