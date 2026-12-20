@@ -1,11 +1,11 @@
 # DreamMemory immutable source validation request
-Request: Compile the Room-backed Life anniversary integration
+Request: Merge and validate the Life anniversary WebView assets
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: main
 Source SHA: 149cb14dbf7a8b867a03da24cc3bf2ae66d19a7f
 Expected artifact: none
 Build variant: Release
-Validation scope: app-compile
+Validation scope: html-assets
 Instrumentation class:
 JVM test classes:
 Run JVM tests: no
@@ -13,6 +13,6 @@ Deliver APK: no
 
 Validation notes:
 - Validate the exact immutable Source SHA above.
-- Run :dm-app:compileReleaseKotlin only.
-- Confirm AnniversaryRepository bridge imports, constructor wiring, and anniversary list/save/delete actions compile alongside recipe integration.
+- Run the HTML/resource asset merge and lightweight source validation only.
 - Do not run instrumentation tests or assemble a full APK.
+- Confirm anniversary list/save/delete bridge handlers are present in the pinned HTML asset.
