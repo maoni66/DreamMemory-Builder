@@ -1,11 +1,11 @@
 # DreamMemory immutable source validation request
-Request: Compile current main after Life pantry Room bridge integration
+Request: Isolated Life validation APK assembly after Life schedule and pantry Room bridge integration
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: main
 Source SHA: 891d51560a6e188649254ed822a2ce5b5a45f745
-Expected artifact: none
-Build variant: Release
-Validation scope: app-compile
+Expected artifact: isolated Life validation APK
+Build variant: Debug
+Validation scope: life-app-assemble
 Instrumentation class:
 JVM test classes:
 Run JVM tests: no
@@ -13,6 +13,6 @@ Deliver APK: no
 
 Validation notes:
 - Validate the exact immutable Source SHA above.
-- Run :dm-app:compileReleaseKotlin only, including the current Life schedule and pantry bridge changes.
-- Do not run instrumentation tests or assemble a full APK.
-- Report the exact checked-out Source SHA and Kotlin compile result.
+- Assemble the isolated Life validation APK and verify Room database implementation classes are packaged.
+- Do not assemble the full DreamMemory APK or run the heavy emulator/instrumentation suite.
+- This is an isolated module integration check, not device acceptance.
