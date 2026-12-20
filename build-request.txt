@@ -5,7 +5,7 @@ Source ref: main
 Source SHA: 3eb4e9f60fc0aee4e68a45d383e5688537f8412e
 Expected artifact: none
 Build variant: Release
-Validation scope: app-compile
+Validation scope: html-assets
 Instrumentation class:
 JVM test classes:
 Run JVM tests: no
@@ -13,6 +13,6 @@ Deliver APK: no
 
 Validation notes:
 - Validate the exact immutable source SHA above.
-- Run the incremental Release Kotlin compile. A separate pinned request will run Release HTML asset merging.
-- Do not assemble APK, run UI/instrumentation tests, or start an emulator.
+- Run the incremental Release HTML asset merge against the exact immutable source SHA.
+- Do not compile Kotlin, assemble APK, run UI/instrumentation tests, or start an emulator.
 - Confirm the updated WebView photo-wall actions and Life sticker picker are included in the integrated Release assets.
