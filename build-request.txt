@@ -1,8 +1,8 @@
 # DreamMemory immutable source validation request
-Request: Compile Room-backed Inbox attachment picker integration
+Request: Compile Inbox attachment detail and Android system-share integration
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: main
-Source SHA: 4f207adbbb231f16c96b2ac5ea40aa9a4b399fee
+Source SHA: e654c3bcecdeb7c67925c35287f618cdffe45386
 Expected artifact: none
 Build variant: Release
 Validation scope: app-compile
@@ -13,7 +13,6 @@ Deliver APK: no
 
 Validation notes:
 - Verify the exact immutable source SHA above; do not substitute branch HEAD during the run.
-- Compile the minified Release app after adding the native multi-attachment picker bridge to the launcher WebView.
-- Verify selected content URIs are copied into app-private asset storage and linked to a Room Inbox item using the existing AssetRepository and InboxRepository transaction.
-- Verify the Home Inbox HTML exposes an attachment entry and Room snapshots show stored attachment names.
+- Compile the minified Release app after adding Room-backed attachment detail listing, reference-only removal, FileProvider open action, and Android SEND/SEND_MULTIPLE capture on the launcher WebView Activity.
+- Confirm Room reference removal leaves the underlying asset file and assets row untouched.
 - No APK assembly/publishing, JVM or instrumentation tests, or emulator execution in this batch.
