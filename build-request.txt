@@ -1,8 +1,8 @@
 # DreamMemory immutable source validation request
-Request: Validate Life cycle diary date-based record flow
+Request: Validate Life recipe notebook HTML
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: main
-Source SHA: 9e5deeb0649d53c41fd8f89e48171a3d46870593
+Source SHA: e30db72bd54f6ddfc3cf3b7d067cdfe17b992f8f
 Expected artifact: none
 Build variant: Release
 Validation scope: html-assets
@@ -15,4 +15,4 @@ Validation notes:
 - Validate the exact immutable source SHA above.
 - Run the incremental Release HTML asset merge against the exact immutable source SHA.
 - Do not compile Kotlin, assemble APK, run UI/instrumentation tests, or start an emulator.
-- Confirm integrated Release HTML contains cycle start date, average cycle length, period duration fields, calculated cycle day/next expected start, and persisted period settings.
+- Confirm the Life module has a visible recipe entry and the recipe add/edit/delete flow is included in the Release HTML assets.
