@@ -1,8 +1,8 @@
 # DreamMemory immutable source validation request
-Request: Life todo inline edit and HTML asset merge validation
+Request: Life pomodoro deadline persistence and HTML asset merge validation
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: main
-Source SHA: 32035b9f22c8fdab34b6f61ca25c29279d53361c
+Source SHA: c3d857785b54043a70ae3db1a129e44db969be39
 Expected artifact: none
 Build variant: Release
 Validation scope: html-assets
@@ -15,4 +15,4 @@ Validation notes:
 - Validate the exact immutable source SHA above.
 - Incrementally merge integrated Release HTML and static assets only.
 - Do not compile Kotlin, assemble APK, run UI/instrumentation tests, or start an emulator.
-- Scope is the existing Life todo list's inline edit/save/cancel interaction; no new page or main navigation entry.
+- Scope is the existing Life pomodoro timer deadline persistence across pause, lock/suspend and WebView/process recreation; no new page or main navigation entry.
