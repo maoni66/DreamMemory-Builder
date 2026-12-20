@@ -1,17 +1,19 @@
 # DreamMemory immutable source validation request
-Request: Compile integrated Release app Kotlin sources after HTML asset validation
+Request: Build and verify the integrated minified Release APK without publishing
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: main
 Source SHA: b162ed8e45509c1d77ee4eaf14ae801e4fd0d1e6
-Expected artifact: none
+Expected artifact: encrypted APK validation package
 Build variant: Release
-Validation scope: app-compile
+Validation scope: apk
 Instrumentation class:
 JVM test classes:
 Run JVM tests: no
-Deliver APK: no
+Deliver APK: verify
 
 Validation notes:
 - Validate the exact immutable Source SHA above.
-- Run integrated minified Release Kotlin incremental compile (:dm-app:compileReleaseKotlin).
-- Do not assemble APK or run JVM/UI/instrumentation tests or emulator checks in this pass.
+- Build :dm-app:assembleRelease and verify ABI split outputs.
+- Verify the integrated APK contains the generated Room implementation and the configured Release minification setting.
+- Sign and verify the APK on the isolated verification runner; do not publish a GitHub Release.
+- Do not run JVM/UI/instrumentation tests or emulator checks in this pass.
