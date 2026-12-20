@@ -1,11 +1,11 @@
 # DreamMemory immutable source validation request
-Request: Life photo wall cutout and sticker UI asset merge validation
+Request: Life photo wall single-photo detachment Kotlin compile and HTML asset validation
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: main
-Source SHA: 6c918a9e5fabaca50a8fde1c3536105cc2f487c5
+Source SHA: 3eb4e9f60fc0aee4e68a45d383e5688537f8412e
 Expected artifact: none
 Build variant: Release
-Validation scope: html-assets
+Validation scope: app-compile+html-assets
 Instrumentation class:
 JVM test classes:
 Run JVM tests: no
@@ -13,6 +13,6 @@ Deliver APK: no
 
 Validation notes:
 - Validate the exact immutable source SHA above.
-- Incrementally merge integrated Release HTML and static assets only.
-- Do not compile Kotlin, assemble APK, run UI/instrumentation tests, or start an emulator.
+- Run the incremental Release Kotlin compile, then merge integrated Release HTML and static assets.
+- Do not assemble APK, run UI/instrumentation tests, or start an emulator.
 - Confirm the updated WebView photo-wall actions and Life sticker picker are included in the integrated Release assets.
