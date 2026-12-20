@@ -1,11 +1,11 @@
 # DreamMemory immutable source validation request
-Request: Validate Life schedule Room bridge and preserved HTML schedule workflow
+Request: Incrementally compile Life schedule Room integration
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: main
 Source SHA: 9b9d1186bc14ff7df0444f8fed487c64153f5080
 Expected artifact: none
 Build variant: Release
-Validation scope: html-assets
+Validation scope: app-compile
 Instrumentation class:
 JVM test classes:
 Run JVM tests: no
@@ -13,6 +13,6 @@ Deliver APK: no
 
 Validation notes:
 - Validate the exact immutable Source SHA above.
-- Run :dm-app:mergeReleaseAssets only.
+- Run :dm-app:compileReleaseKotlin only.
 - Do not run instrumentation tests or assemble a full APK.
-- Confirm the existing Life schedule interface and assets are packaged.
+- Confirm ScheduleRepository, reminder scheduler and WebView bridge compile.
