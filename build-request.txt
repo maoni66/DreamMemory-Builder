@@ -1,18 +1,19 @@
 # DreamMemory immutable source validation request
-Request: Life stock name and location search HTML asset merge validation
+Request: Life photo wall background cutout and personal sticker bridge compile validation
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: main
-Source SHA: d96febb1826f83583d37920ce926885efd9596c9
+Source SHA: 6c918a9e5fabaca50a8fde1c3536105cc2f487c5
 Expected artifact: none
 Build variant: Release
-Validation scope: html-assets
+Validation scope: app-compile
 Instrumentation class:
 JVM test classes:
 Run JVM tests: no
 Deliver APK: no
 
 Validation notes:
-- Validate the exact immutable source SHA above.
-- Incrementally merge integrated Release HTML and static assets only.
-- Do not compile Kotlin, assemble APK, run UI/instrumentation tests, or start an emulator.
-- Scope: filter existing Life stock cards by item name and storage location. Preserve the current page, entry point, and visual design.
+- Validate the exact immutable source SHA above; do not follow a moving branch after checkout.
+- Run the integrated minified Release Kotlin compile only: :dm-app:compileReleaseKotlin.
+- Do not assemble APK, run JVM/UI/instrumentation tests, or start an emulator.
+- The change reuses the existing on-device U2NetP cutout pipeline and StickerRepository, wires them into the Life WebView photo wall, saves transparent cutouts to the personal sticker library, and attaches selected stickers to Life entries.
+- HTML script syntax was checked separately; this request validates Kotlin integration and imports.
