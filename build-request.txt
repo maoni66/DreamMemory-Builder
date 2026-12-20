@@ -1,11 +1,11 @@
 # DreamMemory immutable source validation request
-Request: Validate Life quick-entry Room persistence bridge after Builder assertion correction
+Request: Validate Life utility record persistence and timestamp corrections
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: main
-Source SHA: 64d9530eae4e7095b7b821239b0e1c4eeb07f64e
+Source SHA: 48d44ba26dd86783aae7379c99c2669537745716
 Expected artifact: none
 Build variant: Release
-Validation scope: app-compile
+Validation scope: html-assets
 Instrumentation class:
 JVM test classes:
 Run JVM tests: no
@@ -13,5 +13,6 @@ Deliver APK: no
 
 Validation notes:
 - Validate the exact immutable Source SHA above.
-- Run integrated minified Release Kotlin incremental compile (:dm-app:compileReleaseKotlin).
-- Skip APK assembly and UI/instrumentation tests; the prior exact-SHA APK assembled successfully, and only the Builder's Room class-name assertion needed correction.
+- Run integrated Release HTML/static asset merge (:dm-app:mergeReleaseAssets).
+- Verify the updated Life quick-log, todo-to-timeline and Pomodoro-to-timeline JavaScript is packaged.
+- Skip APK assembly and UI/instrumentation tests; this is a focused HTML/resource validation.
