@@ -1,8 +1,8 @@
 # DreamMemory immutable source validation request
-Request: Validate Home recent activity and editable profile state integration
+Request: Validate current feature branch attachment lifecycle changes
 Source repository: https://github.com/maoni66/DreamMemory
-Source ref: rebuild/clean-room
-Source SHA: e615d5eb30d4ef572a1a309fed8329144e9fd6d2
+Source ref: feature/asset-library-visual-preview
+Source SHA: 049c1ebb38cdf0ec6b5e64c782fbd0dc486300a3
 Expected artifact: none
 Build variant: Release
 Validation scope: app-compile
@@ -13,6 +13,6 @@ Deliver APK: no
 
 Validation notes:
 - Compile exact immutable source SHA above.
-- Compile Release app Kotlin and integrated Release instrumentation Kotlin sources, including packaged HTML resources.
+- Compile Release app Kotlin and integrated Release instrumentation Kotlin sources.
 - No APK assembly, no emulator, no JVM test execution, and no artifact publishing in this batch.
 - Do not modify DreamMemory source while this SHA is being validated.
