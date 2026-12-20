@@ -1,8 +1,8 @@
 # DreamMemory immutable source validation request
-Request: Compile WebView Life conversation notebook Room bridge
+Request: Compile Life conversation notebook messages, image attachments and WebView dialogs
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: main
-Source SHA: fa03154704b265f205b0436e5ace48dd6e2e0a88
+Source SHA: 0134f61baf3b5f05d0b9ad1ac1ecb5f351f31860
 Expected artifact: none
 Build variant: Release
 Validation scope: app-compile
@@ -14,5 +14,6 @@ Deliver APK: no
 Validation notes:
 - Validate the exact immutable Source SHA above.
 - Run integrated minified Release app Kotlin incremental compile (:dm-app:compileReleaseKotlin).
-- Conversation notebooks now use the existing ConversationRepository/ConversationDao for Room-backed messages.
-- Skip APK assembly and emulator/instrumentation tests for this focused compile check.
+- Life conversation notebook uses existing ConversationRepository/ConversationDao and shared AssetRepository attachments.
+- WebView JavaScript prompt/confirm dialogs now have native handlers.
+- Skip APK assembly and instrumentation tests for this focused compile check.
