@@ -1,8 +1,8 @@
 # DreamMemory immutable source validation request
-Request: Life notebook pin boolean compile correction
+Request: WebView media direct link import
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: main
-Source SHA: a0ffd2c9617c90a90393bc6de7024b5bc262946c
+Source SHA: 35881fe3cca7208abaf51d8f4b99586e57c3defc
 Expected artifact: none
 Build variant: Release
 Validation scope: app-compile
@@ -13,5 +13,6 @@ Deliver APK: no
 
 Validation notes:
 - Validate the exact immutable source SHA above.
-- Compile integrated minified Release app Kotlin sources only.
+- Incrementally compile integrated minified Release app Kotlin sources.
 - Do not assemble APK, run UI/instrumentation tests, or start an emulator.
+- HTML inline JavaScript syntax was checked separately; this run validates native bridge and repository Kotlin sources.
