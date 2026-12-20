@@ -1,8 +1,8 @@
 # DreamMemory immutable source validation request
-Request: Validate Life notebook Markdown and text file import
+Request: Validate Life notebook Markdown/TXT import and Android document picker
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: main
-Source SHA: b84e13e3232100c3593382c6ecb5acbf5a9bfe8d
+Source SHA: 1d9b397a86ad61143c70e88b280b62b8a9372aed
 Expected artifact: none
 Build variant: Release
 Validation scope: html-assets
@@ -14,4 +14,4 @@ Deliver APK: no
 Validation notes:
 - Validate the exact immutable Source SHA above.
 - Run incremental Release HTML asset merge only.
-- Check the Life notebook file picker, text read, and existing Room entry-create bridge integration.
+- Check notebook file input and text import bridge wiring.
