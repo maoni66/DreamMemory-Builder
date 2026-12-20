@@ -2,7 +2,7 @@
 Request: Recheck Release compile after backup bridge fix
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: rebuild/clean-room
-Source SHA: 00beb01d8ebc4867f445037afe61311f59ca8bcc
+Source SHA: dd5cfae554312a878f516bf070954f100714dc3d
 Expected artifact: none
 Build variant: Release
 Validation scope: app-compile
