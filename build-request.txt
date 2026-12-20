@@ -1,11 +1,11 @@
 # DreamMemory immutable source validation request
-Request: Validate final Life module HTML assets and integrated Kotlin sources
+Request: Validate final Life module integrated Release HTML assets
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: main
 Source SHA: b162ed8e45509c1d77ee4eaf14ae801e4fd0d1e6
 Expected artifact: none
 Build variant: Release
-Validation scope: quick
+Validation scope: html-assets
 Instrumentation class:
 JVM test classes:
 Run JVM tests: no
@@ -13,7 +13,5 @@ Deliver APK: no
 
 Validation notes:
 - Validate the exact immutable Source SHA above.
-- Merge and validate integrated Release HTML/static assets.
-- Run integrated minified Release Kotlin incremental compile (:dm-app:compileReleaseKotlin).
-- Confirm Life conversation notebook UI and Room bridge assets are included.
-- Do not assemble delivery APK or run UI/instrumentation tests in this lightweight pass.
+- Run only :dm-app:mergeReleaseAssets for the integrated HTML/static assets.
+- Do not assemble APK, run JVM/UI/instrumentation tests, or start an emulator in this lightweight pass.
