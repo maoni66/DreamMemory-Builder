@@ -1,11 +1,11 @@
 # DreamMemory immutable source validation request
-Request: Compile Life conversation notebook messages, image attachments and WebView dialogs
+Request: Validate final Life module HTML assets and integrated Kotlin sources
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: main
-Source SHA: 0134f61baf3b5f05d0b9ad1ac1ecb5f351f31860
+Source SHA: b162ed8e45509c1d77ee4eaf14ae801e4fd0d1e6
 Expected artifact: none
 Build variant: Release
-Validation scope: app-compile
+Validation scope: quick
 Instrumentation class:
 JVM test classes:
 Run JVM tests: no
@@ -13,7 +13,7 @@ Deliver APK: no
 
 Validation notes:
 - Validate the exact immutable Source SHA above.
-- Run integrated minified Release app Kotlin incremental compile (:dm-app:compileReleaseKotlin).
-- Life conversation notebook uses existing ConversationRepository/ConversationDao and shared AssetRepository attachments.
-- WebView JavaScript prompt/confirm dialogs now have native handlers.
-- Skip APK assembly and instrumentation tests for this focused compile check.
+- Merge and validate integrated Release HTML/static assets.
+- Run integrated minified Release Kotlin incremental compile (:dm-app:compileReleaseKotlin).
+- Confirm Life conversation notebook UI and Room bridge assets are included.
+- Do not assemble delivery APK or run UI/instrumentation tests in this lightweight pass.
