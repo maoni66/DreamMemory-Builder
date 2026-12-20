@@ -2,7 +2,7 @@
 Request: Validate Life editable record templates
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: main
-Source SHA: 52effc2a342708c3d37760c7f51286b847106c59
+Source SHA: 6a2f08873c74ff56c97e0a5c4b80839aefa5156b
 Expected artifact: none
 Build variant: Release
 Validation scope: html-assets
