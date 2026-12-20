@@ -1,11 +1,11 @@
 # DreamMemory immutable source validation request
-Request: Finish Life module integrated APK and Room verification
+Request: Validate Life quick-entry Room persistence bridge
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: main
-Source SHA: c9352d9ebddf12410b6e8e070e7aa674f7b97b11
-Expected artifact: Life validation APK
-Build variant: Debug
-Validation scope: life-app-assemble
+Source SHA: 64d9530eae4e7095b7b821239b0e1c4eeb07f64e
+Expected artifact: none
+Build variant: Release
+Validation scope: quick
 Instrumentation class:
 JVM test classes:
 Run JVM tests: no
@@ -13,6 +13,6 @@ Deliver APK: no
 
 Validation notes:
 - Validate the exact immutable Source SHA above.
-- Assemble :life-validation-app:assembleDebug with integrated Room and Life feature modules.
-- Verify DreamMemoryDatabase and DreamMemoryDatabase_Impl are present in APK dex.
-- Do not run unrelated UI tests or build the delivery APK.
+- Merge and validate integrated Release HTML/static assets.
+- Run integrated minified Release Kotlin incremental compile (:dm-app:compileReleaseKotlin).
+- Do not assemble delivery APK or run UI/instrumentation tests.
