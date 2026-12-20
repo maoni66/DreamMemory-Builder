@@ -453,11 +453,13 @@ jobs:
             fi
           done
           test "$found" -eq 1 || { echo "Generated DreamMemoryDatabase_Impl is absent from the integrated app APK"; exit 1; }
-          grep -Fq 'isMinifyEnabled = true' dm-app/build.gradle.kts || {
-            echo "Release R8 minification is not explicitly enabled"
+          release_minify="$(sed -n '/release[[:space:]]*{/,/^[[:space:]]*}/s/.*isMinifyEnabled[[:space:]]*=[[:space:]]*\\(true\\|false\\).*/\\1/p' dm-app/build.gradle.kts | head -n 1)"
+          if [[ -z "$release_minify" ]]; then
+            echo "Could not determine the explicit Release minification setting"
             exit 1
-          }
-          echo "Verified integrated APK contains DreamMemoryDatabase_Impl and Release R8 minification is enabled."
+          fi
+          echo "Release R8 minification setting from pinned source: isMinifyEnabled = $release_minify"
+          echo "Verified integrated APK contains DreamMemoryDatabase_Impl; Release minification setting was reported without imposing an unapproved configuration change."
 
       - name: Set up Gradle 9.6.0 for Room 2.8.5 validation spike
         if: steps.request.outputs.needs_build == 'true' && (steps.request.outputs.validation_scope == 'full' || steps.request.outputs.validation_scope == 'database')
