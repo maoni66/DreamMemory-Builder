@@ -1,8 +1,8 @@
 # DreamMemory immutable source validation request
-Request: Validate attachment retention changes and active AndroidTest compilation
+Request: Validate Paper preview and sharing changes plus active attachment and Paper validation sources
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: feature/asset-library-visual-preview
-Source SHA: cc2ae7307bd5f0404d542ab44d4835437b76a414
+Source SHA: 85dede1a080a773652654cee036d570e480a149e
 Expected artifact: none
 Build variant: Release
 Validation scope: app-compile
@@ -14,6 +14,6 @@ Deliver APK: no
 Validation notes:
 - Compile exact immutable source SHA above.
 - Compile integrated minified Release app Kotlin sources.
-- Assemble the Release AndroidTest APK to compile the active src/androidTest/validation source set; the app Gradle config explicitly selects Release as the instrumentation target.
-- No production app APK publishing, no emulator execution, no JVM test execution, and no artifact publishing in this batch.
+- Assemble the Release AndroidTest APK to compile the active src/androidTest/validation source set; the app Gradle config explicitly selects Release as the instrumentation target; includes Paper image preview/PDF sharing and active Paper persistence validation source.
+- No production app APK assembly/publishing, no emulator execution, no instrumentation execution, no JVM test execution, and no artifact publishing in this batch.
 - Do not modify DreamMemory source while this SHA is being validated.
