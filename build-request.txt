@@ -1,11 +1,11 @@
 # DreamMemory immutable source validation request
-Request: HTML asset merge validation for Life calendar, photo wall and save feedback
+Request: Life notebook Room bridge compile check
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: main
-Source SHA: 1e031667a5660fb41b12a48540bc60922431709c
+Source SHA: e5cb0628a408d535393e540a211695dd07131498
 Expected artifact: none
 Build variant: Release
-Validation scope: html-assets
+Validation scope: app-compile
 Instrumentation class:
 JVM test classes:
 Run JVM tests: no
@@ -13,5 +13,5 @@ Deliver APK: no
 
 Validation notes:
 - Validate the exact immutable source SHA above.
-- Run HTML/static asset merge validation only.
+- Compile integrated minified Release app Kotlin sources only.
 - Do not assemble APK, run UI/instrumentation tests, or start an emulator.
