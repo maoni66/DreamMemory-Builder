@@ -1,11 +1,11 @@
 # DreamMemory immutable source validation request
-Request: Validate Life notebook Markdown/TXT import and Android document picker
+Request: Incrementally compile Life notebook Markdown/TXT import and Android document picker
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: main
-Source SHA: 1d9b397a86ad61143c70e88b280b62b8a9372aed
+Source SHA: d8f3160390caeaf3f5954d4cdeea8be4c5e9f950
 Expected artifact: none
 Build variant: Release
-Validation scope: html-assets
+Validation scope: app-compile
 Instrumentation class:
 JVM test classes:
 Run JVM tests: no
@@ -13,5 +13,6 @@ Deliver APK: no
 
 Validation notes:
 - Validate the exact immutable Source SHA above.
-- Run incremental Release HTML asset merge only.
-- Check notebook file input and text import bridge wiring.
+- Run :dm-app:compileReleaseKotlin only.
+- Do not run instrumentation tests or assemble a full APK.
+- Confirm OpenDocument integration compiles.
