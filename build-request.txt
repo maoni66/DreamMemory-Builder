@@ -1,8 +1,8 @@
 # DreamMemory immutable source validation request
-Request: Incremental Release Kotlin compile for typed JSON WebView inbox bridge
+Request: Incremental Release Kotlin compile for offline WebView, JSON bridge, Room read/write, and shared theme tokens
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: main
-Source SHA: 9e1fe1c141c0f84aa500657938f7cfefead3d8e0
+Source SHA: 5ead095362781ef3557df79586a8802a9198f348
 Expected artifact: none
 Build variant: Release
 Validation scope: app-compile
