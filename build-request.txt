@@ -1,5 +1,5 @@
 # DreamMemory immutable source validation request
-Request: Build and verify the integrated minified Release APK without publishing
+Request: Rebuild and verify the integrated Release APK after correcting Builder's minification assertion
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: main
 Source SHA: b162ed8e45509c1d77ee4eaf14ae801e4fd0d1e6
@@ -14,6 +14,7 @@ Deliver APK: verify
 Validation notes:
 - Validate the exact immutable Source SHA above.
 - Build :dm-app:assembleRelease and verify ABI split outputs.
-- Verify the integrated APK contains the generated Room implementation and the configured Release minification setting.
+- Verify the integrated APK contains the generated Room implementation.
+- Report the actual Release minification setting from the pinned source; do not require minification to be enabled.
 - Sign and verify the APK on the isolated verification runner; do not publish a GitHub Release.
 - Do not run JVM/UI/instrumentation tests or emulator checks in this pass.
