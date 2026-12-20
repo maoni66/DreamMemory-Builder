@@ -1,12 +1,12 @@
 # DreamMemory immutable source validation request
-Request: Compile new full backup restore instrumentation coverage
+Request: Compile integrated Release sources after adding global attachment library UI and Room query
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: rebuild/clean-room
-Source SHA: 06c49bace2ff810a9548e30e31f90248c64cf843
+Source SHA: 33deb85b51940e3535e92a5b16fdc8566eda7ec1
 Expected artifact: none
 Build variant: Release
 Validation scope: app-compile
-Instrumentation class: com.dreammemory.app.data.BackupArchiveRepositoryTest
+Instrumentation class:
 JVM test classes:
 Run JVM tests: no
 Deliver APK: no
