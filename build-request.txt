@@ -1,8 +1,8 @@
 # DreamMemory immutable source validation request
-Request: Validate isolated Life photo wall UI and database query integration
+Request: Compile photo wall with cutout sticker browsing and preview
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: feature/asset-library-visual-preview
-Source SHA: 4064cbfa510c45bd35a63e681e2ae5417b493afd
+Source SHA: deb8b838c4990efb0c0fe25ab5abd65bd0efaa3a
 Expected artifact: none
 Build variant: Release
 Validation scope: app-compile
@@ -13,7 +13,7 @@ Deliver APK: no
 
 Validation notes:
 - Compile exact immutable source SHA above.
-- Validate Life photo wall as an isolated browsing state: hide timeline calendar and filters while shown, retain a visible return to timeline, keep three-column image grid and source-record navigation. Compile Room projection, repository flow, and in-memory validation case for published entries, shared image references, and draft exclusion.
+- Compile photo wall title, separate timeline return, photo/sticker filters, transparent cutout sticker thumbnails and preview. Confirm the existing life photo query and sticker metadata source are used without schema changes.
 - Compile integrated minified Release app Kotlin sources.
 - Assemble the Release AndroidTest APK to compile the active src/androidTest/validation source set; the app Gradle config explicitly selects Release as the instrumentation target; includes all current integrated Life, Media, Creative, attachment, and active validation sources.
 - No production app APK assembly/publishing, no emulator execution, no instrumentation execution, no JVM test execution, and no artifact publishing in this batch.
