@@ -1,11 +1,11 @@
 # DreamMemory immutable source validation request
-Request: Validate Life utility record persistence and timestamp corrections
+Request: Compile WebView Life conversation notebook Room bridge
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: main
-Source SHA: 48d44ba26dd86783aae7379c99c2669537745716
+Source SHA: fa03154704b265f205b0436e5ace48dd6e2e0a88
 Expected artifact: none
 Build variant: Release
-Validation scope: html-assets
+Validation scope: app-compile
 Instrumentation class:
 JVM test classes:
 Run JVM tests: no
@@ -13,6 +13,6 @@ Deliver APK: no
 
 Validation notes:
 - Validate the exact immutable Source SHA above.
-- Run integrated Release HTML/static asset merge (:dm-app:mergeReleaseAssets).
-- Verify the updated Life quick-log, todo-to-timeline and Pomodoro-to-timeline JavaScript is packaged.
-- Skip APK assembly and UI/instrumentation tests; this is a focused HTML/resource validation.
+- Run integrated minified Release app Kotlin incremental compile (:dm-app:compileReleaseKotlin).
+- Conversation notebooks now use the existing ConversationRepository/ConversationDao for Room-backed messages.
+- Skip APK assembly and emulator/instrumentation tests for this focused compile check.
