@@ -1,8 +1,8 @@
 # DreamMemory immutable source validation request
-Request: Compile photo wall with cutout sticker browsing and preview
+Request: Compile photo wall source-aware life cutout classification
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: feature/asset-library-visual-preview
-Source SHA: deb8b838c4990efb0c0fe25ab5abd65bd0efaa3a
+Source SHA: b64ee772cb0f95c672eb1357a2c8e4c781c4b3fd
 Expected artifact: none
 Build variant: Release
 Validation scope: app-compile
@@ -13,7 +13,7 @@ Deliver APK: no
 
 Validation notes:
 - Compile exact immutable source SHA above.
-- Compile photo wall title, separate timeline return, photo/sticker filters, transparent cutout sticker thumbnails and preview. Confirm the existing life photo query and sticker metadata source are used without schema changes.
+- Compile photo wall title, separate timeline return, and filters. Verify cutouts derived from images referenced by Life records are classified as Life photos, while other cutout theme assets remain in the sticker filter. Uses the existing derived-source asset relationship; no schema changes.
 - Compile integrated minified Release app Kotlin sources.
 - Assemble the Release AndroidTest APK to compile the active src/androidTest/validation source set; the app Gradle config explicitly selects Release as the instrumentation target; includes all current integrated Life, Media, Creative, attachment, and active validation sources.
 - No production app APK assembly/publishing, no emulator execution, no instrumentation execution, no JVM test execution, and no artifact publishing in this batch.
