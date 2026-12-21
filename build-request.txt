@@ -1,19 +1,18 @@
 # DreamMemory immutable source validation request
-Request: Verify production-signed Release APK with isolated signing verification
+Request: Incremental integrated Release Kotlin compile for Life attachment deletion changes
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: main
-Source SHA: 18341b71ac4eb236947ef20ffc17f4c18b33cf24
-Expected artifact: arm64-v8a Release APK, production signature verification only
+Source SHA: 734f30765a9a44d5db9718b0f277a9a3e220d8b2
+Expected artifact: integrated Release Kotlin compile report
 Build variant: Release
-Validation scope: apk
+Validation scope: app-compile
 Instrumentation class:
 JVM test classes:
 Run JVM tests: no
-Deliver APK: verify
+Deliver APK: no
 
 Validation notes:
 - Validate the exact immutable Source SHA above.
-- Build the minified Release arm64-v8a APK and verify the packaged Room implementation.
-- Do not run JVM, UI, instrumentation, emulator, or publishing steps.
-- Verify the stable production signing identity in the isolated verification job; do not publish a release.
-- Do not modify the DreamMemory source repository.
+- Run only :dm-app:compileReleaseKotlin with Gradle build cache.
+- Do not run JVM, UI, instrumentation, emulator, APK packaging, or publishing steps.
+- This is a lightweight compile check before any full Release package.
