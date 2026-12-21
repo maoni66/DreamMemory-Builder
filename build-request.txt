@@ -1,19 +1,19 @@
 # DreamMemory immutable source validation request
-Request: Verify Release APK signing pipeline after fixing secret interpolation
+Request: Compile isolated Life validation instrumentation after attachment-preserving delete change
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: main
-Source SHA: 734f30765a9a44d5db9718b0f277a9a3e220d8b2
-Expected artifact: production-signed Release arm64 APK and exact-source ZIP; verify only, do not publish
-Build variant: Release
-Validation scope: apk
-Instrumentation class:
+Source SHA: 12f6d0bf6a51da6767866060acad59127e398c0a
+Expected artifact: isolated Life validation APK and instrumentation compile report; compile only, do not publish
+Build variant: Debug validation host
+Validation scope: life-app
+Instrumentation class: com.dreammemory.lifevalidation.LifeValidationHostTest
 JVM test classes:
 Run JVM tests: no
-Deliver APK: verify
+Deliver APK: no
 
 Validation notes:
 - Build the immutable main source SHA listed above.
-- Assemble only the arm64-v8a Release APK.
-- Skip JVM, UI, instrumentation, and emulator tests.
-- Encrypt and transfer the APK/source ZIP, then sign with the existing production keystore and verify the configured certificate SHA-256 fingerprint.
-- Verification only: do not publish a release or modify the source repository.
+- Compile the isolated Life validation host and its Android instrumentation sources.
+- This is a targeted compile check for the new attachment-preservation regression test.
+- Do not run emulator/instrumentation tests in this compile-only pass.
+- Do not build or publish the production Release APK in this pass.
