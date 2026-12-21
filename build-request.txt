@@ -1,15 +1,15 @@
 # DreamMemory immutable source validation request
-Request: Build, production-sign, and deliver arm64-only Release APK for device installation
+Request: Incrementally compile the exact current Life todo Room bridge source
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: main
-Source SHA: b9bc639d03bd9ef9bfbbe34a17ba648a4ccb9206
+Source SHA: fdc39862b80ae85c76df4c750c09b7b35e685b7b
 Expected artifact: encrypted APK validation package
 Build variant: Release
-Validation scope: apk
+Validation scope: app-compile
 Instrumentation class:
 JVM test classes:
 Run JVM tests: no
-Deliver APK: yes
+Deliver APK: no
 
 Validation notes:
 - Validate the exact immutable Source SHA above.
