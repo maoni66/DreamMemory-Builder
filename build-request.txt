@@ -1,5 +1,5 @@
 # DreamMemory immutable source validation request
-Request: Retry Release APK verification after correcting package manifest check
+Request: Verify production-signed Release APK with isolated signing verification
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: main
 Source SHA: 18341b71ac4eb236947ef20ffc17f4c18b33cf24
