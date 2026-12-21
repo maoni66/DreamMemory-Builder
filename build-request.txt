@@ -1,11 +1,11 @@
 # DreamMemory immutable source validation request
-Request: Incrementally compile Life record photo-attachment bridge
+Request: Merge integrated Release HTML and static assets
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: main
-Source SHA: d0f12cfa0279f1f747a120984924f0f5a45b2a25
-Expected artifact: compile report only
+Source SHA: 18341b71ac4eb236947ef20ffc17f4c18b33cf24
+Expected artifact: HTML asset validation report only
 Build variant: Release
-Validation scope: app-compile
+Validation scope: html-assets
 Instrumentation class:
 JVM test classes:
 Run JVM tests: no
@@ -13,6 +13,6 @@ Deliver APK: no
 
 Validation notes:
 - Validate the exact immutable Source SHA above.
-- Run only :dm-app:compileReleaseKotlin with Gradle build/configuration cache.
+- Run only :dm-app:mergeReleaseAssets with Gradle build/configuration cache.
 - Do not run JVM, UI, instrumentation, emulator, APK assembly, signing, or publishing.
 - Do not modify the DreamMemory source repository.
