@@ -1,8 +1,8 @@
 # DreamMemory immutable source validation request
-Request: Incrementally compile the exact current main source after Life notebook grouping and WebView long-press changes
+Request: Incrementally compile Life record photo-attachment bridge
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: main
-Source SHA: 91ddbe0d30d16dcc589292c49435880ecd2754a0
+Source SHA: d0f12cfa0279f1f747a120984924f0f5a45b2a25
 Expected artifact: compile report only
 Build variant: Release
 Validation scope: app-compile
