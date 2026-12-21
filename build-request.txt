@@ -1,18 +1,19 @@
 # DreamMemory immutable source validation request
-Request: Merge integrated Release HTML and static assets
+Request: Build and verify integrated minified Release APK (no publication)
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: main
 Source SHA: 18341b71ac4eb236947ef20ffc17f4c18b33cf24
-Expected artifact: HTML asset validation report only
+Expected artifact: arm64-v8a Release APK, production signature verification only
 Build variant: Release
-Validation scope: html-assets
+Validation scope: apk
 Instrumentation class:
 JVM test classes:
 Run JVM tests: no
-Deliver APK: no
+Deliver APK: verify
 
 Validation notes:
 - Validate the exact immutable Source SHA above.
-- Run only :dm-app:mergeReleaseAssets with Gradle build/configuration cache.
-- Do not run JVM, UI, instrumentation, emulator, APK assembly, signing, or publishing.
+- Build the minified Release arm64-v8a APK and verify the packaged Room implementation.
+- Do not run JVM, UI, instrumentation, emulator, or publishing steps.
+- Verify the stable production signing identity in the isolated verification job; do not publish a release.
 - Do not modify the DreamMemory source repository.
