@@ -1,11 +1,11 @@
 # DreamMemory immutable source validation request
-Request: Merge integrated Release HTML and static assets for current main
+Request: Compile integrated Release Kotlin sources after Life habit backup integration
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: main
-Source SHA: 20b7f0eb044849eaeb3804a5341a7ca18d20ca2f
-Expected artifact: HTML asset merge validation report only; do not publish APK
-Build variant: Release assets
-Validation scope: html-assets
+Source SHA: 7b95ba74a2980458b351d06a8b55b76d02fe99b5
+Expected artifact: integrated Release Kotlin compile report only; do not publish APK
+Build variant: Release
+Validation scope: app-compile
 Instrumentation class:
 JVM test classes:
 Run JVM tests: no
@@ -13,5 +13,5 @@ Deliver APK: no
 
 Validation notes:
 - Build the immutable main source SHA listed above.
-- Run :dm-app:mergeReleaseAssets only.
-- Do not run JVM/UI/instrumentation tests or build a production APK in this pass.
+- Run :dm-app:compileReleaseKotlin only.
+- Do not run JVM/UI/instrumentation tests, assemble APK, or start emulator in this pass.
