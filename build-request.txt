@@ -1,19 +1,17 @@
 # DreamMemory immutable source validation request
-Request: Compile isolated Life validation instrumentation after attachment-preserving delete change
+Request: Merge integrated Release HTML and static assets for current main
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: main
-Source SHA: 12f6d0bf6a51da6767866060acad59127e398c0a
-Expected artifact: isolated Life validation APK and instrumentation compile report; compile only, do not publish
-Build variant: Debug validation host
-Validation scope: life-app
-Instrumentation class: com.dreammemory.lifevalidation.LifeValidationHostTest
+Source SHA: 20b7f0eb044849eaeb3804a5341a7ca18d20ca2f
+Expected artifact: HTML asset merge validation report only; do not publish APK
+Build variant: Release assets
+Validation scope: html-assets
+Instrumentation class:
 JVM test classes:
 Run JVM tests: no
 Deliver APK: no
 
 Validation notes:
 - Build the immutable main source SHA listed above.
-- Compile the isolated Life validation host and its Android instrumentation sources.
-- This is a targeted compile check for the new attachment-preservation regression test.
-- Do not run emulator/instrumentation tests in this compile-only pass.
-- Do not build or publish the production Release APK in this pass.
+- Run :dm-app:mergeReleaseAssets only.
+- Do not run JVM/UI/instrumentation tests or build a production APK in this pass.
