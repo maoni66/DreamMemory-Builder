@@ -1,9 +1,9 @@
 # DreamMemory immutable source validation request
-Request: Incrementally compile the exact current Life todo Room bridge source
+Request: Incrementally compile the exact current main source after Life notebook grouping and WebView long-press changes
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: main
-Source SHA: fdc39862b80ae85c76df4c750c09b7b35e685b7b
-Expected artifact: encrypted APK validation package
+Source SHA: 91ddbe0d30d16dcc589292c49435880ecd2754a0
+Expected artifact: compile report only
 Build variant: Release
 Validation scope: app-compile
 Instrumentation class:
@@ -13,9 +13,6 @@ Deliver APK: no
 
 Validation notes:
 - Validate the exact immutable Source SHA above.
-- Build only the arm64-v8a Release APK for physical Android devices.
-- Apply the stable production signing identity and verify the signature and certificate fingerprint.
-- Publish the signed APK as a downloadable release asset and provide its exact URL.
-- Do not build x86_64; do not run JVM, UI, instrumentation, or emulator tests.
+- Run only :dm-app:compileReleaseKotlin with Gradle build/configuration cache.
+- Do not run JVM, UI, instrumentation, emulator, APK assembly, signing, or publishing.
 - Do not modify the DreamMemory source repository.
-
