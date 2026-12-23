@@ -1,8 +1,8 @@
 # DreamMemory immutable source validation request
-Request: Integrated Release Kotlin compile after Life native focus timer bridge
+Request: Re-run integrated Release Kotlin compile after Life habit screen syntax fix
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: main
-Source SHA: 6688251281620d521cfd4ce6af00e98abe0ed652
+Source SHA: 9569cf732ad8dc3a7759dcbe2e895704f6dba74d
 Expected artifact: integrated Release Kotlin compile report only; do not publish APK
 Build variant: Release
 Validation scope: app-compile
@@ -14,4 +14,5 @@ Deliver APK: no
 Validation notes:
 - Build the immutable source SHA listed above.
 - Run :dm-app:compileReleaseKotlin only as the lightweight source check.
+- The previous compile exposed one extra closing brace in HabitNotebookScreen.kt; that brace has been removed.
 - Do not assemble APK or start emulator in this pass.
