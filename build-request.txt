@@ -1,17 +1,23 @@
 # DreamMemory immutable source validation request
-Request: Lightweight integrated Release Kotlin compile after Life acceptance fixes
+Request: Run Release Life navigation, launcher WebView and Room lifecycle acceptance on fixed emulator
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: main
 Source SHA: e935a14e0178651c1dc6c04c1f13066c720be6ce
-Expected artifact: Integrated app compile report
-Build variant: Release
-Validation scope: app-compile
-Instrumentation class:
+Expected artifact: Release instrumentation reports and emulator diagnostics
+Build variant: Release instrumentation
+Validation scope: emulator
+Instrumentation class: com.dreammemory.app.FourDestinationNavigationValidationTest,com.dreammemory.app.validation.DreamMemoryAppSmokeTest,com.dreammemory.app.feature.life.LifeDataLifecycleValidationTest,com.dreammemory.app.feature.life.TimerLifecycleValidationTest,com.dreammemory.app.validation.DreamMemoryWebLifeSmokeTest
 JVM test classes:
 Run JVM tests: no
 Deliver APK: no
 
 Validation notes:
-- Verify the Release instrumentation testBuildType DSL setting configures successfully.
-- Verify the integrated Release Kotlin source still compiles.
-- No APK assembly, emulator or instrumentation execution in this lightweight pass.
+- Source SHA is immutable for this run; no source changes during validation.
+- Release instrumentation variant is explicitly enabled via testBuildType=release.
+- Verify actual MainActivity four-destination navigation and Life timeline/notebook-list rendering on the fixed API 35 Pixel 2 emulator.
+- Launch the real launcher DreamMemoryWebActivity and verify the Life FAB, three-item create menu and record editor.
+- Verify application Room integrity and persistence.
+- Verify Life record edit, notebook assignment/return, tags, shared attachment persistence, deletion and original-file retention across Room reopen.
+- Verify focus timer completion, persisted session history and focus statistics across Room reopen.
+- Capture instrumentation reports, emulator state and failure diagnostics.
+- This is targeted Life acceptance, not final module freeze or APK delivery.
