@@ -1,20 +1,19 @@
 # DreamMemory immutable source validation request
-Request: Build Life module release APK after visual consistency pass and compile validation
+Request: Run isolated Life validation app instrumentation on fixed Android emulator
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: main
-Source SHA: 33b736f43726101a60d793115fa53b3a4a804808
-Expected artifact: DreamMemory Release APK
-Build variant: Release
-Validation scope: apk
+Source SHA: 0bd0096d1ad7659b3ef64ebb20ed94d8571830ab
+Expected artifact: Life validation APK and emulator test evidence
+Build variant: Debug validation host
+Validation scope: life-app
 Instrumentation class:
 JVM test classes:
 Run JVM tests: no
-Deliver APK: yes
+Deliver APK: no
 
 Validation notes:
-- Source SHA is locked; do not modify the source repository during this build.
-- Latest integrated minified Release Kotlin compile succeeded for app source SHA b882ae588542286b7eaa8498dbad2a11c38ebc85 (Builder run 51303324117).
-- The source changes after that compile are documentation-only; this APK build compiles/packages the final documented HEAD.
-- Exclude UI/instrumentation tests from this packaging pass; execute them separately only if needed.
-- Life timer visual styling and theme-driven timer skin are included.
-- No emulator/device acceptance is claimed by APK assembly.
+- Source SHA is immutable for this run; no source changes during validation.
+- Compile the isolated Life validation host and its Android instrumentation tests.
+- Run connectedDebugAndroidTest on the workflow's fixed API 35 Pixel 2 emulator.
+- Capture test reports and emulator diagnostics.
+- This run validates the isolated Life host and its current instrumentation suite, not the complete production app shell.
