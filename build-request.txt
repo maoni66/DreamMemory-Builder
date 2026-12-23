@@ -1,19 +1,17 @@
-# DreamMemory immutable source build request
-Request: Build arm64-v8a Release APK for real-device delivery; no emulator or instrumentation
+# DreamMemory immutable source validation request
+Request: Lightweight integrated Release Kotlin compile for Life corrections
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: main
-Source SHA: 37ef4f224e10fbe899a6d246297107e632ba70ba
-Expected artifact: signed arm64-v8a Release APK
+Source SHA: d4a20caa9931f4545543ad15b6336479ce988af9
+Expected artifact: compile report only
 Build variant: Release
-Validation scope: apk
+Validation scope: app-compile
 Instrumentation class:
 JVM test classes:
 Run JVM tests: no
-Deliver APK: yes
+Deliver APK: no
 
 Validation notes:
-- Do not run or start any emulator, device farm, AndroidTest, or instrumentation task.
-- Build only the pinned source SHA above.
-- Require the configured production Release keystore and verify the fixed certificate SHA-256.
-- Do not fall back to a Debug key or deliver an unsigned APK.
-- If production signing credentials or private release permissions are unavailable, fail explicitly and report the blocker.
+- No emulator, AndroidTest, instrumentation, or full APK packaging.
+- Compile the exact pinned source SHA.
+- Verify the modified DreamMemoryWebActivity Kotlin bridge compiles.
