@@ -1,8 +1,8 @@
 # DreamMemory immutable source validation request
-Request: Retry Release Life navigation, launcher WebView and Room lifecycle acceptance on fixed emulator
+Request: Retry Release Life navigation, launcher WebView and Room lifecycle acceptance with emulator-only Release signing
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: main
-Source SHA: e935a14e0178651c1dc6c04c1f13066c720be6ce
+Source SHA: e58dc3ed768eede9978bff3999f267a9498ff692
 Expected artifact: Release instrumentation reports and emulator diagnostics
 Build variant: Release instrumentation
 Validation scope: emulator
@@ -14,8 +14,8 @@ Deliver APK: no
 Validation notes:
 - Source SHA is immutable for this run; no source changes during validation.
 - Release instrumentation variant is explicitly enabled via testBuildType=release.
-- AGP 9.2.1 has no standalone installRelease task; the workflow installs the x86_64 Release APK directly.
-- Release APKs are intentionally unsigned until private publish. The emulator step temporarily signs a copy with the local debug key, installs/tests it, then restores the original unsigned APK before downstream packaging.
+- Emulator scope builds Release with -Pdm.emulatorSigning=true so Gradle itself signs the target APK using the local debug signing config; the same property is passed to connectedReleaseAndroidTest.
+- Normal apk delivery scope does not set the property and continues to produce the unsigned Release APK for production-key signing in the private publish job.
 - Verify actual MainActivity four-destination navigation and Life timeline/notebook-list rendering on the fixed API 35 Pixel 2 emulator.
 - Launch the real launcher DreamMemoryWebActivity and verify the Life FAB, three-item create menu and record editor.
 - Verify application Room integrity and persistence.
