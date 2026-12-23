@@ -1,8 +1,8 @@
 # DreamMemory immutable source validation request
-Request: Compile Life visual consistency pass for integrated Release Kotlin
+Request: Recheck Life timer visual pass after missing import fix
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: main
-Source SHA: 6ab183a8e09b123bbf5d9a1009350786a83b24a5
+Source SHA: b882ae588542286b7eaa8498dbad2a11c38ebc85
 Expected artifact: integrated Release Kotlin compile report only; do not publish APK
 Build variant: Release
 Validation scope: app-compile
@@ -15,4 +15,5 @@ Validation notes:
 - Run :dm-app:compileReleaseKotlin only against the immutable SHA above.
 - Life timer screen now uses the shared DreamMemory theme background, selected-mode chips, journal-like rounded paper surfaces, compact saved configuration tiles, clearer primary/secondary actions and a grouped focus summary.
 - Timer skin artwork now takes accent colors from the active DreamMemory theme preset rather than fixed colors.
+- Added the missing androidx.compose.foundation.layout.width import used by the compact configuration tile.
 - No Room schema, timer state or repository behavior changed.
