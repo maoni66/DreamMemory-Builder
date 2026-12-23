@@ -856,6 +856,36 @@ jobs:
             snapshot_emulator
             exit 1
           }
+
+          # Release artifacts are intentionally unsigned until the private publish
+          # job applies the production key. For emulator acceptance only, sign a
+          # temporary copy with the local debug key so Android can install it.
+          # Keep the original unsigned bytes and restore them on every exit path.
+          unsigned_apk_backup="$RUNNER_TEMP/dm-release-unsigned.apk"
+          cp "$target_apk" "$unsigned_apk_backup"
+          restore_unsigned_apk() {
+            if [[ -f "$unsigned_apk_backup" && -f "$target_apk" ]]; then
+              cp "$unsigned_apk_backup" "$target_apk"
+              echo "Restored the original unsigned Release APK for downstream packaging."
+            fi
+          }
+          trap restore_unsigned_apk EXIT
+
+          debug_keystore="$HOME/.android/debug.keystore"
+          mkdir -p "$(dirname "$debug_keystore")"
+          if [[ ! -s "$debug_keystore" ]]; then
+            keytool -genkeypair -keystore "$debug_keystore" -storepass android -keypass android \
+              -alias androiddebugkey -dname "CN=Android Debug,O=Android,C=US" \
+              -keyalg RSA -keysize 2048 -validity 10000
+          fi
+          apksigner_bin="$(find "$ANDROID_HOME/build-tools" -type f -name apksigner -print | sort -V | tail -n 1)"
+          test -x "$apksigner_bin" || { echo "apksigner was not found in Android build-tools."; exit 1; }
+          signed_test_apk="$RUNNER_TEMP/dm-release-debug-signed.apk"
+          "$apksigner_bin" sign --ks "$debug_keystore" --ks-pass pass:android --key-pass pass:android \
+            --ks-key-alias androiddebugkey --out "$signed_test_apk" "$target_apk"
+          "$apksigner_bin" verify "$signed_test_apk"
+          cp "$signed_test_apk" "$target_apk"
+
           timeout --signal=TERM --kill-after=10s 90s adb install -r "$target_apk"
           adb shell pm path com.dreammemory.app
           aapt_bin="$(find "$ANDROID_HOME/build-tools" -type f -name aapt -print -quit)"
