@@ -2,7 +2,7 @@
 Request: Run isolated Life validation app instrumentation on fixed Android emulator
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: main
-Source SHA: 0bd0096d1ad7659b3ef64ebb20ed94d8571830ab
+Source SHA: 4528f6fda1fcdc7635282820adcadfc3d1dee65e
 Expected artifact: Life validation APK and emulator test evidence
 Build variant: Debug validation host
 Validation scope: life-app
@@ -13,6 +13,7 @@ Deliver APK: no
 
 Validation notes:
 - Source SHA is immutable for this run; no source changes during validation.
+- Fixes the validation Gradle source-staging receiver scope and updates Life attachment tests to preserve original app-private files on record deletion/removal.
 - Compile the isolated Life validation host and its Android instrumentation tests.
 - Run connectedDebugAndroidTest on the workflow's fixed API 35 Pixel 2 emulator.
 - Capture test reports and emulator diagnostics.
