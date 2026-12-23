@@ -1,20 +1,21 @@
 # DreamMemory immutable source validation request
-Request: Run isolated Life validation app instrumentation on fixed Android emulator
+Request: Run targeted production app Life acceptance on fixed Android emulator
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: main
-Source SHA: 4528f6fda1fcdc7635282820adcadfc3d1dee65e
-Expected artifact: Life validation APK and emulator test evidence
-Build variant: Debug validation host
-Validation scope: life-app
-Instrumentation class:
+Source SHA: 4a35ac5d51ab2468ed7b9104d9934ce769f34376
+Expected artifact: Production app instrumentation reports and emulator diagnostics
+Build variant: Release instrumentation
+Validation scope: emulator
+Instrumentation class: com.dreammemory.app.FourDestinationNavigationValidationTest,com.dreammemory.app.validation.DreamMemoryAppSmokeTest,com.dreammemory.app.feature.life.LifeDataLifecycleValidationTest,com.dreammemory.app.feature.life.TimerLifecycleValidationTest
 JVM test classes:
 Run JVM tests: no
 Deliver APK: no
 
 Validation notes:
 - Source SHA is immutable for this run; no source changes during validation.
-- Fixes the validation Gradle source-staging receiver scope and updates Life attachment tests to preserve original app-private files on record deletion/removal.
-- Compile the isolated Life validation host and its Android instrumentation tests.
-- Run connectedDebugAndroidTest on the workflow's fixed API 35 Pixel 2 emulator.
-- Capture test reports and emulator diagnostics.
-- This run validates the isolated Life host and its current instrumentation suite, not the complete production app shell.
+- Run actual MainActivity four-destination navigation and Life timeline/notebook-list rendering on the fixed API 35 Pixel 2 emulator.
+- Verify the running app Room database integrity and persistence.
+- Verify Life record edit, notebook assignment/return, tags, shared attachment persistence, deletion and original-file retention across Room reopen.
+- Verify focus timer completion, persisted session history and focus statistics across Room reopen.
+- Capture instrumentation reports, emulator state and failure diagnostics.
+- This is targeted Life acceptance, not final module freeze or APK delivery.
