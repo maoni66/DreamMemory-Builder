@@ -1,20 +1,19 @@
-# DreamMemory immutable source validation request
-Request: Validate Kotlin 2.4.20 toolchain compatibility and Life runtime VerifyError fix
+# DreamMemory immutable source build request
+Request: Build arm64-v8a Release APK for real-device delivery; no emulator or instrumentation
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: main
 Source SHA: bad400d9d5bf30ee6a5bf88087482e71f45ff166
-Expected artifact: compile reports and targeted Life emulator instrumentation
-Build variant: Release instrumentation
-Validation scope: emulator
-Instrumentation class: com.dreammemory.app.FourDestinationNavigationValidationTest,com.dreammemory.app.validation.DreamMemoryAppSmokeTest,com.dreammemory.app.feature.life.LifeDataLifecycleValidationTest,com.dreammemory.app.feature.life.TimerLifecycleValidationTest,com.dreammemory.app.validation.DreamMemoryWebLifeSmokeTest
+Expected artifact: signed arm64-v8a Release APK
+Build variant: Release
+Validation scope: apk
+Instrumentation class:
 JVM test classes:
 Run JVM tests: no
-Deliver APK: no
+Deliver APK: yes
 
 Validation notes:
-- Kotlin and Compose compiler Gradle plugin upgraded together from 2.2.10 to 2.4.20.
-- This is a toolchain alignment fix: Kotlin 2.2.10 officially supports AGP only through 8.10.0, while Kotlin 2.4.20 supports AGP through 9.3.1 and Gradle through 9.7.0; project uses AGP 9.2.1 and Gradle 9.4.1.
-- Release test variant uses -Pdm.emulatorSigning=true for emulator install only.
-- Run Release compile and focused instrumentation to verify NotebookDetailScreen no longer throws ART VerifyError.
-- Do not deliver APK in this validation run.
-- If all instrumentation passes, update acceptance docs and request final Release APK delivery using same source SHA.
+- Do not run or start any emulator, device farm, AndroidTest, or instrumentation task.
+- Build only the pinned source SHA above.
+- Require the configured production Release keystore and verify the fixed certificate SHA-256.
+- Do not fall back to a Debug key or deliver an unsigned APK.
+- If production signing credentials or private release permissions are unavailable, fail explicitly and report the blocker.
