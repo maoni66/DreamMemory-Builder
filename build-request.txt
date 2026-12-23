@@ -1,8 +1,8 @@
 # DreamMemory immutable source validation request
-Request: Lightweight integrated Release Kotlin compile after Life tool UX corrections
+Request: Lightweight integrated Release Kotlin compile after Life recipe and FileProvider fixes
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: main
-Source SHA: 9ddac24717dcfa0728ca68a5f745bfa70e678ed5
+Source SHA: 2ecab02794be506bb1413f2d3435ff869b9a9ed7
 Expected artifact: compile report only
 Build variant: Release
 Validation scope: app-compile
@@ -14,5 +14,5 @@ Deliver APK: no
 Validation notes:
 - No emulator, AndroidTest, instrumentation, or full APK packaging.
 - Compile the exact pinned source SHA.
-- Verify DreamMemoryWebActivity Kotlin recipe snapshot newline change and integrated Release Kotlin sources.
-- This does not validate WebView JavaScript runtime, Room UI flows, image loading, or APK usability.
+- Includes recipe bridge line-break handling and FileProvider WebView request allow-list.
+- Does not validate HTML JavaScript runtime, Room UI operations, image display on-device, or APK usability.
