@@ -1,8 +1,8 @@
 # DreamMemory immutable source validation request
-Request: Lightweight integrated Release Kotlin compile for Life corrections
+Request: Lightweight Release Kotlin compile for Life Compose fixes
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: main
-Source SHA: d4a20caa9931f4545543ad15b6336479ce988af9
+Source SHA: fcd9959719c5ff3519e89abc5fc3c008c18ae585
 Expected artifact: compile report only
 Build variant: Release
 Validation scope: app-compile
@@ -14,4 +14,4 @@ Deliver APK: no
 Validation notes:
 - No emulator, AndroidTest, instrumentation, or full APK packaging.
 - Compile the exact pinned source SHA.
-- Verify the modified DreamMemoryWebActivity Kotlin bridge compiles.
+- Include LifeScreen and LifeHomeScreen Compose changes, plus Android Bridge updates.
