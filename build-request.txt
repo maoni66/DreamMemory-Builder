@@ -1,9 +1,9 @@
 # DreamMemory immutable source validation request
-Request: Retry Release Life navigation, launcher WebView and Room lifecycle acceptance with emulator-only Release signing
+Request: Validate Kotlin 2.4.20 toolchain compatibility and Life runtime VerifyError fix
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: main
-Source SHA: e58dc3ed768eede9978bff3999f267a9498ff692
-Expected artifact: Release instrumentation reports and emulator diagnostics
+Source SHA: bad400d9d5bf30ee6a5bf88087482e71f45ff166
+Expected artifact: compile reports and targeted Life emulator instrumentation
 Build variant: Release instrumentation
 Validation scope: emulator
 Instrumentation class: com.dreammemory.app.FourDestinationNavigationValidationTest,com.dreammemory.app.validation.DreamMemoryAppSmokeTest,com.dreammemory.app.feature.life.LifeDataLifecycleValidationTest,com.dreammemory.app.feature.life.TimerLifecycleValidationTest,com.dreammemory.app.validation.DreamMemoryWebLifeSmokeTest
@@ -12,14 +12,9 @@ Run JVM tests: no
 Deliver APK: no
 
 Validation notes:
-- Source SHA is immutable for this run; no source changes during validation.
-- Release instrumentation variant is explicitly enabled via testBuildType=release.
-- Emulator scope builds Release with -Pdm.emulatorSigning=true so Gradle itself signs the target APK using the local debug signing config; the same property is passed to connectedReleaseAndroidTest.
-- Normal apk delivery scope does not set the property and continues to produce the unsigned Release APK for production-key signing in the private publish job.
-- Verify actual MainActivity four-destination navigation and Life timeline/notebook-list rendering on the fixed API 35 Pixel 2 emulator.
-- Launch the real launcher DreamMemoryWebActivity and verify the Life FAB, three-item create menu and record editor.
-- Verify application Room integrity and persistence.
-- Verify Life record edit, notebook assignment/return, tags, shared attachment persistence, deletion and original-file retention across Room reopen.
-- Verify focus timer completion, persisted session history and focus statistics across Room reopen.
-- Capture instrumentation reports, emulator state and failure diagnostics.
-- This is targeted Life acceptance, not final module freeze or APK delivery.
+- Kotlin and Compose compiler Gradle plugin upgraded together from 2.2.10 to 2.4.20.
+- This is a toolchain alignment fix: Kotlin 2.2.10 officially supports AGP only through 8.10.0, while Kotlin 2.4.20 supports AGP through 9.3.1 and Gradle through 9.7.0; project uses AGP 9.2.1 and Gradle 9.4.1.
+- Release test variant uses -Pdm.emulatorSigning=true for emulator install only.
+- Run Release compile and focused instrumentation to verify NotebookDetailScreen no longer throws ART VerifyError.
+- Do not deliver APK in this validation run.
+- If all instrumentation passes, update acceptance docs and request final Release APK delivery using same source SHA.
