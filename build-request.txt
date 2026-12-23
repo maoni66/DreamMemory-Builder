@@ -1,8 +1,8 @@
 # DreamMemory immutable source validation request
-Request: Lightweight Release Kotlin compile for global Room startup readiness fix
+Request: Lightweight Kotlin compile for global Room initialization and truthful health diagnostics
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: main
-Source SHA: daad59c6944cb13f76427604929eb5894f75b3c0
+Source SHA: a4b10de2c873d1a7e745710d7224d1b13af23583
 Expected artifact: compile report only
 Build variant: Release
 Validation scope: app-compile
@@ -18,6 +18,7 @@ Validation notes:
 - Prevents a failed Life timeline query from returning an empty snapshot that clears existing UI state.
 - Strict original-image verifier added: retries original URLs, checks MIME/magic bytes/decoder/on-disk output, writes urls/failures/mapping/report; failed originals are never counted as downloads.
 - Opens Room writableDatabase and runs migrations before constructing any native repositories.
+- Logs failures while constructing inbox, notebook, conversation and media repositories instead of silently converting them to null.
 - Removes the previous late background open that occurred after repositories and WebView had already been initialized.
 - system.ping now reports actual Room open status and the concrete failure message instead of always claiming storage=room.
 - This is a startup/health correction; it does not itself prove real device create/read/restart behavior.
