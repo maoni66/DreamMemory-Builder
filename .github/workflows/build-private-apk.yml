@@ -547,11 +547,11 @@ jobs:
           set -euo pipefail
           task_list="$RUNNER_TEMP/dm-release-gradle-tasks.txt"
           gradle :dm-app:tasks --all --no-configuration-cache --console=plain > "$task_list"
-          for required_task in assembleReleaseAndroidTest installRelease connectedReleaseAndroidTest; do
+          for required_task in assembleReleaseAndroidTest connectedReleaseAndroidTest; do
             if ! grep -Eq "^[[:space:]]*${required_task}([[:space:]]|$)" "$task_list"; then
               echo "Required Release validation task is missing: :dm-app:${required_task}"
               echo "Available related tasks:"
-              grep -E 'Release(AndroidTest)?|connected.*AndroidTest|installRelease' "$task_list" || true
+              grep -E 'Release(AndroidTest)?|connected.*AndroidTest|uninstallRelease' "$task_list" || true
               exit 1
             fi
           done
@@ -846,11 +846,10 @@ jobs:
           }
           wait_for_android_system_ready || { status=$?; snapshot_emulator; exit "$status"; }
 
-          # Initialize the target app's credential-protected data directory before
-          # instrumentation setup touches files/databases through ApplicationProvider.
-          timeout --signal=TERM --kill-after=20s 5m gradle :dm-app:installRelease --stacktrace --console=plain
-          # Install the exact APK explicitly as a guard against Gradle's install task
-          # reporting success without the target package being present on this AVD.
+          # Install the exact Release APK directly. AGP 9.2.1 exposes uninstallRelease
+          # and connectedReleaseAndroidTest, but no standalone installRelease task.
+          # Launching the installed package below initializes its credential-protected
+          # data directory before instrumentation touches Room through ApplicationProvider.
           target_apk="$(find dm-app/build/outputs/apk/release -maxdepth 1 -type f -name '*x86_64*.apk' -print -quit)"
           test -n "$target_apk" && test -s "$target_apk" || {
             echo "Release APK missing before emulator launch."
