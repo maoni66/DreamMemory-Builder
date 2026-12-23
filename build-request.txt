@@ -1,8 +1,8 @@
 # DreamMemory immutable source validation request
-Request: Integrated Release Kotlin compile after fixing two existing Life/WebActivity compile blockers
+Request: Compile Life visual consistency pass for integrated Release Kotlin
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: main
-Source SHA: 29308ed9133d2649b8c454e664fc97dabe39a49c
+Source SHA: 6ab183a8e09b123bbf5d9a1009350786a83b24a5
 Expected artifact: integrated Release Kotlin compile report only; do not publish APK
 Build variant: Release
 Validation scope: app-compile
@@ -12,8 +12,7 @@ Run JVM tests: no
 Deliver APK: no
 
 Validation notes:
-- Build the immutable source SHA listed above.
-- Run :dm-app:compileReleaseKotlin only.
-- Fixed an extra closing brace in HabitNotebookScreen.kt.
-- Merged duplicate companion objects in DreamMemoryWebActivity.kt so APP_ASSET_HOST and APP_ASSET_BASE resolve.
-- Do not assemble APK or start emulator in this pass.
+- Run :dm-app:compileReleaseKotlin only against the immutable SHA above.
+- Life timer screen now uses the shared DreamMemory theme background, selected-mode chips, journal-like rounded paper surfaces, compact saved configuration tiles, clearer primary/secondary actions and a grouped focus summary.
+- Timer skin artwork now takes accent colors from the active DreamMemory theme preset rather than fixed colors.
+- No Room schema, timer state or repository behavior changed.
