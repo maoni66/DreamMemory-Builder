@@ -1,8 +1,8 @@
 # DreamMemory immutable source validation request
-Request: Re-run integrated Release Kotlin compile after Life habit screen syntax fix
+Request: Integrated Release Kotlin compile after fixing two existing Life/WebActivity compile blockers
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: main
-Source SHA: 9569cf732ad8dc3a7759dcbe2e895704f6dba74d
+Source SHA: 29308ed9133d2649b8c454e664fc97dabe39a49c
 Expected artifact: integrated Release Kotlin compile report only; do not publish APK
 Build variant: Release
 Validation scope: app-compile
@@ -13,6 +13,7 @@ Deliver APK: no
 
 Validation notes:
 - Build the immutable source SHA listed above.
-- Run :dm-app:compileReleaseKotlin only as the lightweight source check.
-- The previous compile exposed one extra closing brace in HabitNotebookScreen.kt; that brace has been removed.
+- Run :dm-app:compileReleaseKotlin only.
+- Fixed an extra closing brace in HabitNotebookScreen.kt.
+- Merged duplicate companion objects in DreamMemoryWebActivity.kt so APP_ASSET_HOST and APP_ASSET_BASE resolve.
 - Do not assemble APK or start emulator in this pass.
