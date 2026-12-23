@@ -1,8 +1,8 @@
 # DreamMemory immutable source validation request
-Request: Compile integrated Release Kotlin sources after Life habit backup integration
+Request: Integrated Release Kotlin compile after Life native focus timer bridge
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: main
-Source SHA: 7b95ba74a2980458b351d06a8b55b76d02fe99b5
+Source SHA: 6688251281620d521cfd4ce6af00e98abe0ed652
 Expected artifact: integrated Release Kotlin compile report only; do not publish APK
 Build variant: Release
 Validation scope: app-compile
@@ -12,6 +12,6 @@ Run JVM tests: no
 Deliver APK: no
 
 Validation notes:
-- Build the immutable main source SHA listed above.
-- Run :dm-app:compileReleaseKotlin only.
-- Do not run JVM/UI/instrumentation tests, assemble APK, or start emulator in this pass.
+- Build the immutable source SHA listed above.
+- Run :dm-app:compileReleaseKotlin only as the lightweight source check.
+- Do not assemble APK or start emulator in this pass.
