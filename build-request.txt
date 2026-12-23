@@ -2,7 +2,7 @@
 Request: Build arm64-v8a Release APK for real-device delivery; no emulator or instrumentation
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: main
-Source SHA: bad400d9d5bf30ee6a5bf88087482e71f45ff166
+Source SHA: 37ef4f224e10fbe899a6d246297107e632ba70ba
 Expected artifact: signed arm64-v8a Release APK
 Build variant: Release
 Validation scope: apk
