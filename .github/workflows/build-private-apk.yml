@@ -425,7 +425,12 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          gradle :dm-app:assembleRelease --no-configuration-cache --stacktrace --console=plain
+          if [[ "${{ steps.request.outputs.validation_scope }}" == "app" || "${{ steps.request.outputs.validation_scope }}" == "emulator" || "${{ steps.request.outputs.validation_scope }}" == "full" ]] && [[ "${{ steps.request.outputs.deliver_apk }}" != "yes" ]]; then
+            echo "Building a debug-signed Release variant for emulator validation only."
+            gradle :dm-app:assembleRelease -Pdm.emulatorSigning=true --no-configuration-cache --stacktrace --console=plain
+          else
+            gradle :dm-app:assembleRelease --no-configuration-cache --stacktrace --console=plain
+          fi
           arm64_apk="$(find dm-app/build/outputs/apk/release -maxdepth 1 -type f -name '*arm64-v8a*.apk' -print -quit)"
           test -s "$arm64_apk" || { echo "Release arm64 APK missing"; exit 1; }
           echo "Release APK ready for isolated production-key signing:"
@@ -857,35 +862,6 @@ jobs:
             exit 1
           }
 
-          # Release artifacts are intentionally unsigned until the private publish
-          # job applies the production key. For emulator acceptance only, sign a
-          # temporary copy with the local debug key so Android can install it.
-          # Keep the original unsigned bytes and restore them on every exit path.
-          unsigned_apk_backup="$RUNNER_TEMP/dm-release-unsigned.apk"
-          cp "$target_apk" "$unsigned_apk_backup"
-          restore_unsigned_apk() {
-            if [[ -f "$unsigned_apk_backup" && -f "$target_apk" ]]; then
-              cp "$unsigned_apk_backup" "$target_apk"
-              echo "Restored the original unsigned Release APK for downstream packaging."
-            fi
-          }
-          trap restore_unsigned_apk EXIT
-
-          debug_keystore="$HOME/.android/debug.keystore"
-          mkdir -p "$(dirname "$debug_keystore")"
-          if [[ ! -s "$debug_keystore" ]]; then
-            keytool -genkeypair -keystore "$debug_keystore" -storepass android -keypass android \
-              -alias androiddebugkey -dname "CN=Android Debug,O=Android,C=US" \
-              -keyalg RSA -keysize 2048 -validity 10000
-          fi
-          apksigner_bin="$(find "$ANDROID_HOME/build-tools" -type f -name apksigner -print | sort -V | tail -n 1)"
-          test -x "$apksigner_bin" || { echo "apksigner was not found in Android build-tools."; exit 1; }
-          signed_test_apk="$RUNNER_TEMP/dm-release-debug-signed.apk"
-          "$apksigner_bin" sign --ks "$debug_keystore" --ks-pass pass:android --key-pass pass:android \
-            --ks-key-alias androiddebugkey --out "$signed_test_apk" "$target_apk"
-          "$apksigner_bin" verify "$signed_test_apk"
-          cp "$signed_test_apk" "$target_apk"
-
           timeout --signal=TERM --kill-after=10s 90s adb install -r "$target_apk"
           adb shell pm path com.dreammemory.app
           aapt_bin="$(find "$ANDROID_HOME/build-tools" -type f -name aapt -print -quit)"
@@ -923,7 +899,11 @@ jobs:
           else
             echo "Running the complete instrumentation suite."
           fi
-          if timeout --signal=TERM --kill-after=30s 12m gradle :dm-app:connectedReleaseAndroidTest "${test_args[@]}" --rerun-tasks --no-configuration-cache --stacktrace --console=plain; then
+          test_gradle_args=()
+          if [[ "${VALIDATION_SCOPE:-app}" == "app" || "${VALIDATION_SCOPE:-app}" == "emulator" || "${VALIDATION_SCOPE:-app}" == "full" ]] && [[ "${DELIVER_APK:-no}" != "yes" ]]; then
+            test_gradle_args+=("-Pdm.emulatorSigning=true")
+          fi
+          if timeout --signal=TERM --kill-after=30s 12m gradle :dm-app:connectedReleaseAndroidTest "${test_args[@]}" "${test_gradle_args[@]}" --rerun-tasks --no-configuration-cache --stacktrace --console=plain; then
             mkdir -p dm-app/build/diagnostics
             adb pull /sdcard/dm-media-library-mainactivity.png dm-app/build/diagnostics/media-library-mainactivity.png || true
             adb pull /sdcard/dm-media-library-detail.png dm-app/build/diagnostics/media-library-detail.png || true
@@ -993,6 +973,7 @@ jobs:
         uses: reactivecircus/android-emulator-runner@v2
         env:
           VALIDATION_SCOPE: ${{ steps.request.outputs.validation_scope }}
+          DELIVER_APK: ${{ steps.request.outputs.deliver_apk }}
           INSTRUMENTATION_CLASS: ${{ steps.request.outputs.instrumentation_class }}
         with:
           api-level: 35
