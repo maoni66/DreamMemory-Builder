@@ -1,8 +1,8 @@
 # DreamMemory immutable source validation request
-Request: Validate integrated Release HTML assets for separated Life editors and nested navigation
+Request: Validate integrated Release HTML assets for Life create and record edit save/navigation flows
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: main
-Source SHA: 76d5384d7da47037bc7b34fa28e2075f0597694c
+Source SHA: 9d5823b193f790f36236771482a9ad8e061b5318
 Expected artifact: integrated Release HTML/static asset validation report
 Build variant: Release
 Validation scope: html-assets
@@ -13,6 +13,6 @@ Deliver APK: no
 
 Validation notes:
 - Run only incremental integrated Release HTML and static asset merge.
-- Includes Life todo, schedule, anniversary, inventory and recipe editor layer/navigation changes.
+- Includes nested Life tool editors, Life create editor success/failure handling, and Life record edit save handling.
 - No emulator, instrumentation tests, or delivery APK in this lightweight pass.
 - Exact immutable source SHA required; do not build moving main.
