@@ -1,19 +1,16 @@
 # DreamMemory immutable source validation request
-Request: Lightweight HTML asset merge after media personal responses and course baseline correction
+Request: Lightweight Kotlin/KSP compile for Room schema 84 legacy upgrade repair
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: main
-Source SHA: dcca3010b59fddad9998655ae96882cc9656ee8f
-Expected artifact: HTML asset merge report only
+Source SHA: 566992b96cb4c4fe42ec28858a14be0ff8921946
+Expected artifact: compile report only
 Build variant: Release
-Validation scope: html-assets
+Validation scope: app-compile
 Instrumentation class:
 JVM test classes:
 Run JVM tests: no
 Deliver APK: no
 
 Validation notes:
-- Exact immutable source SHA required; no source edits during build.
-- Release HTML and static assets merge only; no APK assembly.
-- HTML inline JavaScript syntax passed on this exact SHA.
-- Kotlin app-compile for the same SHA passed in Builder run 51569824371.
-- This run checks asset packaging, not WebView runtime or device UI behavior.
+- Compile the exact immutable Source SHA after restoring Room upgrade paths 81->82->83->84 and 1->2->84.
+- This is a lightweight integrated Release Kotlin compile only; no APK, emulator, instrumentation, or runtime migration claim.
