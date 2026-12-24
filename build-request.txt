@@ -1,18 +1,18 @@
 # DreamMemory immutable source validation request
-Request: Validate integrated Release HTML assets after separating Life inventory editing from the list
+Request: Incrementally compile integrated minified Release app for current Life editor refinements
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: main
-Source SHA: fff7394e2998d7e009da1a52fd165a8b9e176eee
-Expected artifact: integrated Release HTML/static asset validation report
+Source SHA: 387611add12a5a3c5102998015065797f81c0724
+Expected artifact: integrated Release Kotlin compile report
 Build variant: Release
-Validation scope: html-assets
+Validation scope: app-compile
 Instrumentation class:
 JVM test classes:
 Run JVM tests: no
 Deliver APK: no
 
 Validation notes:
-- Run only the incremental integrated Release HTML and static asset merge.
-- Validate the Life inventory editor/list separation and prior Life/recipe editor changes at this immutable source SHA.
-- No emulator, instrumentation tests, or delivery APK in this lightweight pass.
-- Exact immutable source SHA required; do not build moving main.
+- Run only integrated incremental minified Release Kotlin compilation.
+- HTML/static resource merge was separately successful for preceding HTML-only source SHA fff7394e2998d7e009da1a52fd165a8b9e176eee.
+- Do not build a delivery APK or run emulator/instrumentation tests in this lightweight pass.
+- Pin and report the exact immutable source SHA; do not build moving main.
