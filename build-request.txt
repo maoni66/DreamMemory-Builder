@@ -1,20 +1,17 @@
 # DreamMemory immutable source validation request
-Request: Fresh Room database first-open, reopen, backup-restore and app cold-launch validation
+Request: Validate integrated DreamMemory HTML and static assets
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: main
 Source SHA: 63f85ed8b6abda000406dd45613bb554e6358222
-Expected artifact: instrumentation compile and runtime report only
+Expected artifact: incremental HTML asset validation report
 Build variant: Release
-Validation scope: app
-Instrumentation class: com.dreammemory.app.DatabaseReopenTest,com.dreammemory.app.data.backup.BackupRestoreCrashRecoveryTest
+Validation scope: html-assets
+Instrumentation class:
 JVM test classes:
 Run JVM tests: no
 Deliver APK: no
 
 Validation notes:
-- Emulator instrumentation uses a debug-signed copy of the Release variant; the unsigned production-delivery APK is restored after tests.
+- Validate HTML syntax and integrated static asset merge only; do not launch an emulator or run UI/instrumentation tests.
 - Exact immutable source SHA required; do not build moving main.
-- Database baseline is schema version 1 in dreammemory_v1.db; legacy dreammemory.db is not opened by Room.
-- Backup archive and restore targets use dreammemory_v1.db; media-download cache/index files are intentionally outside this personal-data restore scope.
-- Run targeted database reopen and app-owned database/assets restore crash-recovery instrumentation, then cold-launch the installed Release app and verify Room opens and the four-tab WebView shell initializes.
-- This run is intended to validate actual Android runtime and APK packaging; it does not by itself prove a manually entered Life record survives a separate user-driven process kill unless the instrumentation covers that flow.
+- HTML contains the dedicated Life recipe editor interaction update; verify its integrated asset packaging.
