@@ -1,17 +1,18 @@
 # DreamMemory immutable source validation request
-Request: Validate integrated DreamMemory HTML and static assets
+Request: Compile Room startup diagnostic marker for emulator cold-start verification
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: main
-Source SHA: 63f85ed8b6abda000406dd45613bb554e6358222
-Expected artifact: incremental HTML asset validation report
+Source SHA: 0770b175845cda986568c80799669ba72af42e6f
+Expected artifact: integrated minified Release Kotlin compile report
 Build variant: Release
-Validation scope: html-assets
+Validation scope: app-compile
 Instrumentation class:
 JVM test classes:
 Run JVM tests: no
 Deliver APK: no
 
 Validation notes:
-- Validate HTML syntax and integrated static asset merge only; do not launch an emulator or run UI/instrumentation tests.
+- Run the lightweight integrated minified Release Kotlin compile only.
+- Verify the Room-open success diagnostic added after the real SQLite handle is opened.
 - Exact immutable source SHA required; do not build moving main.
-- HTML contains the dedicated Life recipe editor interaction update; verify its integrated asset packaging.
+- Do not launch an emulator or run UI/instrumentation tests in this lightweight pass.
