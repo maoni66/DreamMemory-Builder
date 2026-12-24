@@ -1,19 +1,18 @@
 # DreamMemory immutable source validation request
-Request: Lightweight HTML asset merge after media experience detail course exclusion
+Request: Fresh Room database filename and schema v1 baseline
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: main
-Source SHA: 507a2f87830f5479579a665875818a59b91589cd
-Expected artifact: HTML asset merge report only
+Source SHA: 57d42b89d58d0bcb454357014388356373b735e8
+Expected artifact: Kotlin compile report only
 Build variant: Release
-Validation scope: html-assets
+Validation scope: app-compile
 Instrumentation class:
 JVM test classes:
 Run JVM tests: no
 Deliver APK: no
 
 Validation notes:
-- Exact immutable source SHA required; no source edits during build.
-- HTML inline JavaScript syntax check passed on this exact SHA.
-- Experience log section is hidden for courses per product baseline; other media types retain optional dated logs.
-- Kotlin source is unchanged from SHA 59249ba0e94c47b698df4fd403da3d21b0f82158; its app-compile passed in Builder run 51572354355.
-- This run checks asset packaging only, not WebView runtime or device UI behavior.
+- Exact immutable source SHA required; do not build moving main.
+- Room now creates dreammemory_v1.db at schema version 1 with no legacy migration registrations.
+- Backup export/import uses the new database path; in-flight legacy restore transactions retain their old path.
+- This compile validates Kotlin/KSP compilation only; it does not prove first-launch database opening, backup restore runtime, APK installation, or process-restart persistence.
