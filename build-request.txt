@@ -1,8 +1,8 @@
 # DreamMemory immutable source validation request
-Request: Lightweight Kotlin compile after correcting Room failure status reporting
+Request: Lightweight Kotlin compile after concise UI copy cleanup
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: main
-Source SHA: 10a34f4822b20d7f3096992d52cb5821d79e5ac3
+Source SHA: eb1a555d02e83bf42d4d751383ac5a909983b7a5
 Expected artifact: compile report only
 Build variant: Release
 Validation scope: app-compile
@@ -12,6 +12,9 @@ Run JVM tests: no
 Deliver APK: no
 
 Validation notes:
+- Remove redundant explanatory copy from Life notebook empty states and Recipe page header.
+- Simplify Inbox capture and list headers; remove repeated subtitle/count and verbose empty-state guidance.
+- Preserve all navigation, Room repositories, data models, and user actions; presentation-only change.
 - No emulator, AndroidTest, instrumentation, or full APK packaging.
 - Compile the exact pinned source SHA.
 - Includes startup Room open/migration check with user-visible failure status and logging.
