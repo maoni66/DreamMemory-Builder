@@ -1,8 +1,8 @@
 # DreamMemory immutable source validation request
-Request: Lightweight Kotlin compile after media personal review Room bridge
+Request: Lightweight Kotlin compile after anime and course status refinement
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: main
-Source SHA: 2dad4609afbed8b15ccc1c3d5f01bf5a8558eb56
+Source SHA: 8cfcc9e0deb1bb1d5d63c38d40d601f76d58bac2
 Expected artifact: compile report only
 Build variant: Release
 Validation scope: app-compile
