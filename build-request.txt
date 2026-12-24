@@ -2,14 +2,14 @@
 Request: Fresh Room database first-open, reopen, backup-restore and app cold-launch validation
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: main
-Source SHA: 5a76b1f309eb3cf64de593bc6bee82ea4f070508
-Expected artifact: Signed Release APK (arm64-v8a) and instrumentation evidence
+Source SHA: da78dade7577041509fb2785e7a28d76aef2a0cd
+Expected artifact: instrumentation compile and runtime report only
 Build variant: Release
 Validation scope: app
 Instrumentation class: com.dreammemory.app.DatabaseReopenTest,com.dreammemory.app.data.backup.BackupRestoreCrashRecoveryTest
 JVM test classes:
 Run JVM tests: no
-Deliver APK: yes
+Deliver APK: no
 
 Validation notes:
 - Emulator instrumentation uses a debug-signed copy of the Release variant; the unsigned production-delivery APK is restored after tests.
