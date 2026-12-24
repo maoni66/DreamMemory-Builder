@@ -12,6 +12,7 @@ Run JVM tests: no
 Deliver APK: yes
 
 Validation notes:
+- Emulator instrumentation uses a debug-signed copy of the Release variant; the unsigned production-delivery APK is restored after tests.
 - Exact immutable source SHA required; do not build moving main.
 - Database baseline is schema version 1 in dreammemory_v1.db; legacy dreammemory.db is not opened by Room.
 - Backup archive and restore targets use dreammemory_v1.db; in-flight legacy restore transactions are routed to their old path.
