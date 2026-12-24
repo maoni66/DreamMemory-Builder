@@ -1,19 +1,18 @@
 # DreamMemory immutable source validation request
-Request: Incrementally compile Release Kotlin sources for Room-backed Life sticker studio
+Request: Validate integrated Release HTML assets for Room-backed Life sticker studio
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: main
 Source SHA: 990466a3c07fb3db1c65bc2b3ce2d00102f36932
-Expected artifact: integrated Release app Kotlin compile validation report
+Expected artifact: integrated Release HTML asset merge validation report
 Build variant: Release
-Validation scope: app-compile
+Validation scope: html-assets
 Instrumentation class:
 JVM test classes:
 Run JVM tests: no
 Deliver APK: no
 
 Validation notes:
-- Run only incremental integrated minified Release Kotlin compilation.
-- Exact immutable source SHA required; do not build moving main.
-- Includes StickerRepository SVG-to-PNG import, DreamMemoryWebActivity life.sticker.quickUse bridge, and native Room life entry + sticker attachment.
-- HTML JavaScript and resource merge will be checked separately at this same source SHA.
-- No emulator, instrumentation tests, or delivery APK in this lightweight pass.
+- Merge integrated Release HTML and static assets at the exact immutable source SHA.
+- Verify the updated quickLogTap SVG loading and life.sticker.quickUse bridge JavaScript parses as a bundled asset.
+- Kotlin Release compilation at this SHA passed Builder #1755.
+- No APK delivery or emulator tests in this pass.
