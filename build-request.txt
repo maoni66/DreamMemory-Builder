@@ -1,8 +1,8 @@
 # DreamMemory immutable source validation request
-Request: Lightweight Kotlin compile after anime and course status refinement
+Request: Lightweight Kotlin compile after media review bridge and course baseline correction
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: main
-Source SHA: 8cfcc9e0deb1bb1d5d63c38d40d601f76d58bac2
+Source SHA: dcca3010b59fddad9998655ae96882cc9656ee8f
 Expected artifact: compile report only
 Build variant: Release
 Validation scope: app-compile
@@ -13,9 +13,10 @@ Deliver APK: no
 
 Validation notes:
 - Exact immutable source SHA required; no source edits during build.
-- Added Room-backed personal media responses list/create/update/delete through WebView bridge.
-- Reused MediaWorkResponseEntity and existing MediaLibraryRepository methods; no Room schema changes.
-- Removed hardcoded sample review content from HTML and added a separate, optional personal-feelings section.
+- Media personal responses are persisted through existing Room entities/repository; create/read/update/delete bridge handlers added.
+- Course status controls removed per confirmed product baseline; course category mapping restored to "课程".
+- Anime paused label is "搁置"; short drama retains "弃追".
+- No Room schema changes.
 - HTML inline JavaScript syntax check passed on this exact SHA.
 - This Kotlin compile does not prove WebView runtime or real device persistence.
 - No APK assembly, instrumentation, emulator, install or kill/restart validation.
