@@ -2,7 +2,7 @@
 Request: Fresh Room database first-open, reopen, backup-restore and app cold-launch validation
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: main
-Source SHA: da78dade7577041509fb2785e7a28d76aef2a0cd
+Source SHA: 63f85ed8b6abda000406dd45613bb554e6358222
 Expected artifact: instrumentation compile and runtime report only
 Build variant: Release
 Validation scope: app
