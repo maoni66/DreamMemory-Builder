@@ -1,8 +1,8 @@
 # DreamMemory immutable source validation request
-Request: Lightweight Kotlin compile after active HTML UI cleanup and media filter fixes
+Request: Lightweight Kotlin compile after media course/short-drama status additions
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: main
-Source SHA: 3555930b1cccbc4229a7fbd8c667f0033c731841
+Source SHA: 71ebfd409bfb0a684bcae64839f0d29c1726d463
 Expected artifact: compile report only
 Build variant: Release
 Validation scope: app-compile
@@ -27,3 +27,7 @@ Validation notes:
 - Corrects the user-visible fallback message when the Room open/migration exception has no useful message.
 - This is a startup/health correction; it does not itself prove real device create/read/restart behavior.
 - Does not validate HTML JavaScript runtime, real device Room UI operations, kill/restart persistence, image display on-device, or APK usability.
+
+- Added native course progress statuses (planned/in progress/completed/paused/dropped) and short-drama type/status controls.
+- Added current WebView media category/create choices for courses and short dramas, including dropped-state labels.
+- Kotlin compile validates native source only; HTML runtime remains outside this compile scope.
