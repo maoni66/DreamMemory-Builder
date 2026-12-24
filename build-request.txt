@@ -1,18 +1,18 @@
 # DreamMemory immutable source validation request
-Request: Compile Room startup diagnostic marker for emulator cold-start verification
+Request: Validate integrated Release HTML and static asset merge after Life editor UX refinements
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: main
-Source SHA: 0770b175845cda986568c80799669ba72af42e6f
-Expected artifact: integrated minified Release Kotlin compile report
+Source SHA: a36b084ad228077656de63138a5087e4d991b991
+Expected artifact: integrated Release HTML/static asset validation report
 Build variant: Release
-Validation scope: app-compile
+Validation scope: html-assets
 Instrumentation class:
 JVM test classes:
 Run JVM tests: no
 Deliver APK: no
 
 Validation notes:
-- Run the lightweight integrated minified Release Kotlin compile only.
-- Verify the Room-open success diagnostic added after the real SQLite handle is opened.
+- Run only the incremental integrated Release HTML and static asset merge.
+- Validate the committed Life create-editor and recipe-editor HTML resources at this immutable source SHA.
+- Do not launch an emulator, run instrumentation tests, or build a delivery APK in this lightweight pass.
 - Exact immutable source SHA required; do not build moving main.
-- Do not launch an emulator or run UI/instrumentation tests in this lightweight pass.
