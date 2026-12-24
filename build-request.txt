@@ -1,8 +1,8 @@
 # DreamMemory immutable source validation request
-Request: Lightweight Kotlin compile after media course/short-drama status additions
+Request: Lightweight Kotlin compile after media status/rating Room bridge
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: main
-Source SHA: 71ebfd409bfb0a684bcae64839f0d29c1726d463
+Source SHA: ee1a57ed0d468eff51fff26ace690b15b0db79cb
 Expected artifact: compile report only
 Build variant: Release
 Validation scope: app-compile
@@ -12,22 +12,10 @@ Run JVM tests: no
 Deliver APK: no
 
 Validation notes:
-- Remove redundant explanatory copy from Life notebook empty states and Recipe page header.
-- Simplify Inbox capture and list headers; remove repeated subtitle/count and verbose empty-state guidance.
-- Preserve all navigation, Room repositories, data models, and user actions; presentation-only change.
-- No emulator, AndroidTest, instrumentation, or full APK packaging.
-- Compile the exact pinned source SHA.
-- Includes startup Room open/migration check with user-visible failure status and logging.
-- Prevents a failed Life timeline query from returning an empty snapshot that clears existing UI state.
-- Strict original-image verifier added: retries original URLs, checks MIME/magic bytes/decoder/on-disk output, writes urls/failures/mapping/report; failed originals are never counted as downloads.
-- Opens Room writableDatabase and runs migrations before constructing any native repositories.
-- Logs failures while constructing inbox, notebook, conversation and media repositories instead of silently converting them to null.
-- Removes the previous late background open that occurred after repositories and WebView had already been initialized.
-- system.ping now reports actual Room open status and the concrete failure message instead of always claiming storage=room.
-- Corrects the user-visible fallback message when the Room open/migration exception has no useful message.
-- This is a startup/health correction; it does not itself prove real device create/read/restart behavior.
-- Does not validate HTML JavaScript runtime, real device Room UI operations, kill/restart persistence, image display on-device, or APK usability.
-
-- Added native course progress statuses (planned/in progress/completed/paused/dropped) and short-drama type/status controls.
-- Added current WebView media category/create choices for courses and short dramas, including dropped-state labels.
-- Kotlin compile validates native source only; HTML runtime remains outside this compile scope.
+- Exact immutable source SHA required; no source edits during build.
+- Add WebView bridge handlers for media.status and media.rating, using existing MediaLibraryRepository Room update methods.
+- Media detail status labels are type-specific; short drama supports dropped, anime supports paused/dropped, and course has no study status per product baseline.
+- Media summary/creator information is displayed in a separate work-information section rather than mixed into the cover/status panel.
+- No Room schema changes.
+- This Kotlin compile does not validate JavaScript runtime or prove real device Room persistence.
+- No APK assembly, instrumentation, emulator, install, or kill/restart checks in this run.
