@@ -1,18 +1,19 @@
 # DreamMemory immutable source validation request
-Request: Validate integrated Release HTML assets for Room-backed Life sticker studio
+Request: Build and run integrated Release instrumentation tests for Life sticker studio persistence
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: main
 Source SHA: 990466a3c07fb3db1c65bc2b3ce2d00102f36932
-Expected artifact: integrated Release HTML asset merge validation report
+Expected artifact: Release APK plus Android instrumentation test reports
 Build variant: Release
-Validation scope: html-assets
+Validation scope: app
 Instrumentation class:
 JVM test classes:
 Run JVM tests: no
-Deliver APK: no
+Deliver APK: yes
 
 Validation notes:
-- Merge integrated Release HTML and static assets at the exact immutable source SHA.
-- Verify the updated quickLogTap SVG loading and life.sticker.quickUse bridge JavaScript parses as a bundled asset.
-- Kotlin Release compilation at this SHA passed Builder #1755.
-- No APK delivery or emulator tests in this pass.
+- Build the integrated Release APK and Release AndroidTest APK from the exact immutable source SHA.
+- Run the connected Release instrumentation suite on the workflow's fixed Pixel 2 API 35 emulator.
+- This validates the newly added StickerRepositoryTest.builtInSvgStickerCanBeStoredAndAttachedToAnUnfiledLifeEntry along with existing app instrumentation tests.
+- HTML/static asset merge validation passed Builder #1756 at this same source SHA.
+- Preserve the generated APK and test reports as artifacts; do not change source during this run.
