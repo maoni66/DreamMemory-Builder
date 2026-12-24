@@ -1,8 +1,8 @@
 # DreamMemory immutable source validation request
-Request: Validate integrated Release HTML assets for Life create and record edit save/navigation flows
+Request: Validate integrated Release HTML assets after folding optional Life record metadata
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: main
-Source SHA: 9d5823b193f790f36236771482a9ad8e061b5318
+Source SHA: f7b0931d1e4cb9db404f9c4a46903eba269bd8d3
 Expected artifact: integrated Release HTML/static asset validation report
 Build variant: Release
 Validation scope: html-assets
@@ -13,6 +13,7 @@ Deliver APK: no
 
 Validation notes:
 - Run only incremental integrated Release HTML and static asset merge.
-- Includes nested Life tool editors, Life create editor success/failure handling, and Life record edit save handling.
+- Includes collapsed optional metadata in the Life record editor.
+- Prior source SHA 9d5823b193f790f36236771482a9ad8e061b5318 passed Builder #1751 HTML/static asset merge.
 - No emulator, instrumentation tests, or delivery APK in this lightweight pass.
 - Exact immutable source SHA required; do not build moving main.
