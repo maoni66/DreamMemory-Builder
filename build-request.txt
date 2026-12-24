@@ -1,8 +1,8 @@
 # DreamMemory immutable source validation request
-Request: Incrementally compile integrated Release Kotlin app sources after Android nested back handler change
+Request: Incrementally compile Release Kotlin sources for Room-backed Life sticker studio
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: main
-Source SHA: 0cbe789d7503e3584baf491812dd8f181acff247
+Source SHA: 990466a3c07fb3db1c65bc2b3ce2d00102f36932
 Expected artifact: integrated Release app Kotlin compile validation report
 Build variant: Release
 Validation scope: app-compile
@@ -14,6 +14,6 @@ Deliver APK: no
 Validation notes:
 - Run only incremental integrated minified Release Kotlin compilation.
 - Exact immutable source SHA required; do not build moving main.
-- HTML/static assets for the nested back handler at parent source 1134dcf2484037d6b3ffa1acae790202095fa157 already passed Builder #1753.
-- This compile specifically verifies the OnBackPressedCallback delegation in DreamMemoryWebActivity.
+- Includes StickerRepository SVG-to-PNG import, DreamMemoryWebActivity life.sticker.quickUse bridge, and native Room life entry + sticker attachment.
+- HTML JavaScript and resource merge will be checked separately at this same source SHA.
 - No emulator, instrumentation tests, or delivery APK in this lightweight pass.
