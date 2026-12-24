@@ -1,8 +1,8 @@
 # DreamMemory immutable source validation request
-Request: Lightweight Kotlin compile after concise UI copy cleanup
+Request: Lightweight Kotlin compile after active WebView UI and media category corrections
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: main
-Source SHA: eb1a555d02e83bf42d4d751383ac5a909983b7a5
+Source SHA: 874eab84367be5517b386ef50e72b916db9e53ef
 Expected artifact: compile report only
 Build variant: Release
 Validation scope: app-compile
