@@ -1,19 +1,19 @@
 # DreamMemory immutable source validation request
-Request: Validate integrated Release HTML assets including Android nested back handler
+Request: Incrementally compile integrated Release Kotlin app sources after Android nested back handler change
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: main
-Source SHA: 1134dcf2484037d6b3ffa1acae790202095fa157
-Expected artifact: integrated Release HTML/static asset validation report
+Source SHA: 0cbe789d7503e3584baf491812dd8f181acff247
+Expected artifact: integrated Release app Kotlin compile validation report
 Build variant: Release
-Validation scope: html-assets
+Validation scope: app-compile
 Instrumentation class:
 JVM test classes:
 Run JVM tests: no
 Deliver APK: no
 
 Validation notes:
-- Run only incremental integrated Release HTML and static asset merge.
-- Includes nested Life editor flows, record metadata collapse, and window.handleDreamMemoryBack.
-- Builder #1752 passed HTML/static asset merge at prior source SHA f7b0931d1e4cb9db404f9c4a46903eba269bd8d3.
-- No emulator, instrumentation tests, or delivery APK in this lightweight pass.
+- Run only incremental integrated minified Release Kotlin compilation.
 - Exact immutable source SHA required; do not build moving main.
+- HTML/static assets for the nested back handler at parent source 1134dcf2484037d6b3ffa1acae790202095fa157 already passed Builder #1753.
+- This compile specifically verifies the OnBackPressedCallback delegation in DreamMemoryWebActivity.
+- No emulator, instrumentation tests, or delivery APK in this lightweight pass.
