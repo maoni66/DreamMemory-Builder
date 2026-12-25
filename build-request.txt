@@ -1,17 +1,17 @@
-# DreamMemory targeted database validation request
-Request: Run targeted database, Life record lifecycle, and backup validation instrumentation tests
+# DreamMemory Native Bridge split: Kotlin/KSP compile-only check
+Request: Compile the refactored Android native bridge and all app Kotlin sources
 Source repository: https://github.com/maoni66/DreamMemory
-Source ref: feature/unified-life-records
-Source SHA: 695ef59790b46adee616291d1dc46a278d9b0091
-Expected artifact: instrumentation and Room schema reports
+Source ref: feature/native-bridge-domain-split
+Source SHA: 03ccae45634a700258f48c6a1a619086d2edf8ee
+Expected artifact: app compile report and generated Room schema
 Build variant: Release
-Validation scope: app
-Instrumentation class: com.dreammemory.app.feature.life.LifeDataLifecycleValidationTest,com.dreammemory.app.DatabaseReopenTest,com.dreammemory.app.data.backup.BackupRestoreCrashRecoveryTest,com.dreammemory.app.data.backup.BackupAssetValidationTest
+Validation scope: app-compile
+Instrumentation class:
 JVM test classes:
 Run JVM tests: no
 Deliver APK: no
 
 Validation notes:
-- This is a separate targeted instrumentation run, not part of routine APK packaging.
-- Validate unified Life record move/persistence, database reopen, backup restore recovery, and attachment-owner checks.
-- Do not run unrelated UI suites or deliver an APK.
+- Lightweight compile only; no emulator/instrumentation tests in this run.
+- Verify Android Activity constructor wiring, JS bridge facade, domain handlers, and generated Room code compile together.
+- Heavy database and UI/instrumentation validation will be run separately after this source compiles.
