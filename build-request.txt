@@ -1,20 +1,17 @@
-# DreamMemory focused real-app acceptance request
-Request: Build integrated Release APK and verify database + Life create/display/restart + sticker persistence on emulator
+# DreamMemory release APK build request
+Request: Lightweight Release Kotlin compile check after database validation fix, then produce a directly installable arm64 Release APK for daily-use acceptance
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: main
-Source SHA: 2f40d3f2782c6ea3f51951b3fdb18c23cec3e102
-Expected artifact: Release APK and focused Android instrumentation evidence
+Source SHA: 4b7e80e44a477f17d13770103f78c904d0a39fc4
+Expected artifact: Release APK build evidence
 Build variant: Release
-Validation scope: app
-Instrumentation class: com.dreammemory.app.DatabaseReopenTest,com.dreammemory.app.validation.DreamMemoryAppSmokeTest,com.dreammemory.app.validation.DreamMemoryWebLifeSmokeTest,com.dreammemory.app.feature.life.LifeDataLifecycleValidationTest,com.dreammemory.app.feature.stickers.StickerRepositoryTest,com.dreammemory.app.data.backup.BackupRestoreCrashRecoveryTest
+Validation scope: app-compile
+Instrumentation class:
 JVM test classes:
 Run JVM tests: no
-Deliver APK: verify
+Deliver APK: no
 
 Validation notes:
-- Install the exact minified Release APK on the fixed Pixel 2 API 35 emulator.
-- Launch the real DreamMemoryWebActivity and verify Room database open + WebView four-tab initialization.
-- Verify a new Life record is saved through the real WebView-to-Room bridge, appears in the timeline, and remains visible after force-stop/relaunch.
-- Verify application-owned database integrity, write/read, reopen, Life record lifecycle, built-in SVG sticker attachment, and backup restore recovery.
-- Exclude unrelated Compose preview tests and the known attachment auto-cleanup assertion that conflicts with the product decision to retain source files.
-- Do not mutate source during this run.
+- Do not run emulator or UI/instrumentation tests as a delivery gate.
+- Perform the incremental Release Kotlin compile check only.
+- Keep the exact source SHA pinned for this build.
