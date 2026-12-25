@@ -2,7 +2,7 @@
 Request: Lightweight Release Kotlin compile check after database validation fix, then produce a directly installable arm64 Release APK for daily-use acceptance
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: main
-Source SHA: 4b7e80e44a477f17d13770103f78c904d0a39fc4
+Source SHA: 5eb3d5d46d882344809b7a6af15315da70997850
 Expected artifact: Release APK build evidence
 Build variant: Release
 Validation scope: app-compile
@@ -14,4 +14,4 @@ Deliver APK: no
 Validation notes:
 - Do not run emulator or UI/instrumentation tests as a delivery gate.
 - Perform the incremental Release Kotlin compile check only.
-- Keep the exact source SHA pinned for this build.
+- Keep the exact source commit SHA pinned for this build.
