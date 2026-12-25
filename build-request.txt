@@ -1,8 +1,8 @@
 # DreamMemory validation build request
-Request: Incremental Kotlin compile check after native bridge extraction
+Request: Incremental Kotlin/KSP compile check for unified Life record database
 Source repository: https://github.com/maoni66/DreamMemory
-Source ref: feature/database-native-rebuild
-Source SHA: c22458ce834cfab56071114e6079527d467bb3e9
+Source ref: feature/unified-life-records
+Source SHA: a51246c71564ee2a2106e80344aeffef2dfc97b0
 Expected artifact: compile report
 Build variant: Release
 Validation scope: app-compile
@@ -12,5 +12,5 @@ Run JVM tests: no
 Deliver APK: no
 
 Validation notes:
-- Compile Kotlin/KSP integration only; do not run UI/instrumentation tests.
-- This run validates the exact pinned feature branch commit only.
+- Compile integrated Kotlin/KSP only; skip UI/instrumentation and JVM tests.
+- This run validates the exact unified-Life-record schema and v2 database filename.
