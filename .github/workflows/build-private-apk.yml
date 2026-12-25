@@ -286,6 +286,7 @@ jobs:
           path: |
             ${{ runner.temp }}/html-assets-validation.log
             dm-app/build/reports/**
+            dm-app/schemas/**
           if-no-files-found: warn
           retention-days: 14
 
