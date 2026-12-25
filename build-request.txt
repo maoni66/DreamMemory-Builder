@@ -1,9 +1,9 @@
-# DreamMemory Native Bridge split: Kotlin/KSP compile-only check
-Request: Compile the refactored Android native bridge and all app Kotlin sources
+# DreamMemory incremental Android Kotlin compilation
+Request: Compile integrated Release Kotlin sources for the current native bridge refactor
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: feature/native-bridge-domain-split
 Source SHA: 03ccae45634a700258f48c6a1a619086d2edf8ee
-Expected artifact: app compile report and generated Room schema
+Expected artifact: app-compile validation report
 Build variant: Release
 Validation scope: app-compile
 Instrumentation class:
@@ -12,6 +12,6 @@ Run JVM tests: no
 Deliver APK: no
 
 Validation notes:
-- Lightweight compile only; no emulator/instrumentation tests in this run.
-- Verify Android Activity constructor wiring, JS bridge facade, domain handlers, and generated Room code compile together.
-- Heavy database and UI/instrumentation validation will be run separately after this source compiles.
+- Compile :dm-app:compileReleaseKotlin only.
+- Do not run instrumentation tests or package a full APK.
+- Validate the feature-split Android JavaScript bridge against the existing app integration.
