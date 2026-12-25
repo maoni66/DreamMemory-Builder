@@ -1,19 +1,20 @@
-# DreamMemory immutable source validation request
-Request: Build and run integrated Release instrumentation tests for Life sticker studio persistence
+# DreamMemory focused real-app acceptance request
+Request: Build integrated Release APK and verify database + Life create/display/restart + sticker persistence on emulator
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: main
-Source SHA: 990466a3c07fb3db1c65bc2b3ce2d00102f36932
-Expected artifact: Release APK plus Android instrumentation test reports
+Source SHA: 2f40d3f2782c6ea3f51951b3fdb18c23cec3e102
+Expected artifact: Release APK and focused Android instrumentation evidence
 Build variant: Release
 Validation scope: app
-Instrumentation class:
+Instrumentation class: com.dreammemory.app.DatabaseReopenTest,com.dreammemory.app.validation.DreamMemoryAppSmokeTest,com.dreammemory.app.validation.DreamMemoryWebLifeSmokeTest,com.dreammemory.app.feature.life.LifeDataLifecycleValidationTest,com.dreammemory.app.feature.stickers.StickerRepositoryTest,com.dreammemory.app.data.backup.BackupRestoreCrashRecoveryTest
 JVM test classes:
 Run JVM tests: no
-Deliver APK: yes
+Deliver APK: verify
 
 Validation notes:
-- Build the integrated Release APK and Release AndroidTest APK from the exact immutable source SHA.
-- Run the connected Release instrumentation suite on the workflow's fixed Pixel 2 API 35 emulator.
-- This validates the newly added StickerRepositoryTest.builtInSvgStickerCanBeStoredAndAttachedToAnUnfiledLifeEntry along with existing app instrumentation tests.
-- HTML/static asset merge validation passed Builder #1756 at this same source SHA.
-- Preserve the generated APK and test reports as artifacts; do not change source during this run.
+- Install the exact minified Release APK on the fixed Pixel 2 API 35 emulator.
+- Launch the real DreamMemoryWebActivity and verify Room database open + WebView four-tab initialization.
+- Verify a new Life record is saved through the real WebView-to-Room bridge, appears in the timeline, and remains visible after force-stop/relaunch.
+- Verify application-owned database integrity, write/read, reopen, Life record lifecycle, built-in SVG sticker attachment, and backup restore recovery.
+- Exclude unrelated Compose preview tests and the known attachment auto-cleanup assertion that conflicts with the product decision to retain source files.
+- Do not mutate source during this run.
