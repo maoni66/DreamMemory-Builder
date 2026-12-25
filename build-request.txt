@@ -1,5 +1,5 @@
 # DreamMemory release APK build request
-Request: Build a directly installable arm64 Release APK for real-device daily-use acceptance
+Request: Build and deliver a directly installable arm64 Release APK for real-device daily-use acceptance
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: main
 Source SHA: 5eb3d5d46d882344809b7a6af15315da70997850
@@ -9,9 +9,9 @@ Validation scope: apk
 Instrumentation class:
 JVM test classes:
 Run JVM tests: no
-Deliver APK: verify
+Deliver APK: yes
 
 Validation notes:
 - No emulator, UI, or instrumentation test gate.
-- Build and verify the signed Release APK only.
+- Build, sign, verify, and publish the directly installable Release APK.
 - Keep the exact source commit SHA pinned for this build.
