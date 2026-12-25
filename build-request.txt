@@ -1,8 +1,8 @@
 # DreamMemory validation build request
-Request: Incremental Kotlin compile check for database/native rebuild
+Request: Incremental Kotlin compile check after native bridge extraction
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: feature/database-native-rebuild
-Source SHA: 4c6772815f2acdb06cd8669199707afc1d6a58c3
+Source SHA: c22458ce834cfab56071114e6079527d467bb3e9
 Expected artifact: compile report
 Build variant: Release
 Validation scope: app-compile
