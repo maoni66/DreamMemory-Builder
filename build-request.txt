@@ -1,8 +1,8 @@
 # DreamMemory validation build request
-Request: Incremental Kotlin/KSP compile check for unified Life record database
+Request: Incremental Kotlin/KSP compile after nullable Life record ownership fix
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: feature/unified-life-records
-Source SHA: a51246c71564ee2a2106e80344aeffef2dfc97b0
+Source SHA: 13c30abc598102902ca0c8a5dc9e9fd4bebdf7a8
 Expected artifact: compile report
 Build variant: Release
 Validation scope: app-compile
@@ -13,4 +13,4 @@ Deliver APK: no
 
 Validation notes:
 - Compile integrated Kotlin/KSP only; skip UI/instrumentation and JVM tests.
-- This run validates the exact unified-Life-record schema and v2 database filename.
+- Includes unified Life record table, v2 database filename, and nullable notebook ownership checks.
