@@ -1,8 +1,8 @@
-# DreamMemory incremental Android Kotlin compilation
-Request: Compile integrated Release Kotlin sources for the current native bridge refactor
+# DreamMemory lightweight Android compile check
+Request: Validate the clean native bridge and fresh database baseline
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: feature/native-bridge-domain-split
-Source SHA: 03ccae45634a700258f48c6a1a619086d2edf8ee
+Source SHA: 90cb71f67da32d149645aed8a88428ef4deaed9f
 Expected artifact: app-compile validation report
 Build variant: Release
 Validation scope: app-compile
@@ -13,5 +13,5 @@ Deliver APK: no
 
 Validation notes:
 - Compile :dm-app:compileReleaseKotlin only.
-- Do not run instrumentation tests or package a full APK.
-- Validate the feature-split Android JavaScript bridge against the existing app integration.
+- Do not run instrumentation tests, JVM tests, or package a full APK.
+- Verify Room/KSP and the minimal Life CRUD bridge compile against the current Activity integration.
