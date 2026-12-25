@@ -1,16 +1,17 @@
-# DreamMemory validation build request
-Request: Incremental Kotlin/KSP compile after nullable Life record ownership fix
+# DreamMemory targeted database validation request
+Request: Run targeted database, Life record lifecycle, and backup validation instrumentation tests
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: feature/unified-life-records
-Source SHA: 13c30abc598102902ca0c8a5dc9e9fd4bebdf7a8
-Expected artifact: compile report
+Source SHA: 695ef59790b46adee616291d1dc46a278d9b0091
+Expected artifact: instrumentation and Room schema reports
 Build variant: Release
-Validation scope: app-compile
-Instrumentation class:
+Validation scope: app
+Instrumentation class: com.dreammemory.app.feature.life.LifeDataLifecycleValidationTest,com.dreammemory.app.DatabaseReopenTest,com.dreammemory.app.data.backup.BackupRestoreCrashRecoveryTest,com.dreammemory.app.data.backup.BackupAssetValidationTest
 JVM test classes:
 Run JVM tests: no
 Deliver APK: no
 
 Validation notes:
-- Compile integrated Kotlin/KSP only; skip UI/instrumentation and JVM tests.
-- Includes unified Life record table, v2 database filename, and nullable notebook ownership checks.
+- This is a separate targeted instrumentation run, not part of routine APK packaging.
+- Validate unified Life record move/persistence, database reopen, backup restore recovery, and attachment-owner checks.
+- Do not run unrelated UI suites or deliver an APK.
