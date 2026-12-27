@@ -1,8 +1,8 @@
-# DreamMemory integrated Media compile
-Request: Incrementally compile the unified Media workspace with Legado/Kazumi discovery, reading shelf, playback and personal library wired together
+# DreamMemory unified Media compile
+Request: Incrementally compile the unified Media workspace with Legado/Kazumi source import, discovery, shelf, reading/playback and personal library wired together
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: main
-Source SHA: 8f71291eabea3f5e6522e212eccbf7c0ecc3cdde
+Source SHA: b01a91a584789d25e99bc5e4086cbd03c9f9a4c6
 Expected artifact: integrated app compile report
 Build variant: Release
 Validation scope: app-compile
@@ -14,4 +14,4 @@ Deliver APK: no
 Validation notes:
 - Compile only the exact pinned source revision.
 - Do not run emulator, instrumentation or APK delivery.
-- Check Kotlin compilation for the new Media workspace wiring.
+- Check Kotlin compilation for the new Media workspace and source management.
