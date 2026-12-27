@@ -1,8 +1,8 @@
 # DreamMemory P0 Room v4 profile/theme, cross-module links and attachment IO
-Request: Lightweight integrated Release Kotlin/KSP compile and bundled WebView JS syntax check
+Request: Lightweight integrated Release Kotlin/KSP compile and bundled WebView JavaScript syntax check
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: work/p0-room-bridge-v1
-Source SHA: 8d021e2b9d39e28877c2e0cf236c42ccdebb8838
+Source SHA: 511fa396a53db0d9b0a67dd15d6bb90729ddf5d8
 Expected artifact: none
 Build variant: Release
 Validation scope: app-compile
