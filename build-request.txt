@@ -1,17 +1,17 @@
-# DreamMemory unified native app compile
-Request: Incrementally compile the unified native DreamMemory shell with the integrated Life notebooks, Media shelf/library, Legado and Kazumi source discovery, native reader and playback activities, and Paper workspace
+# DreamMemory unified native app release APK
+Request: Build the integrated DreamMemory app and deliver the minified Release APK
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: main
 Source SHA: 74f76b8995bf46424e684cc97a2e0b0d8a3d8854
-Expected artifact: integrated app compile report
+Expected artifact: DreamMemory release APK
 Build variant: Release
-Validation scope: app-compile
+Validation scope: apk
 Instrumentation class:
 JVM test classes:
 Run JVM tests: no
-Deliver APK: no
+Deliver APK: yes
 
 Validation notes:
-- Compile only the exact pinned source revision.
-- Do not run emulator, instrumentation or APK delivery.
-- Focus on Kotlin compilation and Android manifest merge for the unified native app.
+- Build only the exact pinned source revision.
+- Do not run emulator or instrumentation tests.
+- Keep the release build minified and verify the resulting APK artifact and package metadata.
