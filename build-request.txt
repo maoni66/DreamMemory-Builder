@@ -1,16 +1,17 @@
-# DreamMemory UI refinement Release APK
-Request: Build a deliverable Release APK containing the validated mobile UI refinement
+# DreamMemory UI refinement emulator verification
+Request: Run the integrated DreamMemory Release instrumentation and compact-screen emulator validation separately from APK delivery
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: main
 Source SHA: cc6a3f9956a309202d6d3c4bb75a6d195c3d4dc0
-Expected artifact: arm64-v8a Release APK and exact source ZIP
+Expected artifact: emulator test reports and screenshots
 Build variant: Release
-Validation scope: apk
+Validation scope: emulator
 Instrumentation class:
 JVM test classes:
 Run JVM tests: no
-Deliver APK: yes
+Deliver APK: no
 
 Validation notes:
-- Source SHA is immutable and has passed the html-assets validation workflow.
-- Build Release APK only; do not run unrelated JVM or instrumentation suites.
+- Keep the source SHA pinned to the already published APK.
+- This is a separate emulator validation run; do not publish or replace the production APK.
+- Capture screen and activity diagnostics if instrumentation fails.
