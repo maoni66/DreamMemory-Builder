@@ -1,17 +1,16 @@
-# DreamMemory lightweight Release compile validation
-Request: Compile the current HTML launcher while native module migration remains incomplete
+# DreamMemory HTML visual refinement validation
+Request: Validate refined mobile UI styles in the active HTML app shell
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: main
-Source SHA: b24aff473ac579786467fa0dacc805f56dd23925
-Expected artifact: compile report only
+Source SHA: cc6a3f9956a309202d6d3c4bb75a6d195c3d4dc0
+Expected artifact: HTML asset merge report only
 Build variant: Release
-Validation scope: app-compile
+Validation scope: html-assets
 Instrumentation class:
 JVM test classes:
 Run JVM tests: no
 Deliver APK: no
 
 Validation notes:
-- Preserve DreamMemoryWebActivity as the launcher until each module completes native migration and acceptance.
-- Keep MainActivity available as the native migration target, not the active launcher yet.
-- Compile integrated Release Kotlin sources only; no JVM or instrumentation tests.
+- Validate exact source SHA and merge the updated HTML/CSS asset into the Release app resources.
+- No full APK packaging and no JVM/instrumentation tests in this pass.
