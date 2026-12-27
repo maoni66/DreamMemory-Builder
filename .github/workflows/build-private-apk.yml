@@ -932,11 +932,11 @@ jobs:
             adb shell pm path com.dreammemory.app
             adb shell am force-stop com.dreammemory.app
             for attempt in $(seq 1 20); do
-              stopped_pid="$(adb shell pidof com.dreammemory.app 2>/dev/null | tr -d '\\r' || true)"
+              stopped_pid="$(adb shell pidof com.dreammemory.app 2>/dev/null | tr -d '\r' || true)"
               [[ -z "$stopped_pid" ]] && break
               sleep 0.25
             done
-            if [[ -n "$(adb shell pidof com.dreammemory.app 2>/dev/null | tr -d '\\r' || true)" ]]; then
+            if [[ -n "$(adb shell pidof com.dreammemory.app 2>/dev/null | tr -d '\r' || true)" ]]; then
               echo "Target app process remained alive after am force-stop."
               snapshot_emulator
               exit 1
@@ -967,7 +967,7 @@ jobs:
               snapshot_emulator
               exit 1
             fi
-            restarted_pid="$(adb shell pidof com.dreammemory.app 2>/dev/null | tr -d '\\r' || true)"
+            restarted_pid="$(adb shell pidof com.dreammemory.app 2>/dev/null | tr -d '\r' || true)"
             if [[ -z "$restarted_pid" ]]; then
               echo "Target app did not retain a process after cold launch."
               snapshot_emulator
