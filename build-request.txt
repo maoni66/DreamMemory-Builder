@@ -1,18 +1,19 @@
-# DreamMemory entry_links + AssetRepository persistence round-trip verification
-Request: Run focused Android instrumentation on the exact source revision for URI attachment import, cross-module link persistence and Room database reopen
+# DreamMemory entry_links migration and AssetRepository runtime verification
+Request: Validate legacy module backfill and attachment/link persistence on the exact source revision
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: work/p0-room-bridge-v1
-Source SHA: 418aefc84df544595e18fdd66f1514bfdb67c3f3
+Source SHA: bd57e6453db0f642aa500d87a76b16f147fb4f11
 Expected artifact: none
 Build variant: Release
 Validation scope: app
-Instrumentation class: com.dreammemory.app.data.assets.EntryLinkAssetRoundTripTest
+Instrumentation class: com.dreammemory.app.data.local.EntryLinkMigrationBackfillTest,com.dreammemory.app.data.assets.EntryLinkAssetRoundTripTest
 JVM test classes:
 Run JVM tests: no
 Deliver APK: no
 
 Validation notes:
-- Only validate the entry_links and AssetRepository attachment round-trip path.
+- Only validate the entry_links migration and AssetRepository attachment round-trip path.
+- Verify 1->2->3->4 migration with old relation rows and module backfill.
 - Install the exact pinned Release APK on the Builder Pixel 2 API 35 emulator.
-- Import a real content:// URI through the app FileProvider, persist the attachment, create an entry_links row, close and reopen the Room database, then verify both the asset bytes and relationship are readable.
-- No unrelated UI or module work.
+- Import a content:// URI through FileProvider, persist the attachment, create an entry_links row, close and reopen Room, and verify asset bytes plus relationship coordinates.
+- No unrelated product-module work.
