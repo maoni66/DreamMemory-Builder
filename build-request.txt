@@ -1,8 +1,8 @@
-# DreamMemory P0 Room and Native Bridge incremental compile
-Request: Compile the P0 Room migration and Native Bridge integration without packaging an APK
+# DreamMemory P0 profile/theme, cross-module index and attachment verification compile
+Request: Lightweight compile of Room schema v4, profile/theme persistence, V1 bridge and attachment verification
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: work/p0-room-bridge-v1
-Source SHA: 96e84a8ced34a93102e4a2a077a5d94767a7cb77
+Source SHA: 649bcccccb03448e4db7637671d6fe5bb0a1f366
 Expected artifact: none
 Build variant: Release
 Validation scope: app-compile
@@ -14,4 +14,5 @@ Deliver APK: no
 Validation notes:
 - Compile the exact pinned source revision only.
 - Verify Room KSP schema generation and integrated Release Kotlin compilation.
+- Include Room migrations 1->2->3->4.
 - Do not run emulator, instrumentation tests, or APK packaging in this lightweight validation.
