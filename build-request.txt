@@ -1,8 +1,8 @@
-# DreamMemory P0 Room v4, profile/theme, cross-module links and attachments
-Request: Lightweight integrated Release Kotlin/KSP compilation for the latest P0 bridge and persistence batch
+# DreamMemory P0 Room v4 profile/theme, relationship index and attachment verification
+Request: Lightweight integrated Release Kotlin/KSP compile and HTML asset syntax check
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: work/p0-room-bridge-v1
-Source SHA: a3e006fcc69253f7d6f375bcdb22d6a882f20bfe
+Source SHA: aff6653f03a18be9ccb2cc59f3155573819a78bc
 Expected artifact: none
 Build variant: Release
 Validation scope: app-compile
@@ -13,6 +13,7 @@ Deliver APK: no
 
 Validation notes:
 - Compile the exact pinned source revision only.
-- Verify Room KSP schema generation for schema v4 and the 1->2->3->4 migration chain.
-- Compile profile/theme Bridge V1 actions, progressive compatibility adapter and attachment IO verifier.
+- Verify Room KSP schema v4 and migration chain 1->2->3->4.
+- Compile profile/theme Bridge V1 actions, compatibility adapter and attachment IO verifier.
+- Check bundled WebView JavaScript assets for syntax errors.
 - Do not run emulator, instrumentation tests, or APK packaging in this lightweight validation.
