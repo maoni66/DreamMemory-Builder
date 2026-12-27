@@ -1,16 +1,16 @@
-# DreamMemory HTML visual refinement validation
-Request: Validate refined mobile UI styles in the active HTML app shell
+# DreamMemory UI refinement Release APK
+Request: Build a deliverable Release APK containing the validated mobile UI refinement
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: main
 Source SHA: cc6a3f9956a309202d6d3c4bb75a6d195c3d4dc0
-Expected artifact: HTML asset merge report only
+Expected artifact: arm64-v8a Release APK and exact source ZIP
 Build variant: Release
-Validation scope: html-assets
+Validation scope: apk
 Instrumentation class:
 JVM test classes:
 Run JVM tests: no
-Deliver APK: no
+Deliver APK: yes
 
 Validation notes:
-- Validate exact source SHA and merge the updated HTML/CSS asset into the Release app resources.
-- No full APK packaging and no JVM/instrumentation tests in this pass.
+- Source SHA is immutable and has passed the html-assets validation workflow.
+- Build Release APK only; do not run unrelated JVM or instrumentation suites.
