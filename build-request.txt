@@ -1,17 +1,17 @@
-# DreamMemory unified native app release APK
-Request: Build the integrated DreamMemory app and deliver the minified Release APK
+# DreamMemory P0 Room and Native Bridge incremental compile
+Request: Compile the P0 Room migration and Native Bridge integration without packaging an APK
 Source repository: https://github.com/maoni66/DreamMemory
-Source ref: main
-Source SHA: 74f76b8995bf46424e684cc97a2e0b0d8a3d8854
-Expected artifact: DreamMemory release APK
+Source ref: work/p0-room-bridge-v1
+Source SHA: 96e84a8ced34a93102e4a2a077a5d94767a7cb77
+Expected artifact: none
 Build variant: Release
-Validation scope: apk
+Validation scope: app-compile
 Instrumentation class:
 JVM test classes:
 Run JVM tests: no
-Deliver APK: yes
+Deliver APK: no
 
 Validation notes:
-- Build only the exact pinned source revision.
-- Do not run emulator or instrumentation tests.
-- Keep the release build minified and verify the resulting APK artifact and package metadata.
+- Compile the exact pinned source revision only.
+- Verify Room KSP schema generation and integrated Release Kotlin compilation.
+- Do not run emulator, instrumentation tests, or APK packaging in this lightweight validation.
