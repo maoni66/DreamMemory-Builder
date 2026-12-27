@@ -1,8 +1,8 @@
 # DreamMemory lightweight Android compile check
-Request: Validate the clean native bridge and fresh database baseline
+Request: Compile the current Life notebook photo preview change
 Source repository: https://github.com/maoni66/DreamMemory
-Source ref: feature/native-bridge-domain-split
-Source SHA: 90cb71f67da32d149645aed8a88428ef4deaed9f
+Source ref: main
+Source SHA: 5790fb5a713452108b7350897ec6164f3f9cf1f5
 Expected artifact: app-compile validation report
 Build variant: Release
 Validation scope: app-compile
@@ -12,6 +12,6 @@ Run JVM tests: no
 Deliver APK: no
 
 Validation notes:
-- Compile :dm-app:compileReleaseKotlin only.
-- Do not run instrumentation tests, JVM tests, or package a full APK.
-- Verify Room/KSP and the minimal Life CRUD bridge compile against the current Activity integration.
+- Compile :dm-app:compileReleaseKotlin only against the exact Source SHA.
+- Do not run instrumentation tests, JVM tests, or package a full APK in this lightweight pass.
+- Upload the compile log and Gradle reports.
