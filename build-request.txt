@@ -1,5 +1,5 @@
 # DreamMemory entry_links migration and AssetRepository runtime verification
-Request: Validate legacy module backfill, attachment/link persistence, and verified four-tab WebView cold launch on the exact source revision
+Request: Validate migration, attachment/link persistence, actual force-stop process restart, deletion-with-file-retained behavior, and four-tab WebView cold launch
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: work/p0-room-bridge-v1
 Source SHA: 013e14ce52efbd0c39ff6efcbfb0410e3e4a34e9
