@@ -931,6 +931,16 @@ jobs:
             adb install -r "$target_apk"
             adb shell pm path com.dreammemory.app
             adb shell am force-stop com.dreammemory.app
+            for attempt in $(seq 1 20); do
+              stopped_pid="$(adb shell pidof com.dreammemory.app 2>/dev/null | tr -d '\\r' || true)"
+              [[ -z "$stopped_pid" ]] && break
+              sleep 0.25
+            done
+            if [[ -n "$(adb shell pidof com.dreammemory.app 2>/dev/null | tr -d '\\r' || true)" ]]; then
+              echo "Target app process remained alive after am force-stop."
+              snapshot_emulator
+              exit 1
+            fi
             adb logcat -c
             adb shell am start -W -n com.dreammemory.app/.DreamMemoryWebActivity
             for attempt in $(seq 1 60); do
@@ -957,6 +967,29 @@ jobs:
               snapshot_emulator
               exit 1
             fi
+            restarted_pid="$(adb shell pidof com.dreammemory.app 2>/dev/null | tr -d '\\r' || true)"
+            if [[ -z "$restarted_pid" ]]; then
+              echo "Target app did not retain a process after cold launch."
+              snapshot_emulator
+              exit 1
+            fi
+            mkdir -p dm-app/build/diagnostics
+            restart_test_log="dm-app/build/diagnostics/process-restart-verification.txt"
+            if ! timeout --signal=TERM --kill-after=5s 90s adb shell am instrument -w -r \
+              -e class com.dreammemory.app.data.assets.EntryLinkProcessRestartVerifyTest \
+              com.dreammemory.app.test/androidx.test.runner.AndroidJUnitRunner > "$restart_test_log" 2>&1; then
+              cat "$restart_test_log"
+              echo "Process-restart persistence instrumentation could not complete."
+              snapshot_emulator
+              exit 1
+            fi
+            if ! grep -Fq "OK (1 test)" "$restart_test_log"; then
+              cat "$restart_test_log"
+              echo "Process-restart persistence assertions did not pass."
+              snapshot_emulator
+              exit 1
+            fi
+            echo "PROCESS_RESTART_VERIFIED pid_after_restart=$restarted_pid"
             sleep 1
             adb shell screencap -p /sdcard/dm-emulator-final.png || true
             adb pull /sdcard/dm-emulator-final.png dm-app/build/diagnostics/emulator-final.png || true
