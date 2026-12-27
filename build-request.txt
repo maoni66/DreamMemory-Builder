@@ -2,11 +2,11 @@
 Request: Validate legacy module backfill, attachment/link persistence, and verified four-tab WebView cold launch on the exact source revision
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: work/p0-room-bridge-v1
-Source SHA: b41f8f68941190851addcf330d8d9e6b554275d2
+Source SHA: 013e14ce52efbd0c39ff6efcbfb0410e3e4a34e9
 Expected artifact: none
 Build variant: Release
 Validation scope: app
-Instrumentation class: com.dreammemory.app.data.local.EntryLinkMigrationBackfillTest,com.dreammemory.app.data.assets.EntryLinkAssetRoundTripTest
+Instrumentation class: com.dreammemory.app.data.local.EntryLinkMigrationBackfillTest,com.dreammemory.app.data.assets.EntryLinkAssetRoundTripTest,com.dreammemory.app.data.assets.EntryLinkProcessRestartSeedTest
 JVM test classes:
 Run JVM tests: no
 Deliver APK: no
@@ -17,4 +17,6 @@ Validation notes:
 - Install the exact pinned Release APK on the Builder Pixel 2 API 35 emulator.
 - Import a content:// URI through FileProvider, persist the attachment, create an entry_links row, close and reopen Room, and verify asset bytes plus relationship coordinates.
 - Verify cold launch reaches the actual four-tab DOM state; the Android activity must log the four-tab readiness marker only after querying the rendered .dock-item[data-tab] elements.
+- Seed a persistent asset and entry_links row in the real app database, then Builder must force-stop the target process, verify pidof is empty, cold-launch the activity, and run EntryLinkProcessRestartVerifyTest without reinstalling or clearing app data.
+- Verify the link can be deleted while the imported private attachment file and asset row remain readable.
 - No unrelated product-module work.
