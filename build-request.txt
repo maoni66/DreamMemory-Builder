@@ -1,17 +1,17 @@
-# DreamMemory UI refinement emulator verification
-Request: Run the integrated DreamMemory Release instrumentation and compact-screen emulator validation separately from APK delivery
+# DreamMemory unified media workspace compile
+Request: Incrementally compile the integrated DreamMemory app after connecting the media shelf, local reader and media library in one Media workspace
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: main
-Source SHA: cc6a3f9956a309202d6d3c4bb75a6d195c3d4dc0
-Expected artifact: emulator test reports and screenshots
+Source SHA: f13f3bf8fbface3a52a3010655f0fa73dba1bb53
+Expected artifact: integrated app compile report
 Build variant: Release
-Validation scope: emulator
+Validation scope: app-compile
 Instrumentation class:
 JVM test classes:
 Run JVM tests: no
 Deliver APK: no
 
 Validation notes:
-- Keep the source SHA pinned to the already published APK.
-- This is a separate emulator validation run; do not publish or replace the production APK.
-- Capture screen and activity diagnostics if instrumentation fails.
+- Compile only the exact pinned source revision.
+- Do not run emulator, instrumentation or APK delivery for this request.
+- Focus on Kotlin compile errors introduced by the Media workspace integration.
