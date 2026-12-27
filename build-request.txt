@@ -1,8 +1,8 @@
 # DreamMemory lightweight Android compile check
-Request: Compile the current Life notebook photo preview change
+Request: Compile the current notebook photo preview implementation
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: main
-Source SHA: 5790fb5a713452108b7350897ec6164f3f9cf1f5
+Source SHA: 689bcbed1f1d48b7f7ab89b282d9255675f27ad7
 Expected artifact: app-compile validation report
 Build variant: Release
 Validation scope: app-compile
@@ -12,6 +12,6 @@ Run JVM tests: no
 Deliver APK: no
 
 Validation notes:
-- Compile :dm-app:compileReleaseKotlin only against the exact Source SHA.
-- Do not run instrumentation tests, JVM tests, or package a full APK in this lightweight pass.
+- Compile :dm-app:compileReleaseKotlin against this exact Source SHA.
+- Keep instrumentation and JVM test execution separate from this lightweight compile.
 - Upload the compile log and Gradle reports.
