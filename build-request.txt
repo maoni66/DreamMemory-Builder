@@ -1,8 +1,8 @@
-# DreamMemory private Release APK delivery
-Request: Build and deliver the current DreamMemory Release APK after successful integrated Kotlin compile
+# DreamMemory lightweight Release compile validation
+Request: Compile the restored HTML-shell launcher against the exact DreamMemory source commit
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: main
-Source SHA: 74d0606b73d205565705ea2f1a8067ad8acf1896
+Source SHA: a473988ae877021f3b2451aa48fe4fc860d0580c
 Expected artifact: compile report only
 Build variant: Release
 Validation scope: app-compile
@@ -12,5 +12,6 @@ Run JVM tests: no
 Deliver APK: no
 
 Validation notes:
-- Verify the unified native shell launcher manifest and Android share routing compile against the exact Source SHA.
+- Verify DreamMemoryWebActivity is the launcher and retains Android SEND/SEND_MULTIPLE share routing.
+- Compile integrated Release Kotlin sources only.
 - Do not run JVM or instrumentation tests in this lightweight pass.
