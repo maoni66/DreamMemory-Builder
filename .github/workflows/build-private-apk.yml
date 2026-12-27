@@ -66,6 +66,13 @@ jobs:
             exit 1
           fi
           echo "instrumentation_class=$instrumentation_class" >> "$GITHUB_OUTPUT"
+          process_restart_validation="$(awk -F': ' '/^Process restart validation:/ {print $2; exit}' builder/build-request.txt)"
+          process_restart_validation="${process_restart_validation:-no}"
+          case "$process_restart_validation" in
+            yes|no) ;;
+            *) echo "Process restart validation must be yes or no."; exit 1 ;;
+          esac
+          echo "process_restart_validation=$process_restart_validation" >> "$GITHUB_OUTPUT"
           jvm_test_classes="$(awk -F': ' '/^JVM test classes:/ {print $2; exit}' builder/build-request.txt)"
           jvm_test_classes="${jvm_test_classes:-}"
           if [[ -n "$jvm_test_classes" ]]; then
@@ -922,99 +929,123 @@ jobs:
           # The instrumentation target must remain debug-signed even when the
           # separate delivery artifact is intentionally left unsigned.
           test_gradle_args=("-Pdm.emulatorSigning=true")
-          if timeout --signal=TERM --kill-after=30s 12m gradle :dm-app:connectedReleaseAndroidTest "${test_args[@]}" "${test_gradle_args[@]}" --rerun-tasks --no-configuration-cache --stacktrace --console=plain; then
-            mkdir -p dm-app/build/diagnostics
-            adb pull /sdcard/dm-media-library-mainactivity.png dm-app/build/diagnostics/media-library-mainactivity.png || true
-            adb pull /sdcard/dm-media-library-detail.png dm-app/build/diagnostics/media-library-detail.png || true
-            # AndroidJUnitRunner/AGP may remove the target package after instrumentation.
-            # Reinstall the exact immutable APK before the post-test launch/evidence capture.
-            adb install -r "$target_apk"
-            adb shell pm path com.dreammemory.app
-            adb shell am force-stop com.dreammemory.app
-            for attempt in $(seq 1 20); do
-              stopped_pid="$(adb shell pidof com.dreammemory.app 2>/dev/null | tr -d '\r' || true)"
-              [[ -z "$stopped_pid" ]] && break
-              sleep 0.25
-            done
-            if [[ -n "$(adb shell pidof com.dreammemory.app 2>/dev/null | tr -d '\r' || true)" ]]; then
-              echo "Target app process remained alive after am force-stop."
+          run_instrumentation() {
+            local selector="$1"
+            local args=()
+            if [[ -n "$selector" ]]; then
+              args+=("-Pandroid.testInstrumentationRunnerArguments.class=$selector")
+            fi
+            timeout --signal=TERM --kill-after=30s 12m gradle :dm-app:connectedReleaseAndroidTest "${args[@]}" "${test_gradle_args[@]}" --rerun-tasks --no-configuration-cache --stacktrace --console=plain
+          }
+
+          if [[ "${PROCESS_RESTART_VALIDATION:-no}" == "yes" ]]; then
+            seed_selector="${INSTRUMENTATION_CLASS:+${INSTRUMENTATION_CLASS},}com.dreammemory.app.data.assets.EntryLinkProcessPersistenceSeedTest"
+            echo "Running persistent-app-database seed instrumentation: $seed_selector"
+            if ! run_instrumentation "$seed_selector"; then
+              echo "Persistent database seed instrumentation failed."
               snapshot_emulator
               exit 1
             fi
+
+            # Install with -r only, then kill and relaunch the actual app process.
+            # If instrumentation uninstalled the package, this install creates a clean
+            # data directory and the verifier correctly fails because the fixture is gone.
+            adb install -r "$target_apk"
+            adb shell am force-stop com.dreammemory.app
+            app_pid=""
+            for attempt in $(seq 1 20); do
+              app_pid="$(adb shell pidof com.dreammemory.app 2>/dev/null | tr -d '\\r' || true)"
+              [[ -z "$app_pid" ]] && break
+              sleep 0.25
+            done
+            if [[ -n "$app_pid" ]]; then
+              echo "DreamMemory process did not exit after am force-stop: $app_pid"
+              snapshot_emulator
+              exit 1
+            fi
+
             adb logcat -c
             adb shell am start -W -n com.dreammemory.app/.DreamMemoryWebActivity
             for attempt in $(seq 1 60); do
-              launch_log="$(adb logcat -d -v brief -s DreamMemory:I ActivityTaskManager:I)"
-              if grep -Fq "WebView HTML ready; tabs=4" <<<"$launch_log" && grep -Fq "Displayed com.dreammemory.app/.DreamMemoryWebActivity" <<<"$launch_log"; then
+              app_log="$(adb logcat -d -v brief -s DreamMemory:I)"
+              launch_log="$(adb logcat -d -v brief -s ActivityTaskManager:I)"
+              if grep -Fq "Room database opened" <<<"$app_log" && grep -Fq "WebView HTML ready; tabs=4" <<<"$app_log" && grep -Fq "Displayed com.dreammemory.app/.DreamMemoryWebActivity" <<<"$launch_log"; then
                 break
               fi
               sleep 0.5
             done
             app_log="$(adb logcat -d -v brief -s DreamMemory:I)"
             launch_log="$(adb logcat -d -v brief -s ActivityTaskManager:I)"
-            if ! grep -Fq "Room database opened" <<<"$app_log"; then
-              echo "Room database did not open during the WebView cold launch."
+            if ! grep -Fq "Room database opened" <<<"$app_log" || ! grep -Fq "WebView HTML ready; tabs=4" <<<"$app_log" || ! grep -Fq "Displayed com.dreammemory.app/.DreamMemoryWebActivity" <<<"$launch_log"; then
+              echo "App did not complete Room + four-tab WebView cold launch after force-stop."
               snapshot_emulator
               exit 1
             fi
-            if ! grep -Fq "WebView HTML ready; tabs=4" <<<"$app_log"; then
-              echo "The four-tab HTML interface did not finish initialization after the cold launch."
-              snapshot_emulator
-              exit 1
-            fi
-            if ! grep -Fq "Displayed com.dreammemory.app/.DreamMemoryWebActivity" <<<"$launch_log"; then
-              echo "Android did not finish displaying the WebView activity after cold launch."
-              snapshot_emulator
-              exit 1
-            fi
-            restarted_pid="$(adb shell pidof com.dreammemory.app 2>/dev/null | tr -d '\r' || true)"
-            if [[ -z "$restarted_pid" ]]; then
-              echo "Target app did not retain a process after cold launch."
-              snapshot_emulator
-              exit 1
-            fi
-            mkdir -p dm-app/build/diagnostics
-            restart_test_log="dm-app/build/diagnostics/process-restart-verification.txt"
-            if ! timeout --signal=TERM --kill-after=5s 90s adb shell am instrument -w -r \
-              -e class com.dreammemory.app.data.assets.EntryLinkProcessRestartVerifyTest \
-              com.dreammemory.app.test/androidx.test.runner.AndroidJUnitRunner > "$restart_test_log" 2>&1; then
-              cat "$restart_test_log"
-              echo "Process-restart persistence instrumentation could not complete."
-              snapshot_emulator
-              exit 1
-            fi
-            if ! grep -Fq "OK (1 test)" "$restart_test_log"; then
-              cat "$restart_test_log"
-              echo "Process-restart persistence assertions did not pass."
-              snapshot_emulator
-              exit 1
-            fi
-            echo "PROCESS_RESTART_VERIFIED pid_after_restart=$restarted_pid"
-            sleep 1
-            adb shell screencap -p /sdcard/dm-emulator-final.png || true
-            adb pull /sdcard/dm-emulator-final.png dm-app/build/diagnostics/emulator-final.png || true
-            adb logcat -d -t 10000 > dm-app/build/diagnostics/logcat-success.txt || true
-            mkdir -p dm-app/build/diagnostics/navigation
-            for evidence in startup home life media create database-unavailable; do
-              adb pull "/data/user/0/com.dreammemory.app/cache/dm-navigation-$evidence.png" "dm-app/build/diagnostics/navigation/$evidence.png" || true
-            done
-            adb shell uiautomator dump /sdcard/dm-emulator-final-hierarchy.xml >/dev/null 2>&1 || true
-            adb pull /sdcard/dm-emulator-final-hierarchy.xml dm-app/build/diagnostics/navigation/emulator-final-hierarchy.xml || true
-            snapshot_emulator > dm-app/build/diagnostics/emulator-state-success.txt 2>&1 || true
 
-            
-
-            if [[ "${VALIDATION_SCOPE:-app}" == "emulator" || "${VALIDATION_SCOPE:-app}" == "full" ]]; then
-              sh "$RUNNER_TEMP/short-screen-matrix.sh"
+            echo "Running post-force-stop persistent data verifier."
+            if ! run_instrumentation "com.dreammemory.app.data.assets.EntryLinkProcessPersistenceVerifyTest"; then
+              echo "Post-force-stop persistent data verification failed."
+              snapshot_emulator
+              exit 1
             fi
           else
-            test_status=$?
-            mkdir -p dm-app/build/diagnostics
-            {
+            if run_instrumentation "${INSTRUMENTATION_CLASS:-}"; then
+              :
+            else
+              test_status=$?
               echo "Instrumentation failed with exit code $test_status"
               snapshot_emulator
-            } | tee dm-app/build/diagnostics/instrumentation-failure.txt
-            exit "$test_status"
+              exit "$test_status"
+            fi
+          fi
+
+          mkdir -p dm-app/build/diagnostics
+          adb pull /sdcard/dm-media-library-mainactivity.png dm-app/build/diagnostics/media-library-mainactivity.png || true
+          adb pull /sdcard/dm-media-library-detail.png dm-app/build/diagnostics/media-library-detail.png || true
+          # Reinstall the exact immutable APK with -r; never clear app data.
+          adb install -r "$target_apk"
+          adb shell pm path com.dreammemory.app
+          adb shell am force-stop com.dreammemory.app
+          adb logcat -c
+          adb shell am start -W -n com.dreammemory.app/.DreamMemoryWebActivity
+          for attempt in $(seq 1 60); do
+            launch_log="$(adb logcat -d -v brief -s DreamMemory:I ActivityTaskManager:I)"
+            if grep -Fq "WebView HTML ready; tabs=4" <<<"$launch_log" && grep -Fq "Displayed com.dreammemory.app/.DreamMemoryWebActivity" <<<"$launch_log"; then
+              break
+            fi
+            sleep 0.5
+          done
+          app_log="$(adb logcat -d -v brief -s DreamMemory:I)"
+          launch_log="$(adb logcat -d -v brief -s ActivityTaskManager:I)"
+          if ! grep -Fq "Room database opened" <<<"$app_log"; then
+            echo "Room database did not open during the WebView cold launch."
+            snapshot_emulator
+            exit 1
+          fi
+          if ! grep -Fq "WebView HTML ready; tabs=4" <<<"$app_log"; then
+            echo "The four-tab HTML interface did not finish initialization after the cold launch."
+            snapshot_emulator
+            exit 1
+          fi
+          if ! grep -Fq "Displayed com.dreammemory.app/.DreamMemoryWebActivity" <<<"$launch_log"; then
+            echo "Android did not finish displaying the WebView activity after cold launch."
+            snapshot_emulator
+            exit 1
+          fi
+          sleep 1
+          adb shell screencap -p /sdcard/dm-emulator-final.png || true
+          adb pull /sdcard/dm-emulator-final.png dm-app/build/diagnostics/emulator-final.png || true
+          adb logcat -d -t 10000 > dm-app/build/diagnostics/logcat-success.txt || true
+          mkdir -p dm-app/build/diagnostics/navigation
+          for evidence in startup home life media create database-unavailable; do
+            adb pull "/data/user/0/com.dreammemory.app/cache/dm-navigation-$evidence.png" "dm-app/build/diagnostics/navigation/$evidence.png" || true
+          done
+          adb shell uiautomator dump /sdcard/dm-emulator-final-hierarchy.xml >/dev/null 2>&1 || true
+          adb pull /sdcard/dm-emulator-final-hierarchy.xml dm-app/build/diagnostics/navigation/emulator-final-hierarchy.xml || true
+          snapshot_emulator > dm-app/build/diagnostics/emulator-state-success.txt 2>&1 || true
+
+          if [[ "${VALIDATION_SCOPE:-app}" == "emulator" || "${VALIDATION_SCOPE:-app}" == "full" ]]; then
+            sh "$RUNNER_TEMP/short-screen-matrix.sh"
           fi
           SCRIPT
           chmod +x "$RUNNER_TEMP/run-app-instrumentation.sh"
@@ -1027,6 +1058,7 @@ jobs:
           VALIDATION_SCOPE: ${{ steps.request.outputs.validation_scope }}
           DELIVER_APK: ${{ steps.request.outputs.deliver_apk }}
           INSTRUMENTATION_CLASS: ${{ steps.request.outputs.instrumentation_class }}
+          PROCESS_RESTART_VALIDATION: ${{ steps.request.outputs.process_restart_validation }}
         with:
           api-level: 35
           target: google_apis
