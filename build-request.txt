@@ -1,8 +1,8 @@
 # DreamMemory lightweight Release compile validation
-Request: Compile the Compose app shell while retaining the legacy HTML content activity
+Request: Compile the current HTML launcher while native module migration remains incomplete
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: main
-Source SHA: 1bcbf2ddc3762649945e59f8dd5fe24996512276
+Source SHA: b24aff473ac579786467fa0dacc805f56dd23925
 Expected artifact: compile report only
 Build variant: Release
 Validation scope: app-compile
@@ -12,6 +12,6 @@ Run JVM tests: no
 Deliver APK: no
 
 Validation notes:
-- Verify MainActivity remains the app launcher.
-- Keep DreamMemoryWebActivity available only as a non-launcher HTML content activity.
+- Preserve DreamMemoryWebActivity as the launcher until each module completes native migration and acceptance.
+- Keep MainActivity available as the native migration target, not the active launcher yet.
 - Compile integrated Release Kotlin sources only; no JVM or instrumentation tests.
