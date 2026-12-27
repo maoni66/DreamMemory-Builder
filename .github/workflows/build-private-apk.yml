@@ -946,6 +946,9 @@ jobs:
               snapshot_emulator
               exit 1
             fi
+            mkdir -p dm-app/build/diagnostics/process-restart-seed-results
+            cp -a dm-app/build/outputs/androidTest-results/connected/release/. dm-app/build/diagnostics/process-restart-seed-results/ 2>/dev/null || true
+            cp -a dm-app/build/reports/androidTests/connected/release/. dm-app/build/diagnostics/process-restart-seed-results/reports/ 2>/dev/null || true
 
             # Install with -r only, then kill and relaunch the actual app process.
             # If instrumentation uninstalled the package, this install creates a clean
@@ -954,7 +957,7 @@ jobs:
             adb shell am force-stop com.dreammemory.app
             app_pid=""
             for attempt in $(seq 1 20); do
-              app_pid="$(adb shell pidof com.dreammemory.app 2>/dev/null | tr -d '\\r' || true)"
+              app_pid="$(adb shell pidof com.dreammemory.app 2>/dev/null | tr -d '\r' || true)"
               [[ -z "$app_pid" ]] && break
               sleep 0.25
             done
