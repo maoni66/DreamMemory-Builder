@@ -2,7 +2,7 @@
 Request: Incrementally compile the unified native DreamMemory shell with the integrated Life notebooks, Media shelf/library, Legado and Kazumi source discovery, native reader and playback activities, and Paper workspace
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: main
-Source SHA: 079d94e7c0a828c37f781d13b9b8034c9568bbdb
+Source SHA: 74f76b8995bf46424e684cc97a2e0b0d8a3d8854
 Expected artifact: integrated app compile report
 Build variant: Release
 Validation scope: app-compile
