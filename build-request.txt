@@ -2,17 +2,15 @@
 Request: Build and deliver the current DreamMemory Release APK after successful integrated Kotlin compile
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: main
-Source SHA: 689bcbed1f1d48b7f7ab89b282d9255675f27ad7
-Expected artifact: arm64-v8a Release APK and exact source ZIP
+Source SHA: 74d0606b73d205565705ea2f1a8067ad8acf1896
+Expected artifact: compile report only
 Build variant: Release
-Validation scope: apk
+Validation scope: app-compile
 Instrumentation class:
 JVM test classes:
 Run JVM tests: no
-Deliver APK: yes
+Deliver APK: no
 
 Validation notes:
-- The exact Source SHA passed :dm-app:compileReleaseKotlin in Builder run #1772.
-- Build the integrated minified Release APK for arm64-v8a only.
-- Keep JVM and instrumentation tests separate from routine APK delivery.
-- Verify the produced APK and package metadata, then upload the private delivery artifacts.
+- Verify the unified native shell launcher manifest and Android share routing compile against the exact Source SHA.
+- Do not run JVM or instrumentation tests in this lightweight pass.
