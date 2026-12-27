@@ -1,8 +1,8 @@
 # DreamMemory lightweight Release compile validation
-Request: Compile the restored HTML-shell launcher against the exact DreamMemory source commit
+Request: Compile the Compose app shell while retaining the legacy HTML content activity
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: main
-Source SHA: a473988ae877021f3b2451aa48fe4fc860d0580c
+Source SHA: 1bcbf2ddc3762649945e59f8dd5fe24996512276
 Expected artifact: compile report only
 Build variant: Release
 Validation scope: app-compile
@@ -12,6 +12,6 @@ Run JVM tests: no
 Deliver APK: no
 
 Validation notes:
-- Verify DreamMemoryWebActivity is the launcher and retains Android SEND/SEND_MULTIPLE share routing.
-- Compile integrated Release Kotlin sources only.
-- Do not run JVM or instrumentation tests in this lightweight pass.
+- Verify MainActivity remains the app launcher.
+- Keep DreamMemoryWebActivity available only as a non-launcher HTML content activity.
+- Compile integrated Release Kotlin sources only; no JVM or instrumentation tests.
