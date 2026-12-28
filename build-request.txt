@@ -1,21 +1,22 @@
-# DreamMemory P1 Inbox routing Room validation
-Request: Build minified Release and validate Life, Media, Paper Inbox routing plus attachment reuse
+# DreamMemory P1 Home dashboard and pickup reminder delivery
+Request: Build minified Release APK and validate Home privacy feed, pickup parsing/completion, and Inbox routing
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: work/p0-room-bridge-v1
-Source SHA: 0d5cb9e638a5de4e554ca8c5e9321b13e6c7e16e
-Expected artifact: none
+Source SHA: 84d574a496233bbea5fee30e18a085ce0c6813b9
+Expected artifact: DreamMemory-Home-P1-20261228.apk
 Build variant: Release
 Validation scope: app
-Instrumentation class: com.dreammemory.app.feature.inbox.InboxOrganizerRoutingValidationTest
+Instrumentation class: com.dreammemory.app.feature.inbox.InboxOrganizerRoutingValidationTest,com.dreammemory.app.feature.life.PickupCodeHomeLifecycleValidationTest,com.dreammemory.app.validation.HomeDashboardSmokeTest
 Process restart validation: no
-JVM test classes:
-Run JVM tests: no
-Deliver APK: no
+JVM test classes: com.dreammemory.app.HomeActivityPrivacyPolicyTest
+Run JVM tests: yes
+Deliver APK: yes
 
 Validation notes:
-- Compile minified Release instrumentation tests and execute only InboxOrganizerRoutingValidationTest on Pixel 2 API 35.
-- Verify Life, Media, and Creative routing; repeat the same route and assert that it returns the same destination.
-- Verify repeating new-Life-notebook routing for the same Inbox item and normalized name creates only one notebook.
-- Verify a source attachment is re-used by the new Life entry through a second asset reference; do not copy or delete the source attachment. Test fixture must live under the configured FileProvider cache/inbox-capture root.
-- Validate the integrated HTML route forms and four-tab WebView cold launch as part of the app validation.
-- Do not run the P0 process-restart suite again and do not deliver an APK in this validation pass.
+- Build the exact immutable Source SHA above; do not move or edit source while the build is running.
+- Compile minified Release and Release instrumentation; run the targeted privacy-policy JVM test.
+- Run InboxOrganizerRoutingValidationTest (Life/Media/Creative routes and repeated-trigger idempotency).
+- Run PickupCodeHomeLifecycleValidationTest (pending visibility, completion, and expiry filtering).
+- Run HomeDashboardSmokeTest (real Home date/four tabs/no duplicate stats, private Life record excluded from Home but retained in Life, pasted pickup text parsing, Room save, checkbox completion and Home exit).
+- Install and cold-launch the Release app on the fixed Pixel 2 API 35 emulator; capture Home evidence.
+- Deliver the Release APK; do not rerun the P0 cross-process persistence suite in this pass.
