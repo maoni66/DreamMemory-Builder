@@ -1,9 +1,9 @@
-# DreamMemory P1 Home temporary reminders and bridge-corrected delivery
-Request: Build the updated Home reminder dashboard from the pinned source and run focused Home validation
+# DreamMemory Home compact quick-tools delivery
+Request: Build Home compact quick-tools row and validate the pinned Home source
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: work/p0-room-bridge-v1
-Source SHA: 717b2005a31d91e658fd9240e3898f89cdb99b38
-Expected artifact: DreamMemory-Home-20261228-r3.apk
+Source SHA: 95e873a9174ef5fc31f1e9e2103429afd69d9b17
+Expected artifact: DreamMemory-Home-20261228-r4.apk
 Build variant: Release
 Validation scope: app
 Instrumentation class: com.dreammemory.app.data.local.EntryLinkMigrationBackfillTest,com.dreammemory.app.feature.inbox.InboxOrganizerRoutingValidationTest,com.dreammemory.app.feature.life.PickupCodeHomeLifecycleValidationTest,com.dreammemory.app.feature.life.TemporaryReminderDaoTest,com.dreammemory.app.validation.HomeDashboardSmokeTest
@@ -13,6 +13,14 @@ Run JVM tests: yes
 Deliver APK: yes
 
 Validation notes:
+- Pin and build the exact immutable Source SHA above.
+- Verify Home has compact Tarot, Comparison and Big Text Board shortcuts; Comparison and Big Text Board open their existing screens; Tarot shortcut routes to Life because the dedicated Tarot tool screen is not yet implemented.
+- Verify Home date, four tabs, private Life/Paper exclusion, generic reminder paste parsing, default seven-day expiry, Room save/check-off, pickup code/station/location parsing, stable save and completion.
+- Run the targeted JVM policy and pickup parser tests.
+- Install and cold-launch the Release app on fixed Pixel 2 API 35 emulator; capture Home evidence and verify no startup failure.
+- Previous run #1808 built the Release APK and passed JVM tests, but instrumentation could not run because emulator-5554 stayed offline and the device never came online. Diagnose emulator availability before treating the next run as passed.
+- Deliver the Release APK only after the exact source is built; do not claim emulator verification if the device remains offline.
+
 - Pin and build the exact immutable Source SHA above; do not move or edit this source snapshot during the run.
 - Compile minified Release and Release instrumentation; run the targeted JVM policy and pickup parser tests.
 - Verify Migration 3→4 module backfill and Inbox Life/Media/Creative routing with repeated-trigger target reuse.
