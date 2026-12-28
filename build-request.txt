@@ -2,7 +2,7 @@
 Request: Build minified Release and validate Life, Media, Paper Inbox routing plus attachment reuse
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: work/p0-room-bridge-v1
-Source SHA: 676a4118ee2747b5e87ca9229cdb63161fdb42db
+Source SHA: 0d5cb9e638a5de4e554ca8c5e9321b13e6c7e16e
 Expected artifact: none
 Build variant: Release
 Validation scope: app
@@ -14,7 +14,8 @@ Deliver APK: no
 
 Validation notes:
 - Compile minified Release instrumentation tests and execute only InboxOrganizerRoutingValidationTest on Pixel 2 API 35.
-- Verify Inbox text routes into an existing Life notebook, creates a Media library work, and creates a Creative Paper project.
-- Verify a source attachment is re-used by the new Life entry through a second asset reference; do not copy or delete the source attachment.
+- Verify Life, Media, and Creative routing; repeat the same route and assert that it returns the same destination.
+- Verify repeating new-Life-notebook routing for the same Inbox item and normalized name creates only one notebook.
+- Verify a source attachment is re-used by the new Life entry through a second asset reference; do not copy or delete the source attachment. Test fixture must live under the configured FileProvider cache/inbox-capture root.
 - Validate the integrated HTML route forms and four-tab WebView cold launch as part of the app validation.
 - Do not run the P0 process-restart suite again and do not deliver an APK in this validation pass.
