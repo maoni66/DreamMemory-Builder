@@ -1,11 +1,11 @@
-# DreamMemory P1 Home dashboard HTML asset validation
-Request: Validate P1 Home real-data dashboard, removal of seeded demo content, and HTML asset integration
+# DreamMemory P1 Inbox routing production Kotlin compile
+Request: Compile the pinned P1 Inbox Organizer Bridge and Room-backed routing handlers
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: work/p0-room-bridge-v1
-Source SHA: fa01626b4d7d5d6fdec0cbe8f065b904c5cc9231
+Source SHA: 46efc7c38cadf9580e8b28983308b3eea4618f3b
 Expected artifact: none
 Build variant: Release
-Validation scope: html-assets
+Validation scope: app-compile
 Instrumentation class:
 Process restart validation: no
 JVM test classes:
@@ -13,7 +13,6 @@ Run JVM tests: no
 Deliver APK: no
 
 Validation notes:
-- Validate only the pinned Source SHA and merge the integrated Release HTML/static assets.
-- This is an HTML-only P1 dashboard batch; do not run emulator/instrumentation or deliver APK.
-- Home dashboard counts and recent activity must be derived from Room-backed Inbox and Life snapshots; no seeded demo pickups or Life records.
-- Keep the four root tabs and the native Room/Bridge data boundary unchanged.
+- Run the incremental integrated Release Kotlin compile only for this production Bridge batch.
+- Do not run emulator/instrumentation or deliver an APK in this lightweight pass.
+- The next separate app validation will compile and execute InboxOrganizerRoutingValidationTest on Pixel 2 API 35.
