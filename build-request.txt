@@ -10,6 +10,7 @@ Instrumentation class: com.dreammemory.app.data.local.EntryLinkMigrationBackfill
 Process restart validation: yes
 JVM test classes:
 Run JVM tests: no
+Instrumentation runner: direct adb am instrument (do not invoke connectedReleaseAndroidTest after seeding)
 Deliver APK: no
 
 Validation notes:
