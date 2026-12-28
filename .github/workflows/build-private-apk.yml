@@ -919,23 +919,40 @@ jobs:
             exit 1
           }
 
-          test_args=()
-          if [[ -n "${INSTRUMENTATION_CLASS:-}" ]]; then
-            echo "Running targeted instrumentation selector: $INSTRUMENTATION_CLASS"
-            test_args+=("-Pandroid.testInstrumentationRunnerArguments.class=$INSTRUMENTATION_CLASS")
-          else
-            echo "Running the complete instrumentation suite."
-          fi
-          # The instrumentation target must remain debug-signed even when the
-          # separate delivery artifact is intentionally left unsigned.
-          test_gradle_args=("-Pdm.emulatorSigning=true")
+          # Run the prebuilt instrumentation APK directly. Re-running Gradle's
+          # connectedReleaseAndroidTest between seed and verify may uninstall the
+          # target package, deleting the very app data this test must preserve.
+          gradle :dm-app:assembleReleaseAndroidTest -Pdm.emulatorSigning=true --no-configuration-cache --stacktrace --console=plain
+          test_apk="$(find dm-app/build/outputs/apk -type f -path '*/androidTest/release/*.apk' -print -quit)"
+          test -s "$test_apk" || { echo "Release instrumentation APK missing"; exit 1; }
+          aapt_bin="$(find "$ANDROID_HOME/build-tools" -type f -name aapt -print -quit)"
+          test_package="$("$aapt_bin" dump badging "$test_apk" | awk -F"'" '/^package:/ {print $2; exit}')"
+          test -n "$test_package" || { echo "Could not read instrumentation APK package name"; exit 1; }
+          adb install -r "$test_apk"
+          instrumentation_component="$(adb shell pm list instrumentation | tr -d '\\r' | sed -n 's/^instrumentation:\\([^ ]*\\) (target=com\\.dreammemory\\.app).*/\\1/p' | grep -F "$test_package" | head -n 1)"
+          test -n "$instrumentation_component" || {
+            echo "Could not find installed instrumentation runner for $test_package"
+            adb shell pm list instrumentation
+            exit 1
+          }
+          echo "Installed test package: $test_package"
+          echo "Instrumentation component: $instrumentation_component"
           run_instrumentation() {
             local selector="$1"
             local args=()
             if [[ -n "$selector" ]]; then
-              args+=("-Pandroid.testInstrumentationRunnerArguments.class=$selector")
+              args+=(-e class "$selector")
             fi
-            timeout --signal=TERM --kill-after=30s 12m gradle :dm-app:connectedReleaseAndroidTest "${args[@]}" "${test_gradle_args[@]}" --rerun-tasks --no-configuration-cache --stacktrace --console=plain
+            local output
+            if ! output="$(timeout --signal=TERM --kill-after=30s 12m adb shell am instrument -w -r "${args[@]}" "$instrumentation_component" 2>&1)"; then
+              printf '%s\\n' "$output"
+              return 1
+            fi
+            printf '%s\\n' "$output"
+            grep -Eq 'OK \\([0-9]+ tests?\\)' <<<"$output" || {
+              echo "Instrumentation runner did not report a passing test summary."
+              return 1
+            }
           }
 
           if [[ "${PROCESS_RESTART_VALIDATION:-no}" == "yes" ]]; then
