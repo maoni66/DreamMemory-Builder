@@ -1,18 +1,20 @@
-# DreamMemory P1 Inbox routing production Kotlin compile
-Request: Compile the pinned P1 Inbox Organizer Bridge and Room-backed routing handlers
+# DreamMemory P1 Inbox routing Room validation
+Request: Build minified Release and validate Life, Media, Paper Inbox routing plus attachment reuse
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: work/p0-room-bridge-v1
-Source SHA: 46efc7c38cadf9580e8b28983308b3eea4618f3b
+Source SHA: 676a4118ee2747b5e87ca9229cdb63161fdb42db
 Expected artifact: none
 Build variant: Release
-Validation scope: app-compile
-Instrumentation class:
+Validation scope: app
+Instrumentation class: com.dreammemory.app.feature.inbox.InboxOrganizerRoutingValidationTest
 Process restart validation: no
 JVM test classes:
 Run JVM tests: no
 Deliver APK: no
 
 Validation notes:
-- Run the incremental integrated Release Kotlin compile only for this production Bridge batch.
-- Do not run emulator/instrumentation or deliver an APK in this lightweight pass.
-- The next separate app validation will compile and execute InboxOrganizerRoutingValidationTest on Pixel 2 API 35.
+- Compile minified Release instrumentation tests and execute only InboxOrganizerRoutingValidationTest on Pixel 2 API 35.
+- Verify Inbox text routes into an existing Life notebook, creates a Media library work, and creates a Creative Paper project.
+- Verify a source attachment is re-used by the new Life entry through a second asset reference; do not copy or delete the source attachment.
+- Validate the integrated HTML route forms and four-tab WebView cold launch as part of the app validation.
+- Do not run the P0 process-restart suite again and do not deliver an APK in this validation pass.
