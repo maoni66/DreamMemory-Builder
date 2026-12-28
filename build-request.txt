@@ -18,6 +18,6 @@ Validation notes:
 - Install the exact pinned Release APK on the Builder Pixel 2 API 35 emulator.
 - Import a content:// URI through FileProvider, persist the attachment, create an entry_links row, close and reopen Room, and verify asset bytes plus relationship coordinates.
 - Verify cold launch reaches the actual four-tab DOM state; the Android activity must log the four-tab readiness marker only after querying the rendered .dock-item[data-tab] elements.
-- Seed a persistent asset and entry_links row in the real app database, then Builder must force-stop the target process, verify pidof is empty, cold-launch the activity, and run EntryLinkProcessPersistenceVerifyTest using replacement-only install (-r) and never clearing app data.
+- Seed a persistent asset and entry_links row in the real app database, then Builder must install the Release instrumentation APK once and invoke AndroidJUnitRunner directly with adb for both seed and verify. Do not call connectedReleaseAndroidTest between them because Gradle may uninstall/reinstall the target package and erase app data. Force-stop the target process between seed and verify, verify pidof is empty, cold-launch the activity, and confirm the real app database and attachment survive.
 - Verify the test Life record, relation and asset database row can be deleted while the physical private attachment remains readable; remove the physical test file only after the assertion.
 - No unrelated product-module work.
