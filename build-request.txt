@@ -1,24 +1,19 @@
-# DreamMemory entry_links migration and AssetRepository runtime verification
-Request: Validate migration, attachment/link persistence, actual force-stop process restart, deletion-with-file-retained behavior, and four-tab WebView cold launch
+# DreamMemory P1 Home dashboard HTML asset validation
+Request: Validate P1 Home real-data dashboard, removal of seeded demo content, and HTML asset integration
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: work/p0-room-bridge-v1
-Source SHA: 4a668ca638aa884541f9e81cf93e81f6fac351f8
+Source SHA: f51fa12703f0d9cdc079bd235a9bbd3213e6d03e
 Expected artifact: none
 Build variant: Release
-Validation scope: app
-Instrumentation class: com.dreammemory.app.data.local.EntryLinkMigrationBackfillTest,com.dreammemory.app.data.assets.EntryLinkAssetRoundTripTest
-Process restart validation: yes
+Validation scope: html-assets
+Instrumentation class:
+Process restart validation: no
 JVM test classes:
 Run JVM tests: no
-Instrumentation runner: direct adb am instrument (do not invoke connectedReleaseAndroidTest after seeding)
 Deliver APK: no
 
 Validation notes:
-- Only validate the entry_links migration and AssetRepository attachment round-trip path.
-- Verify 1->2->3->4 migration with old relation rows and module backfill.
-- Install the exact pinned Release APK on the Builder Pixel 2 API 35 emulator.
-- Import a content:// URI through FileProvider, persist the attachment, create an entry_links row, close and reopen Room, and verify asset bytes plus relationship coordinates.
-- Verify cold launch reaches the actual four-tab DOM state; the Android activity must log the four-tab readiness marker only after querying the rendered .dock-item[data-tab] elements.
-- Seed a persistent asset and entry_links row in the real app database, then Builder must install the Release instrumentation APK once and invoke AndroidJUnitRunner directly with adb for both seed and verify. Do not call connectedReleaseAndroidTest between them because Gradle may uninstall/reinstall the target package and erase app data. Force-stop the target process between seed and verify, verify pidof is empty, cold-launch the activity, and confirm the real app database and attachment survive.
-- Verify the test Life record, relation and asset database row can be deleted while the physical private attachment remains readable; remove the physical test file only after the assertion.
-- No unrelated product-module work.
+- Validate only the pinned Source SHA and merge the integrated Release HTML/static assets.
+- This is an HTML-only P1 dashboard batch; do not run emulator/instrumentation or deliver APK.
+- Home dashboard counts and recent activity must be derived from Room-backed Inbox and Life snapshots; no seeded demo pickups or Life records.
+- Keep the four root tabs and the native Room/Bridge data boundary unchanged.
