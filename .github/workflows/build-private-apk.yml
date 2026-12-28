@@ -453,7 +453,7 @@ jobs:
           test -s "$arm64_apk" || { echo "Missing arm64-v8a APK"; exit 1; }
           echo "=== arm64-v8a delivery APK ==="
           stat -c '%n %s bytes' "$arm64_apk"
-          arm64_abis="$(unzip -Z1 "$arm64_apk" | awk -F/ '$1=="lib" {print $2}' | sort -u | tr '\\n' ' ')"
+          arm64_abis="$(unzip -Z1 "$arm64_apk" | awk -F/ '$1=="lib" {print $2}' | sort -u | tr '\n' ' ')"
           echo "arm64 APK native ABIs: $arm64_abis"
           [[ "$arm64_abis" == "arm64-v8a " || "$arm64_abis" == "arm64-v8a" ]] || { echo "arm64 APK contains unexpected ABI libraries"; exit 1; }
 
@@ -929,7 +929,7 @@ jobs:
           test_package="$("$aapt_bin" dump badging "$test_apk" | awk -F"'" '/^package:/ {print $2; exit}')"
           test -n "$test_package" || { echo "Could not read instrumentation APK package name"; exit 1; }
           adb install -r "$test_apk"
-          instrumentation_component="$(adb shell pm list instrumentation | tr -d '\\r' | sed -n 's/^instrumentation:\\([^ ]*\\) (target=com\\.dreammemory\\.app).*/\\1/p' | grep -F "$test_package" | head -n 1)"
+          instrumentation_component="$(adb shell pm list instrumentation | tr -d '\r' | sed -n 's/^instrumentation:\([^ ]*\) (target=com\.dreammemory\.app).*/\1/p' | grep -F "$test_package" | head -n 1)"
           test -n "$instrumentation_component" || {
             echo "Could not find installed instrumentation runner for $test_package"
             adb shell pm list instrumentation
@@ -945,11 +945,11 @@ jobs:
             fi
             local output
             if ! output="$(timeout --signal=TERM --kill-after=30s 12m adb shell am instrument -w -r "${args[@]}" "$instrumentation_component" 2>&1)"; then
-              printf '%s\\n' "$output"
+              printf '%s\n' "$output"
               return 1
             fi
-            printf '%s\\n' "$output"
-            grep -Eq 'OK \\([0-9]+ tests?\\)' <<<"$output" || {
+            printf '%s\n' "$output"
+            grep -Eq 'OK \([0-9]+ tests?\)' <<<"$output" || {
               echo "Instrumentation runner did not report a passing test summary."
               return 1
             }
@@ -1096,7 +1096,7 @@ jobs:
           # The action invokes each hook line in a separate /usr/bin/sh process.
           # Keep the entire setup in one Bash invocation so conditionals/functions retain scope.
           pre-emulator-launch-script: |
-            bash -c 'set -euo pipefail; AVD_HOME="${ANDROID_AVD_HOME:-$HOME/.android/avd}"; AVD_CONFIG="$(find "$HOME/.android" -type f -path "*/test.avd/config.ini" -print -quit 2>/dev/null || true)"; test -n "$AVD_CONFIG" || { echo "Could not locate generated test AVD config (AVD_HOME=$AVD_HOME)" >&2; exit 1; }; for pair in hw.sensor.accelerometer=no hw.ramSize=2048 vm.heapSize=256 hw.cpu.ncore=2 hw.gpu.enabled=yes hw.gpu.mode=swiftshader_indirect; do key="${pair%%=*}"; value="${pair#*=}"; if grep -q "^$key=" "$AVD_CONFIG"; then sed -i "s/^$key=.*/$key=$value/" "$AVD_CONFIG"; else printf "\\n%s=%s\\n" "$key" "$value" >> "$AVD_CONFIG"; fi; done; echo "Configured strict Pixel 2 AVD:"; grep -E "^(hw.sensor.accelerometer|hw.ramSize|vm.heapSize|hw.cpu.ncore|hw.gpu.enabled|hw.gpu.mode)=" "$AVD_CONFIG"'
+            bash -c 'set -euo pipefail; AVD_HOME="${ANDROID_AVD_HOME:-$HOME/.android/avd}"; AVD_CONFIG="$(find "$HOME/.android" -type f -path "*/test.avd/config.ini" -print -quit 2>/dev/null || true)"; test -n "$AVD_CONFIG" || { echo "Could not locate generated test AVD config (AVD_HOME=$AVD_HOME)" >&2; exit 1; }; for pair in hw.sensor.accelerometer=no hw.ramSize=2048 vm.heapSize=256 hw.cpu.ncore=2 hw.gpu.enabled=yes hw.gpu.mode=swiftshader_indirect; do key="${pair%%=*}"; value="${pair#*=}"; if grep -q "^$key=" "$AVD_CONFIG"; then sed -i "s/^$key=.*/$key=$value/" "$AVD_CONFIG"; else printf "\n%s=%s\n" "$key" "$value" >> "$AVD_CONFIG"; fi; done; echo "Configured strict Pixel 2 AVD:"; grep -E "^(hw.sensor.accelerometer|hw.ramSize|vm.heapSize|hw.cpu.ncore|hw.gpu.enabled|hw.gpu.mode)=" "$AVD_CONFIG"'
 
 
       - name: Capture host diagnostics when app emulator step fails
@@ -1404,9 +1404,9 @@ jobs:
           test -n "${DM_RELEASE_CERT_SHA256:-}" || { echo "Missing pinned production certificate SHA-256"; exit 1; }
           "$apksigner" sign --ks "$keystore" --ks-key-alias "$KEY_ALIAS" --ks-pass "pass:$STORE_PASSWORD" --key-pass "pass:$KEY_PASSWORD" "$apk"
           verify_output="$("$apksigner" verify --verbose --print-certs "$apk" 2>&1)"
-          printf '%s\\n' "$verify_output"
+          printf '%s\n' "$verify_output"
           expected_cert_sha="$(printf '%s' "$DM_RELEASE_CERT_SHA256" | tr -d ':[:space:]' | tr '[:lower:]' '[:upper:]')"
-          actual_cert_sha="$(printf '%s\\n' "$verify_output" | awk -F': ' '/certificate SHA-256 digest:/ {gsub(/[^0-9A-Fa-f]/, "", $2); print toupper($2); exit}')"
+          actual_cert_sha="$(printf '%s\n' "$verify_output" | awk -F': ' '/certificate SHA-256 digest:/ {gsub(/[^0-9A-Fa-f]/, "", $2); print toupper($2); exit}')"
           test -n "$actual_cert_sha" || { echo "Could not read APK signing certificate SHA-256"; exit 1; }
           if [[ "$actual_cert_sha" != "$expected_cert_sha" ]]; then
             echo "Release signing certificate fingerprint mismatch; refusing publication."
