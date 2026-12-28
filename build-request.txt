@@ -1,8 +1,8 @@
-# DreamMemory standalone Tarot compile verification
-Request: Compile-check the current Tarot integration on the exact source revision
+# DreamMemory Home polish compile verification
+Request: Incrementally compile Home search entry and lighter inbox presentation on the exact source revision
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: work/p0-room-bridge-v1
-Source SHA: 86648fbee4ad8ee33077a9de1f80613bc1b96d4b
+Source SHA: 7100fe042cea8ad86265321bab8a621d2b789343
 Expected artifact: none
 Build variant: Kotlin Release compile
 Validation scope: app-compile
@@ -15,5 +15,5 @@ Deliver APK: no
 Validation notes:
 - Verify the exact immutable Source SHA above.
 - Run only :dm-app:compileReleaseKotlin; do not assemble APK or start emulator/instrumentation.
-- This is a lightweight compile check for the standalone Tarot screen and Home routing.
+- This is a lightweight compile check before the user-facing Release APK build.
 - Do not modify the pinned source during this build.
