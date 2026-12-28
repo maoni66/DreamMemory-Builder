@@ -1,19 +1,19 @@
-# DreamMemory Home polish compile verification
-Request: Incrementally compile Home search entry and lighter inbox presentation on the exact source revision
+# DreamMemory Home Release APK delivery
+Request: Build and deliver the signed Release APK from the exact source revision that passed lightweight Kotlin compilation
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: work/p0-room-bridge-v1
 Source SHA: 7100fe042cea8ad86265321bab8a621d2b789343
-Expected artifact: none
-Build variant: Kotlin Release compile
-Validation scope: app-compile
+Expected artifact: signed arm64-v8a Release APK and exact source ZIP
+Build variant: Release APK
+Validation scope: apk
 Instrumentation class:
 Process restart validation: no
 JVM test classes:
 Run JVM tests: no
-Deliver APK: no
+Deliver APK: yes
 
 Validation notes:
 - Verify the exact immutable Source SHA above.
-- Run only :dm-app:compileReleaseKotlin; do not assemble APK or start emulator/instrumentation.
-- This is a lightweight compile check before the user-facing Release APK build.
+- Build only the production Release APK for arm64-v8a; no instrumentation or emulator tests.
+- Apply the configured stable production signing identity and verify its certificate fingerprint before publishing the private test release.
 - Do not modify the pinned source during this build.
