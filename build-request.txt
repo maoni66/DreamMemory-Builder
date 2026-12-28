@@ -2,7 +2,7 @@
 Request: Validate P1 Home real-data dashboard, removal of seeded demo content, and HTML asset integration
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: work/p0-room-bridge-v1
-Source SHA: f51fa12703f0d9cdc079bd235a9bbd3213e6d03e
+Source SHA: fa01626b4d7d5d6fdec0cbe8f065b904c5cc9231
 Expected artifact: none
 Build variant: Release
 Validation scope: html-assets
