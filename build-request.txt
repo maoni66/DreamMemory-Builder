@@ -1,22 +1,23 @@
-# DreamMemory P1 Home dashboard and pickup reminder delivery
-Request: Build minified Release APK and validate Home privacy feed, pickup parsing/completion, and Inbox routing
+# DreamMemory P1 Home temporary reminders and bridge-corrected delivery
+Request: Build the latest minified Release APK and validate Home privacy, reminder parsing/lifecycle, Migration 3→4 and Inbox route idempotency
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: work/p0-room-bridge-v1
-Source SHA: 84d574a496233bbea5fee30e18a085ce0c6813b9
-Expected artifact: DreamMemory-Home-P1-20261228.apk
+Source SHA: c87ac3fc0480539b84d2d3c1c51fcfb1884c4bfb
+Expected artifact: DreamMemory-Home-P1-20261228-r2.apk
 Build variant: Release
 Validation scope: app
-Instrumentation class: com.dreammemory.app.feature.inbox.InboxOrganizerRoutingValidationTest,com.dreammemory.app.feature.life.PickupCodeHomeLifecycleValidationTest,com.dreammemory.app.validation.HomeDashboardSmokeTest
+Instrumentation class: com.dreammemory.app.data.local.EntryLinkMigrationBackfillTest,com.dreammemory.app.feature.inbox.InboxOrganizerRoutingValidationTest,com.dreammemory.app.feature.life.PickupCodeHomeLifecycleValidationTest,com.dreammemory.app.feature.life.TemporaryReminderDaoTest,com.dreammemory.app.validation.HomeDashboardSmokeTest
 Process restart validation: no
-JVM test classes: com.dreammemory.app.HomeActivityPrivacyPolicyTest
+JVM test classes: com.dreammemory.app.HomeActivityPrivacyPolicyTest,com.dreammemory.app.feature.life.PickupCodeTextParserTest
 Run JVM tests: yes
 Deliver APK: yes
 
 Validation notes:
-- Build the exact immutable Source SHA above; do not move or edit source while the build is running.
-- Compile minified Release and Release instrumentation; run the targeted privacy-policy JVM test.
-- Run InboxOrganizerRoutingValidationTest (Life/Media/Creative routes and repeated-trigger idempotency).
-- Run PickupCodeHomeLifecycleValidationTest (pending visibility, completion, and expiry filtering).
-- Run HomeDashboardSmokeTest (real Home date/four tabs/no duplicate stats, private Life record excluded from Home but retained in Life, pasted pickup text parsing, Room save, checkbox completion and Home exit).
-- Install and cold-launch the Release app on the fixed Pixel 2 API 35 emulator; capture Home evidence.
-- Deliver the Release APK; do not rerun the P0 cross-process persistence suite in this pass.
+- Pin and build the exact immutable Source SHA above; do not move or edit this source snapshot during the run.
+- Compile minified Release and Release instrumentation; run the targeted JVM policy and pickup parser tests.
+- Verify Migration 3→4 module backfill and Inbox Life/Media/Creative routing with repeated-trigger target reuse.
+- Verify generic reminder expiry/completion/same-ID save behavior and pickup pending/completion/expiry behavior.
+- HomeDashboardSmokeTest must confirm the native ping response reaches the object callback and sets DMNativeReady, then cover Home date/four tabs/no duplicate stats, private Life/Paper exclusion, generic reminder multi-line paste parsing, default seven-day expiry, Room save/check-off, pickup code/station/location parsing, stable save and completion.
+- Install and cold-launch the Release app on the fixed Pixel 2 API 35 emulator; capture Home evidence and verify no startup failure.
+- Deliver the Release APK. Do not rerun the P0 cross-process persistence suite in this pass; it already passed on #1800.
+- Previous #1806 failed two new Home smoke tests because the legacy response callback received a quoted JSON string. This source includes the correction in commit 6ad0918b14902722393291b5b4a4e96cbb89aa6c.
