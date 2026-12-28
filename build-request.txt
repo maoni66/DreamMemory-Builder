@@ -1,9 +1,9 @@
 # DreamMemory P1 Home temporary reminders and bridge-corrected delivery
-Request: Build the latest minified Release APK and validate Home privacy, reminder parsing/lifecycle, Migration 3→4 and Inbox route idempotency
+Request: Build the updated Home reminder dashboard from the pinned source and run focused Home validation
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: work/p0-room-bridge-v1
-Source SHA: c87ac3fc0480539b84d2d3c1c51fcfb1884c4bfb
-Expected artifact: DreamMemory-Home-P1-20261228-r2.apk
+Source SHA: 717b2005a31d91e658fd9240e3898f89cdb99b38
+Expected artifact: DreamMemory-Home-20261228-r3.apk
 Build variant: Release
 Validation scope: app
 Instrumentation class: com.dreammemory.app.data.local.EntryLinkMigrationBackfillTest,com.dreammemory.app.feature.inbox.InboxOrganizerRoutingValidationTest,com.dreammemory.app.feature.life.PickupCodeHomeLifecycleValidationTest,com.dreammemory.app.feature.life.TemporaryReminderDaoTest,com.dreammemory.app.validation.HomeDashboardSmokeTest
