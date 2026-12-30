@@ -2,7 +2,7 @@
 Request: Build and deliver the signed Release APK from the exact pinned Life-complete source revision for user acceptance
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: v2-clean
-Source SHA: 5d932e0ec8b5f9163678c82e2cd46177fa5576ad
+Source SHA: a7932f146b02c908ec1855240961b4af8e786670
 Expected artifact: signed arm64-v8a Release APK and exact source ZIP
 Build variant: Release APK
 Validation scope: apk
@@ -14,6 +14,7 @@ Deliver APK: yes
 
 Validation notes:
 - Verify the exact immutable Source SHA above; do not build a moving branch head.
+- Source build configuration includes android.useAndroidX=true for Room 2.8.5.
 - Build only the production Release APK for arm64-v8a; skip instrumentation and emulator tests.
 - Apply the configured stable production signing identity and verify its certificate fingerprint before publishing the private test release.
 - Use the updated Builder workflow that detects the single :app module and its committed Gradle 8.13 wrapper.
