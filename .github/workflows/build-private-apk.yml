@@ -341,7 +341,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          if [ -x ./gradlew ]; then
+          if [ -f ./gradlew ]; then
             chmod +x ./gradlew
             GRADLE=./gradlew
           else
@@ -435,7 +435,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          if [ -x ./gradlew ]; then
+          if [ -f ./gradlew ]; then
             chmod +x ./gradlew
             GRADLE=./gradlew
           else
