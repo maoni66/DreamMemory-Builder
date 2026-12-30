@@ -127,16 +127,20 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python3 - <<'PY'
-          from pathlib import Path
-          p = Path("dm-app/build.gradle.kts")
-          text = p.read_text()
-          old = 'include("arm64-v8a", "x86_64")'
-          if old not in text:
-              raise SystemExit("Expected ABI split declaration not found")
-          p.write_text(text.replace(old, 'include("arm64-v8a")', 1))
-          print("Delivery-only build override: arm64-v8a")
-          PY
+          if [ -d dm-app ]; then
+            python3 - <<'PY'
+            from pathlib import Path
+            p = Path("dm-app/build.gradle.kts")
+            text = p.read_text()
+            old = 'include("arm64-v8a", "x86_64")'
+            if old not in text:
+                raise SystemExit("Expected legacy dm-app ABI split declaration not found")
+            p.write_text(text.replace(old, 'include("arm64-v8a")', 1))
+            print("Delivery-only build override: arm64-v8a")
+            PY
+          else
+            echo "Single :app module detected; no ABI split configuration to narrow."
+          fi
 
       - name: Capture committed Room schema snapshots
         shell: bash
@@ -191,8 +195,8 @@ jobs:
             **/gradle-wrapper.properties
             gradle/libs.versions.toml
 
-      - name: Set up Gradle 9.4.1 (source repository has no Gradle Wrapper)
-        if: steps.request.outputs.needs_build == 'true' && steps.request.outputs.validation_scope != 'database'
+      - name: Set up Gradle 9.4.1 (legacy source repositories without a Gradle Wrapper)
+        if: steps.request.outputs.needs_build == 'true' && steps.request.outputs.validation_scope != 'database' && hashFiles('gradlew') == ''
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: 9.4.1
@@ -346,9 +350,16 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          if ! gradle :dm-app:checkDebugDuplicateClasses --no-configuration-cache --stacktrace --info --console=plain; then
+          if [ -x ./gradlew ]; then
+            chmod +x ./gradlew
+            GRADLE=./gradlew
+          else
+            GRADLE=gradle
+          fi
+          if [ -d dm-app ]; then MODULE=dm-app; else MODULE=app; fi
+          if ! "$GRADLE" ":$MODULE:checkDebugDuplicateClasses" --no-configuration-cache --stacktrace --info --console=plain; then
             echo "Duplicate-class task failed; capturing the resolved debug runtime dependency graph."
-            gradle :dm-app:dependencies --configuration debugRuntimeClasspath --no-configuration-cache --console=plain || true
+            "$GRADLE" ":$MODULE:dependencies" --configuration debugRuntimeClasspath --no-configuration-cache --console=plain || true
             exit 1
           fi
 
@@ -428,42 +439,69 @@ jobs:
           wait "$gradle_pid"
 
       - name: Build release APK for delivery (never publish Debug variant)
-        if: steps.request.outputs.needs_build == 'true' && steps.request.outputs.validation_scope != 'database' && steps.request.outputs.validation_scope != 'life-domain' && steps.request.outputs.validation_scope != 'life-feature' && steps.request.outputs.validation_scope != 'life-app' && steps.request.outputs.validation_scope != 'app-compile' && steps.request.outputs.validation_scope != 'html-assets'
+        if: steps.request.outputs.needs_build == 'true' && steps.request.outputs.validation_scope != 'database' && steps.request.outputs.validation_scope != 'life-domain' && steps.request.outputs.validation_scope != 'life-feature' && steps.request.outputs.validation_scope != 'app-compile' && steps.request.outputs.validation_scope != 'html-assets'
         timeout-minutes: 60
         shell: bash
         run: |
           set -euo pipefail
+          if [ -x ./gradlew ]; then
+            chmod +x ./gradlew
+            GRADLE=./gradlew
+          else
+            GRADLE=gradle
+          fi
           if [[ "${{ steps.request.outputs.validation_scope }}" == "app" || "${{ steps.request.outputs.validation_scope }}" == "emulator" || "${{ steps.request.outputs.validation_scope }}" == "full" ]] && [[ "${{ steps.request.outputs.deliver_apk }}" != "yes" ]]; then
             echo "Building a debug-signed Release variant for emulator validation only."
-            gradle :dm-app:assembleRelease -Pdm.emulatorSigning=true --no-configuration-cache --stacktrace --console=plain
+            "$GRADLE" :dm-app:assembleRelease -Pdm.emulatorSigning=true --no-configuration-cache --stacktrace --console=plain
+          elif [ -d dm-app ]; then
+            "$GRADLE" :dm-app:assembleRelease --no-configuration-cache --stacktrace --console=plain
           else
-            gradle :dm-app:assembleRelease --no-configuration-cache --stacktrace --console=plain
+            "$GRADLE" :app:assembleRelease --no-configuration-cache --stacktrace --console=plain
           fi
-          arm64_apk="$(find dm-app/build/outputs/apk/release -maxdepth 1 -type f -name '*arm64-v8a*.apk' -print -quit)"
-          test -s "$arm64_apk" || { echo "Release arm64 APK missing"; exit 1; }
+          if [ -d dm-app ]; then
+            release_apk="$(find dm-app/build/outputs/apk/release -maxdepth 1 -type f -name '*arm64-v8a*.apk' -print -quit)"
+          else
+            release_apk="$(find app/build/outputs/apk/release -maxdepth 1 -type f -name '*.apk' -print -quit)"
+          fi
+          test -s "$release_apk" || { echo "Release APK missing"; exit 1; }
           echo "Release APK ready for isolated production-key signing:"
-          stat -c '%n %s bytes' "$arm64_apk"
+          stat -c '%n %s bytes' "$release_apk"
 
       - name: Verify ABI split outputs and report install package sizes
         if: steps.request.outputs.needs_build == 'true' && steps.request.outputs.validation_scope != 'database' && steps.request.outputs.validation_scope != 'life-domain' && steps.request.outputs.validation_scope != 'life-feature' && steps.request.outputs.validation_scope != 'life-app' && steps.request.outputs.validation_scope != 'app-compile' && steps.request.outputs.validation_scope != 'html-assets'
         shell: bash
         run: |
           set -euo pipefail
-          arm64_apk="$(find dm-app/build/outputs/apk/release -maxdepth 1 -type f -name '*arm64-v8a*.apk' -print -quit)"
-          test -s "$arm64_apk" || { echo "Missing arm64-v8a APK"; exit 1; }
-          echo "=== arm64-v8a delivery APK ==="
-          stat -c '%n %s bytes' "$arm64_apk"
-          arm64_abis="$(unzip -Z1 "$arm64_apk" | awk -F/ '$1=="lib" {print $2}' | sort -u | tr '\n' ' ')"
-          echo "arm64 APK native ABIs: $arm64_abis"
-          [[ "$arm64_abis" == "arm64-v8a " || "$arm64_abis" == "arm64-v8a" ]] || { echo "arm64 APK contains unexpected ABI libraries"; exit 1; }
+          if [ -d dm-app ]; then
+            arm64_apk="$(find dm-app/build/outputs/apk/release -maxdepth 1 -type f -name '*arm64-v8a*.apk' -print -quit)"
+            test -s "$arm64_apk" || { echo "Missing arm64-v8a APK"; exit 1; }
+            echo "=== arm64-v8a delivery APK ==="
+            stat -c '%n %s bytes' "$arm64_apk"
+            arm64_abis="$(unzip -Z1 "$arm64_apk" | awk -F/ '$1=="lib" {print $2}' | sort -u | tr '\n' ' ')"
+            echo "arm64 APK native ABIs: $arm64_abis"
+            [[ "$arm64_abis" == "arm64-v8a " || "$arm64_abis" == "arm64-v8a" ]] || { echo "arm64 APK contains unexpected ABI libraries"; exit 1; }
+          else
+            universal_apk="$(find app/build/outputs/apk/release -maxdepth 1 -type f -name '*.apk' -print -quit)"
+            test -s "$universal_apk" || { echo "Missing :app Release APK"; exit 1; }
+            echo "=== universal :app Release APK (no native ABI split configured) ==="
+            stat -c '%n %s bytes' "$universal_apk"
+          fi
 
       - name: Verify generated Room implementation in integrated app APK and release minification setting
         if: steps.request.outputs.needs_build == 'true' && steps.request.outputs.validation_scope != 'database' && steps.request.outputs.validation_scope != 'life-domain' && steps.request.outputs.validation_scope != 'life-feature' && steps.request.outputs.validation_scope != 'life-app' && steps.request.outputs.validation_scope != 'life-app-assemble' && steps.request.outputs.validation_scope != 'app-compile' && steps.request.outputs.validation_scope != 'html-assets'
         shell: bash
         run: |
           set -euo pipefail
-          apk="$(find dm-app/build/outputs/apk/release -maxdepth 1 -type f -name '*arm64-v8a*.apk' -print -quit)"
-          test -s "$apk" || { echo "Minified Release arm64 APK is missing"; exit 1; }
+          if [ -d dm-app ]; then
+            apk="$(find dm-app/build/outputs/apk/release -maxdepth 1 -type f -name '*arm64-v8a*.apk' -print -quit)"
+            gradle_file=dm-app/build.gradle.kts
+            expected_impl='Lcom/dreammemory/app/data/local/DreamMemoryDatabase_Impl;'
+          else
+            apk="$(find app/build/outputs/apk/release -maxdepth 1 -type f -name '*.apk' -print -quit)"
+            gradle_file=app/build.gradle.kts
+            expected_impl='Lcom/dreammemory/app/data/local/DreamDatabase_Impl;'
+          fi
+          test -s "$apk" || { echo "Minified Release APK is missing"; exit 1; }
           dexdump="$(find "$ANDROID_HOME/build-tools" -type f -name dexdump -print -quit)"
           test -x "$dexdump" || { echo "dexdump is unavailable"; exit 1; }
           mkdir -p "$RUNNER_TEMP/dm-integrated-apk-dex"
@@ -471,19 +509,19 @@ jobs:
           found=0
           for dex in "$RUNNER_TEMP"/dm-integrated-apk-dex/classes*.dex; do
             [ -f "$dex" ] || continue
-            if "$dexdump" -d "$dex" | grep -Fq 'Lcom/dreammemory/app/data/local/DreamMemoryDatabase_Impl;'; then
+            if "$dexdump" -d "$dex" | grep -Fq "$expected_impl"; then
               found=1
               break
             fi
           done
-          test "$found" -eq 1 || { echo "Generated DreamMemoryDatabase_Impl is absent from the integrated app APK"; exit 1; }
-          release_minify="$(awk '/^[[:space:]]*release[[:space:]]*[{]/ { in_release=1; next } in_release && /^[[:space:]]*}/ { in_release=0 } in_release && /isMinifyEnabled[[:space:]]*=/ { if ($0 ~ /=[[:space:]]*true([[:space:]]|$)/) print "true"; else if ($0 ~ /=[[:space:]]*false([[:space:]]|$)/) print "false"; exit }' dm-app/build.gradle.kts)"
+          test "$found" -eq 1 || { echo "Generated Room implementation $expected_impl is absent from the APK"; exit 1; }
+          release_minify="$(awk '/^[[:space:]]*release[[:space:]]*[{]/ { in_release=1; next } in_release && /^[[:space:]]*}/ { in_release=0 } in_release && /isMinifyEnabled[[:space:]]*=/ { if ($0 ~ /=[[:space:]]*true([[:space:]]|$)/) print "true"; else if ($0 ~ /=[[:space:]]*false([[:space:]]|$)/) print "false"; exit }' "$gradle_file")"
           if [[ -z "$release_minify" ]]; then
             echo "Could not determine the explicit Release minification setting"
             exit 1
           fi
           echo "Release R8 minification setting from pinned source: isMinifyEnabled = $release_minify"
-          echo "Verified integrated APK contains DreamMemoryDatabase_Impl; Release minification setting was reported without imposing an unapproved configuration change."
+          echo "Verified generated Room implementation in APK; Release minification setting reported from $gradle_file."
 
       - name: Set up Gradle 9.6.0 for Room 2.8.5 validation spike
         if: steps.request.outputs.needs_build == 'true' && (steps.request.outputs.validation_scope == 'full' || steps.request.outputs.validation_scope == 'database')
@@ -1148,8 +1186,12 @@ jobs:
         run: |
           set -euo pipefail
           test -n "${ARTIFACT_PASSWORD:-}" || { echo "Missing repository secret DREAMMEMORY_ARTIFACT_PASSWORD"; exit 1; }
-          apk="$(find dm-app/build/outputs/apk/release -maxdepth 1 -type f -name '*arm64-v8a*.apk' -print -quit)"
-          test -n "$apk" && test -s "$apk" || { echo "New :dm-app Release APK not found"; exit 1; }
+          if [ -d dm-app ]; then
+            apk="$(find dm-app/build/outputs/apk/release -maxdepth 1 -type f -name '*arm64-v8a*.apk' -print -quit)"
+          else
+            apk="$(find app/build/outputs/apk/release -maxdepth 1 -type f -name '*.apk' -print -quit)"
+          fi
+          test -n "$apk" && test -s "$apk" || { echo "Release APK not found"; exit 1; }
           mkdir -p "$RUNNER_TEMP/dreammemory-transfer"
           source_zip="$RUNNER_TEMP/DreamMemory-$SOURCE_SHA-source.zip"
           test -s "$source_zip" || { echo "Exact source ZIP is missing"; exit 1; }
