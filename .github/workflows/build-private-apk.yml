@@ -196,7 +196,7 @@ jobs:
             gradle/libs.versions.toml
 
       - name: Set up Gradle 9.4.1 (legacy source repositories without a Gradle Wrapper)
-        if: steps.request.outputs.needs_build == 'true' && steps.request.outputs.validation_scope != 'database' && hashFiles('gradlew') == ''
+        if: steps.request.outputs.needs_build == 'true' && steps.request.outputs.validation_scope != 'database' && steps.request.outputs.source_ref != 'v2-clean'
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: 9.4.1
@@ -439,7 +439,7 @@ jobs:
           wait "$gradle_pid"
 
       - name: Build release APK for delivery (never publish Debug variant)
-        if: steps.request.outputs.needs_build == 'true' && steps.request.outputs.validation_scope != 'database' && steps.request.outputs.validation_scope != 'life-domain' && steps.request.outputs.validation_scope != 'life-feature' && steps.request.outputs.validation_scope != 'app-compile' && steps.request.outputs.validation_scope != 'html-assets'
+        if: steps.request.outputs.needs_build == 'true' && steps.request.outputs.validation_scope != 'database' && steps.request.outputs.validation_scope != 'life-domain' && steps.request.outputs.validation_scope != 'life-feature' && steps.request.outputs.validation_scope != 'life-app' && steps.request.outputs.validation_scope != 'app-compile' && steps.request.outputs.validation_scope != 'html-assets'
         timeout-minutes: 60
         shell: bash
         run: |
