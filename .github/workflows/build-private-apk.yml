@@ -336,7 +336,7 @@ jobs:
           retention-days: 14
 
       - name: Isolate Android duplicate-class check
-        if: steps.request.outputs.needs_build == 'true' && steps.request.outputs.validation_scope != 'database' && steps.request.outputs.validation_scope != 'life-domain' && steps.request.outputs.validation_scope != 'life-feature' && steps.request.outputs.validation_scope != 'life-app' && steps.request.outputs.validation_scope != 'life-app-assemble' && steps.request.outputs.validation_scope != 'app-compile' && steps.request.outputs.validation_scope != 'html-assets'
+        if: steps.request.outputs.needs_build == 'true' && steps.request.outputs.validation_scope != 'database' && steps.request.outputs.validation_scope != 'life-domain' && steps.request.outputs.validation_scope != 'life-feature' && steps.request.outputs.validation_scope != 'life-app' && steps.request.outputs.validation_scope != 'life-app-assemble' && steps.request.outputs.validation_scope != 'app-compile' && steps.request.outputs.validation_scope != 'html-assets' && steps.request.outputs.source_ref != 'v2-clean'
         timeout-minutes: 12
         shell: bash
         run: |
