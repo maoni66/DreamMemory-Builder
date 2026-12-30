@@ -1,8 +1,8 @@
-# DreamMemory Home Release APK delivery
-Request: Build and deliver the signed Release APK from the exact source revision that passed lightweight Kotlin compilation
+# DreamMemory Life Release APK delivery
+Request: Build and deliver the signed Release APK from the exact pinned Life-complete source revision for user acceptance
 Source repository: https://github.com/maoni66/DreamMemory
-Source ref: work/p0-room-bridge-v1
-Source SHA: 7100fe042cea8ad86265321bab8a621d2b789343
+Source ref: v2-clean
+Source SHA: 5d932e0ec8b5f9163678c82e2cd46177fa5576ad
 Expected artifact: signed arm64-v8a Release APK and exact source ZIP
 Build variant: Release APK
 Validation scope: apk
@@ -13,7 +13,7 @@ Run JVM tests: no
 Deliver APK: yes
 
 Validation notes:
-- Verify the exact immutable Source SHA above.
-- Build only the production Release APK for arm64-v8a; no instrumentation or emulator tests.
+- Verify the exact immutable Source SHA above; do not build a moving branch head.
+- Build only the production Release APK for arm64-v8a; skip instrumentation and emulator tests.
 - Apply the configured stable production signing identity and verify its certificate fingerprint before publishing the private test release.
-- Do not modify the pinned source during this build.
+- Do not modify the pinned DreamMemory source during this build.
