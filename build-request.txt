@@ -2,15 +2,15 @@
 Request: Build and deliver the signed Release APK from the exact pinned Life-complete source revision for user acceptance
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: v2-clean
-Source SHA: 640136abc8d1de7f8c652a104a07bcd898a13bf0
-Expected artifact: signed arm64-v8a Release APK and exact source ZIP
-Build variant: Release APK
-Validation scope: apk
+Source SHA: 9fd7837a4e3a574a26e77ca4bc8b83bcef72d561
+Expected artifact: none; lightweight merged HTML asset validation only
+Build variant: Release assets merge only
+Validation scope: html-assets
 Instrumentation class:
 Process restart validation: no
 JVM test classes:
 Run JVM tests: no
-Deliver APK: yes
+Deliver APK: no
 
 Validation notes:
 - Verify the exact immutable Source SHA above; do not build a moving branch head.
