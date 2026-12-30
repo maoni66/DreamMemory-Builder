@@ -1,24 +1,24 @@
 # DreamMemory Life Release APK delivery
-Request: Build and deliver the signed Release APK from the exact pinned Life-complete source revision for user acceptance
+Request: Build and deliver the signed Release APK from the exact pinned v2-clean bug-fix source revision
 Source repository: https://github.com/maoni66/DreamMemory
 Source ref: v2-clean
-Source SHA: 9fd7837a4e3a574a26e77ca4bc8b83bcef72d561
-Expected artifact: none; lightweight merged HTML asset validation only
-Build variant: Release assets merge only
-Validation scope: html-assets
+Source SHA: 51a91d19c115bc46da24a7aa05b5270587cd6d2e
+Expected artifact: signed universal Release APK and exact source ZIP
+Build variant: Release APK
+Validation scope: apk
 Instrumentation class:
 Process restart validation: no
 JVM test classes:
 Run JVM tests: no
-Deliver APK: no
+Deliver APK: yes
 
 Validation notes:
 - Verify the exact immutable Source SHA above; do not build a moving branch head.
 - Source build configuration includes android.useAndroidX=true for Room 2.8.5 and buildFeatures.buildConfig=true for the WebView debug flag.
-- Build only the production Release APK for arm64-v8a; skip instrumentation and emulator tests.
+- Build the production Release APK from the single :app module (no ABI split is configured); skip instrumentation and emulator tests.
 - Apply the configured stable production signing identity and verify its certificate fingerprint before publishing the private test release.
 - Use the updated Builder workflow that detects the single :app module and its committed Gradle 8.13 wrapper.
 - Retry after correcting the Builder shell syntax in its app-module detection step.
 - Retry with Gradle Wrapper detection based on file presence so Gradle 8.13 is used with AGP 8.13.2.
 - For the single-module v2-clean app, validate dependencies in the Release assemble rather than a separate duplicate-class preflight.
-- Do not modify the pinned DreamMemory source during this build.
+- Verify the packaged WebView index.html and frozen foundation.html entries in the final APK; do not modify the pinned DreamMemory source during this build.
