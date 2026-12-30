@@ -277,8 +277,13 @@ jobs:
         if: steps.request.outputs.needs_build == 'true' && steps.request.outputs.validation_scope == 'html-assets'
         shell: bash
         run: |
-          set -o pipefail
-          gradle :dm-app:mergeReleaseAssets --build-cache --configuration-cache --stacktrace --console=plain 2>&1 | tee "$RUNNER_TEMP/html-assets-validation.log"
+          set -euo pipefail
+          if [ -d dm-app ]; then
+            gradle :dm-app:mergeReleaseAssets --build-cache --configuration-cache --stacktrace --console=plain 2>&1 | tee "$RUNNER_TEMP/html-assets-validation.log"
+          else
+            chmod +x ./gradlew
+            ./gradlew :app:mergeReleaseAssets --build-cache --configuration-cache --stacktrace --console=plain 2>&1 | tee "$RUNNER_TEMP/html-assets-validation.log"
+          fi
 
       - name: Upload HTML asset validation report
         if: always() && steps.request.outputs.validation_scope == 'html-assets'
