@@ -128,16 +128,7 @@ jobs:
         run: |
           set -euo pipefail
           if [ -d dm-app ]; then
-            python3 - <<'PY'
-            from pathlib import Path
-            p = Path("dm-app/build.gradle.kts")
-            text = p.read_text()
-            old = 'include("arm64-v8a", "x86_64")'
-            if old not in text:
-                raise SystemExit("Expected legacy dm-app ABI split declaration not found")
-            p.write_text(text.replace(old, 'include("arm64-v8a")', 1))
-            print("Delivery-only build override: arm64-v8a")
-            PY
+            python3 -c 'from pathlib import Path; p=Path("dm-app/build.gradle.kts"); t=p.read_text(); old="include(\\"arm64-v8a\\", \\"x86_64\\")"; assert old in t, "Legacy dm-app ABI split declaration not found"; p.write_text(t.replace(old, "include(\\"arm64-v8a\\")", 1)); print("Delivery-only build override: arm64-v8a")'
           else
             echo "Single :app module detected; no ABI split configuration to narrow."
           fi
