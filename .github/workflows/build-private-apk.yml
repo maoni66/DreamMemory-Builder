@@ -478,6 +478,27 @@ jobs:
             stat -c '%n %s bytes' "$universal_apk"
           fi
 
+      - name: Verify packaged WebView assets in the Release APK
+        if: steps.request.outputs.needs_build == 'true' && steps.request.outputs.validation_scope != 'database' && steps.request.outputs.validation_scope != 'life-domain' && steps.request.outputs.validation_scope != 'life-feature' && steps.request.outputs.validation_scope != 'life-app' && steps.request.outputs.validation_scope != 'life-app-assemble' && steps.request.outputs.validation_scope != 'app-compile' && steps.request.outputs.validation_scope != 'html-assets'
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -d dm-app ]; then
+            apk="$(find dm-app/build/outputs/apk/release -maxdepth 1 -type f -name '*arm64-v8a*.apk' -print -quit)"
+          else
+            apk="$(find app/build/outputs/apk/release -maxdepth 1 -type f -name '*.apk' -print -quit)"
+          fi
+          test -s "$apk" || { echo "Release APK missing before WebView asset verification"; exit 1; }
+          listing="$(unzip -Z1 "$apk")"
+          grep -Fxq 'assets/web/index.html' <<< "$listing" || { echo "Packaged WebView entry index.html is missing"; exit 1; }
+          grep -Fxq 'assets/web/foundation.html' <<< "$listing" || { echo "Frozen foundation.html asset is missing"; exit 1; }
+          index_bytes="$(unzip -p "$apk" assets/web/index.html | wc -c)"
+          foundation_bytes="$(unzip -p "$apk" assets/web/foundation.html | wc -c)"
+          test "$index_bytes" -gt 100000 || { echo "Packaged index.html is unexpectedly small: $index_bytes bytes"; exit 1; }
+          test "$foundation_bytes" -gt 1000000 || { echo "Packaged foundation.html is unexpectedly small: $foundation_bytes bytes"; exit 1; }
+          echo "Verified packaged WebView assets: index.html=$index_bytes bytes; frozen foundation.html=$foundation_bytes bytes"
+          unzip -lv "$apk" 'assets/web/index.html' 'assets/web/foundation.html'
+
       - name: Verify generated Room implementation in integrated app APK and release minification setting
         if: steps.request.outputs.needs_build == 'true' && steps.request.outputs.validation_scope != 'database' && steps.request.outputs.validation_scope != 'life-domain' && steps.request.outputs.validation_scope != 'life-feature' && steps.request.outputs.validation_scope != 'life-app' && steps.request.outputs.validation_scope != 'life-app-assemble' && steps.request.outputs.validation_scope != 'app-compile' && steps.request.outputs.validation_scope != 'html-assets'
         shell: bash
