@@ -18,4 +18,5 @@ Validation notes:
 - Apply the configured stable production signing identity and verify its certificate fingerprint before publishing the private test release.
 - Use the updated Builder workflow that detects the single :app module and its committed Gradle 8.13 wrapper.
 - Retry after correcting the Builder shell syntax in its app-module detection step.
+- Retry with Gradle Wrapper detection based on file presence so Gradle 8.13 is used with AGP 8.13.2.
 - Do not modify the pinned DreamMemory source during this build.
